@@ -2,7 +2,7 @@
 
 One phase per session. Tick items off as they're done.
 
-- [ ] **0 — Setup**: move configs into this repo, link them back with GNU stow, write CLAUDE.md
+- [x] **0 — Setup**: move configs into this repo, link them back with GNU stow, write CLAUDE.md
 - [ ] **1 — Foundation**: color palette, fonts (Cinzel + JetBrains Mono), wallpaper
 - [ ] **2 — Hyprland look**: borders, gaps, rounding, shadows, blur, animations
 - [ ] **3 — Waybar**

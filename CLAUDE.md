@@ -16,7 +16,9 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
     tutorials. Use the Lua API: `hl.config({...})`, `hl.bind(...)`, `hl.exec_cmd(...)`,
     `hl.on("hyprland.start", fn)`, `hl.window_rule({...})`, etc.
   - Split config into modules and `require()` them from `hyprland.lua`.
-  - A stale `~/.config/hypr/hyprland.conf` exists but is ignored; it is not tracked here.
+  - `hypr/.config/hypr/hyprland.conf` is a stale hyprlang leftover; Hyprland ignores it. Safe to delete.
+- sudo needs a password: the user runs sudo commands in their own terminal (kitty, Super+Q),
+  not via `!` in Claude Code (no TTY there).
 - Installed: waybar, hyprpaper, hyprlock, hypridle, kitty, wofi, dunst, grim/slurp, stow.
 - GRUB config is at **`/boot/efi/grub/grub.cfg`** (not `/boot/grub`). Be careful: this is
   a dual-boot machine — never touch Windows/EFI entries without asking.
@@ -29,14 +31,16 @@ hypr/.config/hypr/hyprland.lua   ->  ~/.config/hypr/hyprland.lua
 waybar/.config/waybar/...        ->  ~/.config/waybar/...   (later phases)
 ```
 
-- `.stowrc` sets `--target=~` and `--no-folding` (links individual files, never whole
-  directories, so app-generated junk doesn't end up in the repo).
+- `.stowrc` sets `--target=~`. Folding is on: when `~/.config/<app>` doesn't exist, stow
+  links the whole directory (`~/.config/hypr -> repo/hypr/.config/hypr`). Files apps create
+  there land in the repo — check `git status` and don't commit junk.
 - Link a package: `stow <pkg>` from the repo root. Unlink: `stow -D <pkg>`.
   Re-link after adding files: `stow -R <pkg>`.
 - Edit files **in the repo**; the symlinks make the changes live immediately.
 - Adding a new app: create `<app>/.config/<app>/...` here, then `stow <app>`.
-  If a real file already exists at the target, move it into the repo first (stow refuses
-  to overwrite real files).
+  If a real config dir already exists, `mv` it into the repo and `stow` in the same command
+  (stow refuses to overwrite real files; the app is config-less in between).
+- Backup of the pre-stow configs: `~/.config-backup-2026-12-02/`.
 
 ## Style
 - Palette/fonts are defined in phase 1; reuse them everywhere rather than hardcoding new colors.
