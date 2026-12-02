@@ -19,7 +19,7 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
   - `hypr/.config/hypr/hyprland.conf` is a stale hyprlang leftover; Hyprland ignores it. Safe to delete.
 - sudo needs a password: the user runs sudo commands in their own terminal (kitty, Super+Q),
   not via `!` in Claude Code (no TTY there).
-- Installed: waybar, awww (wallpaper daemon; replaced hyprpaper), yay (AUR helper), hyprlock, hypridle, kitty, wofi, dunst, grim/slurp, stow.
+- Installed: waybar, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend, folder ~/Pictures/Wallpapers), yay (AUR helper), hyprlock, hypridle, kitty, wofi, dunst, grim/slurp, stow.
 - GRUB config is at **`/boot/efi/grub/grub.cfg`** (not `/boot/grub`). Be careful: this is
   a dual-boot machine — never touch Windows/EFI entries without asking.
 

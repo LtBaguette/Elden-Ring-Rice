@@ -54,6 +54,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("nm-applet --indicator")
   hl.exec_cmd("blueman-applet")
   hl.exec_cmd("awww-daemon")  -- wallpaper daemon (replaces hyprpaper; set wallpapers with awww/waypaper)
+  hl.exec_cmd("sleep 1 && waypaper --restore")  -- re-apply the last wallpaper picked in waypaper
   hl.exec_cmd("hypridle")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
