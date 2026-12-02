@@ -1,0 +1,29 @@
+/* Elden Ring rice - Scarlet Rot theme (scarlet rot leads, tarnished gold accents).
+ * Keep palette.lua, palette.css and kitty-colors.conf of this theme in sync.
+ * Programs read ~/.config/elden-theme/current/ ; switch with: elden-theme <name>
+ * Use in waybar/wofi CSS as @primary, @fg, ... */
+
+@define-color bg           #0d0b0b;
+@define-color surface      #191514;
+@define-color surface_hi   #251f1c;
+@define-color border       #3b302a;
+@define-color fg           #e6dac4;
+@define-color fg_dim       #a89b84;
+@define-color primary      #b3302e;
+@define-color primary_hi   #d04a3a;
+@define-color primary_dark #7a1f2b;
+@define-color accent       #c9a227;
+@define-color accent2      #8a6d1f;
+@define-color red          #b3302e;
+@define-color red_hi       #e05a48;
+@define-color green        #7d8f4e;
+@define-color green_hi     #9aad62;
+@define-color blue         #5e7fa6;
+@define-color blue_hi      #7f9fc4;
+@define-color magenta      #8a3a5c;
+@define-color magenta_hi   #b05a7e;
+@define-color cyan         #5f9890;
+@define-color cyan_hi      #82b8ae;
+@define-color gold         #c9a227;
+@define-color gold_hi      #e8c766;
+@define-color black_hi     #5c4d40;

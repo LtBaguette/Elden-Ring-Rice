@@ -1,0 +1,29 @@
+/* Elden Ring rice - Golden theme (warm gold leads, Erdtree amber and ember accents).
+ * Keep palette.lua, palette.css and kitty-colors.conf of this theme in sync.
+ * Programs read ~/.config/elden-theme/current/ ; switch with: elden-theme <name>
+ * Use in waybar/wofi CSS as @primary, @fg, ... */
+
+@define-color bg           #0f0b08;
+@define-color surface      #1c140e;
+@define-color surface_hi   #2a1f15;
+@define-color border       #43301c;
+@define-color fg           #ecdcbc;
+@define-color fg_dim       #ab9a7c;
+@define-color primary      #c9a227;
+@define-color primary_hi   #f0c75e;
+@define-color primary_dark #8a6d1f;
+@define-color accent       #d9822b;
+@define-color accent2      #b5541f;
+@define-color red          #9e2b25;
+@define-color red_hi       #c94a3c;
+@define-color green        #8a9a4f;
+@define-color green_hi     #a6b865;
+@define-color blue         #6a87a8;
+@define-color blue_hi      #8aa6c6;
+@define-color magenta      #9a4a5e;
+@define-color magenta_hi   #bf6a80;
+@define-color cyan         #6a9e92;
+@define-color cyan_hi      #8cbfb2;
+@define-color gold         #c9a227;
+@define-color gold_hi      #f0c75e;
+@define-color black_hi     #5e4a35;
