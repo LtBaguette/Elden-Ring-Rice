@@ -20,6 +20,12 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
 - sudo needs a password: the user runs sudo commands in their own terminal (kitty, Super+Q),
   not via `!` in Claude Code (no TTY there).
 - Installed: waybar, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend, folder ~/Pictures/Wallpapers), yay (AUR helper), hyprlock, hypridle, kitty, wofi, dunst, grim/slurp, stow.
+- Wallpaper: `awww-daemon` + `waypaper --restore` autostart in `hyprland.lua`. waypaper
+  rewrites `waypaper/.config/waypaper/config.ini` (all keys, comments stripped) whenever it
+  saves, so keep explanations here, not in that file. Key settings: `backend = awww`,
+  `folder = ~/Pictures/Wallpapers`, `subfolders = True`, `use_xdg_state = True` (the chosen
+  wallpaper lives in `~/.local/state/waypaper/state.ini`, untracked).
+  `~/Pictures/Wallpapers` is a third-party wallpaper git clone — don't run its scripts.
 - GRUB config is at **`/boot/efi/grub/grub.cfg`** (not `/boot/grub`). Be careful: this is
   a dual-boot machine — never touch Windows/EFI entries without asking.
 
