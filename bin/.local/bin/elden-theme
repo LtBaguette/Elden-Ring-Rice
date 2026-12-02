@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# elden-theme — switch the Elden Ring rice between its themes.
+#
+#   elden-theme                 show the active theme and the available ones
+#   elden-theme golden          switch to Golden
+#   elden-theme scarlet-rot     switch to Scarlet Rot
+#
+# How it works: every program reads its colours from
+# ~/.config/elden-theme/current/, and "current" is a symlink to one theme
+# folder. Switching = pointing that symlink at another folder, then asking
+# running programs to reload.
+
+set -euo pipefail
+
+THEME_DIR="$HOME/.config/elden-theme"
+CURRENT="$THEME_DIR/current"
+
+list_themes() {
+    for d in "$THEME_DIR"/*/; do
+        name=$(basename "$d")
+        [[ "$name" == "current" ]] && continue
+        echo "$name"
+    done
+}
+
+active_theme() {
+    if [[ -L "$CURRENT" ]]; then basename "$(readlink "$CURRENT")"; else echo "(none)"; fi
+}
+
+if [[ $# -eq 0 ]]; then
+    echo "Active theme: $(active_theme)"
+    echo "Available:"
+    list_themes | sed 's/^/  /'
+    exit 0
+fi
+
+theme="$1"
+if [[ ! -f "$THEME_DIR/$theme/palette.lua" ]]; then
+    echo "Unknown theme: $theme" >&2
+    echo "Available: $(list_themes | tr '\n' ' ')" >&2
+    exit 1
+fi
+
+# -s symbolic, -f replace the old link, -n don't follow the old link into its folder
+ln -sfn "$theme" "$CURRENT"
+echo "Switched to: $theme"
+
+# --- Reload running programs -------------------------------------------------
+# Filled in as later phases start reading the theme (Hyprland, waybar, kitty, ...).
