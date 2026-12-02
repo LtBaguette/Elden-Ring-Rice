@@ -7,6 +7,8 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
 - New to Linux and ricing: **explain every change** (what the file/option does and why),
   and say how to undo it.
 - Commit after each step (small, descriptive commits).
+- **No AI attribution anywhere**: no `Co-Authored-By` trailers, no "Generated with Claude"
+  lines, no mention of Claude/AI in commit messages, PRs or code comments.
 
 ## System
 - Arch Linux on an ASUS Vivobook, Intel graphics, dual-boot with Windows.
