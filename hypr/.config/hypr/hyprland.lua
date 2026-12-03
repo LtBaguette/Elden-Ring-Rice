@@ -375,6 +375,14 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
+-- Blur behind the Quickshell panel (its layer namespace is set in Panel.qml)
+hl.layer_rule({
+    name         = "blur-elden-panel",
+    match        = { namespace = "^elden-panel$" },
+    blur         = true,
+    ignore_alpha = 0.5,  -- don't blur the see-through cut corners
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
