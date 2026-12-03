@@ -130,6 +130,22 @@ tooltip label { color: @fg; }
     box-shadow: inset 0 -2px @red_hi;
 }
 
+/* Workspaces IV and V are always scarlet rot, whichever theme is active (@rot keys are
+ * the same in every palette). I-V are always shown, so the 4th/5th buttons are IV/V. */
+#workspaces button:nth-child(4),
+#workspaces button:nth-child(5)        { color: alpha(@rot_hi, 0.8); }
+#workspaces button.empty:nth-child(4),
+#workspaces button.empty:nth-child(5)  { color: alpha(@rot, 0.55); }
+#workspaces button:nth-child(4):hover,
+#workspaces button:nth-child(5):hover  { color: @rot_hi; background: alpha(@rot, 0.15); }
+#workspaces button.active:nth-child(4),
+#workspaces button.active:nth-child(5) {
+    color: @rot_hi;
+    background: linear-gradient(to top, alpha(@rot, 0.45), alpha(@rot, 0.0));
+    box-shadow: inset 0 -2px @rot;
+    text-shadow: 0 0 6px alpha(@rot_hi, 0.7);
+}
+
 /* ---- Centre: window title ---------------------------------------------- */
 #window {
     color: @fg;                           /* parchment, like the game's menu titles */

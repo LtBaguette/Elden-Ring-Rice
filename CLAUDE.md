@@ -80,6 +80,8 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   programs" section must be extended whenever a phase makes a program read the theme.
 - Keys: bg, surface, surface_hi, border, fg, fg_dim, primary, primary_hi, primary_dark,
   accent, accent2, red(_hi), green(_hi), blue(_hi), magenta(_hi), cyan(_hi), gold(_hi), black_hi.
+  Plus `rot`, `rot_hi`, `rot_dark`: scarlet rot colours that are the **same in every theme**
+  (#b3302e / #d04a3a / #7a1f2b), for things that are always rot-coloured (waybar workspaces IV, V).
   Use semantic keys (`primary`, `accent`) for theming so both themes look right.
 
 | key | Golden | Scarlet Rot |
