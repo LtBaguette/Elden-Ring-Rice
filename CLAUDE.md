@@ -21,7 +21,7 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
   - `hypr/.config/hypr/hyprland.conf` is a stale hyprlang leftover; Hyprland ignores it. Safe to delete.
 - sudo needs a password: the user runs sudo commands in their own terminal (kitty, Super+Q),
   not via `!` in Claude Code (no TTY there).
-- Installed: hypridle (configured, phase 5), waybar, quickshell, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend), yay (AUR helper), hyprlock, hypridle, kitty, wofi, rofi, grim/slurp, stow.
+- Installed: waybar, quickshell, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend), yay (AUR helper), hyprlock, hypridle, kitty, wofi, rofi, grim/slurp, stow.
   dunst is installed but **masked** (`systemctl --user mask dunst`) because Quickshell is the
   notification daemon; undo with `systemctl --user unmask dunst`.
 - Wallpaper: `awww-daemon` + `waypaper --restore` autostart in `hyprland.lua`. waypaper
