@@ -19,9 +19,10 @@
     "modules-right":  ["tray", "pulseaudio", "backlight", "network", "bluetooth", "battery", "clock"],
 
     // ---------------------------------------------------------------- left
-    // ᛉ (Algiz rune) as a small emblem. Click: open the wallpaper picker.
+    // Malenia's Great Rune as the emblem (image drawn by style.css, see #custom-rune).
+    // The text is just spaces: an empty module would be hidden. Click: wallpaper picker.
     "custom/rune": {
-        "format": "ᛉ",
+        "format": "    ",
         "tooltip-format": "Choose wallpaper",
         "on-click": "waypaper"
     },

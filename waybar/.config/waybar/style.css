@@ -50,13 +50,18 @@ tooltip {
 tooltip label { color: @fg; }
 
 /* ---- Left: rune + workspaces ------------------------------------------- */
+/* Malenia's Great Rune. The image is game art, so it lives outside the repo:
+ * ~/.local/share/elden-rice/malenia-rune.png (transparent background, 96x96). */
 #custom-rune {
-    font-family: "Noto Sans Runic";
-    font-size: 18px;
-    color: @primary;
-    padding-right: 10px;
+    background-image: url("file:///home/ltbaguette/.local/share/elden-rice/malenia-rune.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-width: 26px;
+    margin: 3px 6px 3px 0;
+    opacity: 0.9;
 }
-#custom-rune:hover { color: @primary_hi; }
+#custom-rune:hover { opacity: 1; }
 
 #workspaces button {
     color: @fg_dim;

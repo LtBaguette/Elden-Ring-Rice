@@ -92,6 +92,8 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 ## Waybar
 - Floating islands (left: rune + Roman-numeral workspaces, centre: window title, right:
   tray/audio/brightness/network/bluetooth/battery/clock). Autostarted from `hyprland.lua`.
+- Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
+  (game art: kept **outside the repo**, untracked; drawn via `#custom-rune` background-image).
 - Reload: `pkill -SIGUSR2 waybar` (style.css also auto-reloads on save). `elden-theme`
   sends SIGUSR2 so the bar picks up the new palette.
 
