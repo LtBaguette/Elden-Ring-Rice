@@ -16,7 +16,7 @@
 
     "modules-left":   ["custom/rune", "hyprland/workspaces"],
     "modules-center": ["hyprland/window"],
-    "modules-right":  ["tray", "pulseaudio", "backlight", "network", "bluetooth", "battery", "clock"],
+    "modules-right":  ["tray", "pulseaudio", "backlight", "network", "bluetooth", "custom/flask", "clock"],
 
     // ---------------------------------------------------------------- left
     // Malenia's Great Rune as the emblem (image drawn by style.css, see #custom-rune).
@@ -89,13 +89,14 @@
         "on-click": "blueman-manager"
     },
 
-    "battery": {
-        "states": { "warning": 25, "critical": 10 },  // adds CSS classes .warning / .critical
-        "format": "{icon} {capacity}",
-        "format-charging": "󰂄 {capacity}",
-        "format-plugged": "󰚥 {capacity}",
-        "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"],
-        "tooltip-format": "{timeTo}"
+    // Battery shown as a flask that fills with crimson. scripts/flask-battery.sh prints
+    // the % and a class (lvl-0 ... lvl-100, charging, warning, critical); style.css maps
+    // each lvl-N class to an image in ~/.local/share/elden-rice/flask/ (made by
+    // scripts/make-flask-icons.py from the flask artwork).
+    "custom/flask": {
+        "exec": "~/.config/waybar/scripts/flask-battery.sh",
+        "return-type": "json",   // the script prints JSON, not plain text
+        "interval": 10           // re-run every 10 seconds
     },
 
     "clock": {

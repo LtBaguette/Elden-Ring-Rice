@@ -38,7 +38,7 @@ window#waybar.empty .modules-center {
 
 /* Every module gets a bit of breathing room */
 #custom-rune, #workspaces, #window, #tray, #pulseaudio, #backlight,
-#network, #bluetooth, #battery, #clock {
+#network, #bluetooth, #custom-flask, #clock {
     padding: 0 6px;
 }
 
@@ -93,16 +93,39 @@ tooltip label { color: @fg; }
 }
 
 /* ---- Right: system ----------------------------------------------------- */
-#pulseaudio, #backlight, #network, #bluetooth, #battery { color: @fg; }
+#pulseaudio, #backlight, #network, #bluetooth { color: @fg; }
 #pulseaudio.muted, #network.disconnected,
 #bluetooth.off, #bluetooth.disabled { color: @fg_dim; }
 
-#battery.charging, #battery.plugged { color: @green_hi; }
-#battery.warning:not(.charging) { color: @accent; }
-#battery.critical:not(.charging) {
+/* Battery flask: the image sits on the left, the % text to its right */
+#custom-flask {
+    color: @fg;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 24px 24px;
+    padding-left: 26px;
+}
+/* One image per 10% (images live outside the repo: game art) */
+#custom-flask.lvl-0   { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-0.png"); }
+#custom-flask.lvl-10  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-10.png"); }
+#custom-flask.lvl-20  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-20.png"); }
+#custom-flask.lvl-30  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-30.png"); }
+#custom-flask.lvl-40  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-40.png"); }
+#custom-flask.lvl-50  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-50.png"); }
+#custom-flask.lvl-60  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-60.png"); }
+#custom-flask.lvl-70  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-70.png"); }
+#custom-flask.lvl-80  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-80.png"); }
+#custom-flask.lvl-90  { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-90.png"); }
+#custom-flask.lvl-100 { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-100.png"); }
+
+#custom-flask.charging { color: @primary_hi; animation: refill 1.6s ease-in-out infinite alternate; }
+#custom-flask.plugged  { color: @primary; }
+#custom-flask.warning  { color: @accent; }
+#custom-flask.critical {
     color: @red_hi;
     animation: flicker 1s steps(2) infinite;   /* blinks when nearly empty */
 }
+@keyframes refill  { to { opacity: 0.65; } }  /* gentle pulse while charging */
 @keyframes flicker { to { color: @fg; } }
 
 #clock {
