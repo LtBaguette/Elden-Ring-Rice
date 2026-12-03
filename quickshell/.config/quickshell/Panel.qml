@@ -5,6 +5,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
+import qs
+import qs.tabs
 
 PanelWindow {
     id: panel
@@ -33,6 +35,8 @@ PanelWindow {
         onCleared: panel.closeRequested()
     }
 
+    property int tab: 0    // 0 Dashboard, 1 Media, 2 Performance
+
     Frame {
         id: frame
         anchors.fill: parent
@@ -41,13 +45,94 @@ PanelWindow {
         focus: true
         Keys.onEscapePressed: panel.closeRequested()
 
-        Text {
-            anchors.centerIn: parent
-            text: "Dashboard"
-            color: Theme.primary_hi
-            font.family: Theme.serif
-            font.pixelSize: 22
-            font.weight: Font.Bold
+        // ---- Tab bar ---------------------------------------------------------------
+        // Like a selected workspace in waybar: the active tab gets bright text, a gold
+        // line under it and a warm glow rising from that line.
+        Row {
+            id: tabs
+            width: parent.width
+            height: 46
+            Repeater {
+                model: [["󰕮", "Dashboard"], ["󰝚", "Media"], ["󰓅", "Performance"]]
+                Item {
+                    id: tabItem
+                    required property var modelData
+                    required property int index
+                    readonly property bool active: panel.tab === index
+                    width: tabs.width / 3
+                    height: tabs.height
+
+                    Rectangle {   // glow
+                        anchors.fill: parent
+                        visible: tabItem.active
+                        gradient: Gradient {
+                            GradientStop { position: 0; color: "transparent" }
+                            GradientStop { position: 1; color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.22) }
+                        }
+                    }
+                    Rectangle {   // gold line
+                        anchors.bottom: parent.bottom
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: parent.width * 0.6
+                        height: 2
+                        color: Theme.primary
+                        visible: tabItem.active
+                    }
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 10
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: tabItem.modelData[0]
+                            color: tabItem.active ? Theme.primary_hi : mouse.containsMouse ? Theme.fg : Theme.fg_dim
+                            font.family: Theme.mono
+                            font.pixelSize: 18
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: tabItem.modelData[1]
+                            color: tabItem.active ? Theme.primary_hi : mouse.containsMouse ? Theme.fg : Theme.fg_dim
+                            font.family: Theme.serif
+                            font.pixelSize: 16
+                            font.weight: Font.Bold
+                        }
+                    }
+                    MouseArea {
+                        id: mouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: panel.tab = tabItem.index
+                    }
+                }
+            }
+        }
+        // thin dark-gold line under the whole tab bar
+        Rectangle {
+            id: rule
+            anchors.top: tabs.bottom
+            width: parent.width
+            height: 1
+            color: Theme.primary_dark
+        }
+
+        // ---- Pages -------------------------------------------------------------------
+        Item {
+            anchors.top: rule.bottom
+            anchors.topMargin: 12
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+
+            Dashboard { anchors.fill: parent; visible: panel.tab === 0 }
+            Text {
+                anchors.centerIn: parent
+                visible: panel.tab !== 0
+                text: panel.tab === 1 ? "Media — coming in step 4" : "Performance — coming in step 5"
+                color: Theme.fg_dim
+                font.family: Theme.serif
+                font.pixelSize: 16
+            }
         }
     }
 }

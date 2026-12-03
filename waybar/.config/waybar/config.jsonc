@@ -16,7 +16,7 @@
 
     "modules-left":   ["custom/rune", "hyprland/workspaces"],
     "modules-center": ["hyprland/window"],
-    "modules-right":  ["tray", "pulseaudio", "backlight", "network", "bluetooth", "custom/flask", "clock"],
+    "modules-right":  ["tray", "network", "bluetooth", "custom/flask", "clock"],
 
     // ---------------------------------------------------------------- left
     // Malenia's Great Rune as the emblem (image drawn by style.css, see #custom-rune).
@@ -60,22 +60,7 @@
         "spacing": 8
     },
 
-    "pulseaudio": {                // works with PipeWire via pipewire-pulse
-        "format": "{icon} {volume}",
-        "format-muted": "󰝟 muted",
-        "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
-        "scroll-step": 5,
-        "on-click": "pavucontrol",                                   // mixer window
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-    },
-
-    "backlight": {
-        "device": "intel_backlight",
-        "format": "{icon} {percent}",
-        "format-icons": ["󰃞", "󰃟", "󰃠"],
-        "on-scroll-up": "brightnessctl set 5%+",
-        "on-scroll-down": "brightnessctl set 5%-"
-    },
+    // Volume and brightness live in the Quickshell panel (click the centre pill).
 
     "network": {
         "format-wifi": "󰖩",

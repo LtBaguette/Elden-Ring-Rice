@@ -63,7 +63,7 @@ window#waybar.empty .modules-center {
 }
 
 /* Every module gets a bit of breathing room */
-#custom-rune, #workspaces, #window, #tray, #pulseaudio, #backlight,
+#custom-rune, #workspaces, #window, #tray,
 #network, #bluetooth, #custom-flask, #clock {
     padding: 0 7px;
 }
@@ -147,8 +147,8 @@ tooltip label { color: @fg; }
 }
 
 /* ---- Right: system ----------------------------------------------------- */
-#pulseaudio, #backlight, #network, #bluetooth { color: @fg; }
-#pulseaudio.muted, #network.disconnected,
+#network, #bluetooth { color: @fg; }
+#network.disconnected,
 #bluetooth.off, #bluetooth.disabled { color: @fg_dim; }
 
 /* Battery flask: the image sits on the left, the % text to its right */
