@@ -106,7 +106,7 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
   Rune clicks (`custom/rune`): left = power menu (`scripts/power-menu.sh`, rofi
   `power.rasi`), right = `elden-theme next` (Golden <-> Scarlet Rot), middle = waypaper.
-  Tooltip from `scripts/rune.sh`.
+  No tooltip (user doesn't want one).
   (game art: kept **outside the repo**, untracked; drawn via `#custom-rune` background-image).
 - Battery = `custom/flask` (golden flask, fills from the bottom):
   style.css maps each to `~/.local/share/elden-rice/flask/flask-N.png`. Those images are
