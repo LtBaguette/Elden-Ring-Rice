@@ -161,7 +161,10 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   Colours: `current/palette-hyprlock.conf` (`$primary`, `$glow`, ... per theme; keep in sync).
 - Always lock with `elden-lock` (bin package): links the current awww wallpaper to
   `~/.cache/elden-rice/lock-wallpaper` (hyprlock's background), then runs hyprlock.
-  Safe preview: `elden-lock --grace 60` (any input unlocks). grim can't capture the lock screen.
+  Previews (`elden-lock --grace 60`, or killing hyprlock) end PAM without a password and
+  **count as failed logins**: 3 within 15 min = pam_faillock locks the account for 10 min, so
+  even the right password is refused. Avoid repeated previews; reset with
+  `sudo faillock --user ltbaguette --reset` (from a TTY: Ctrl+Alt+F3). grim can't capture the lock screen.
 - Idle = `hypr/.config/hypr/hypridle.conf`: 4 min `qs ipc call youdied die` (on resume `revive`),
   5 min `loginctl lock-session` (-> elden-lock), 10 min screen off, lock before sleep.
   Screen on/off in Lua Hyprland: `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`.
