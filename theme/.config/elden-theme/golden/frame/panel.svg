@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80">
-  <!-- panel fill (the middle is filled by CSS background-color; keep the two equal) -->
+  <!-- panel fill (in waybar the middle is filled by CSS background-color; keep them equal) -->
   <polygon points="14,1 146,1 159,14 159,66 146,79 14,79 1,66 1,14" fill="#0f0b08" fill-opacity="0.95"/>
   <!-- gold outer line -->
   <polygon points="14,1 146,1 159,14 159,66 146,79 14,79 1,66 1,14" fill="none" stroke="#8a6d1f" stroke-width="2"/>

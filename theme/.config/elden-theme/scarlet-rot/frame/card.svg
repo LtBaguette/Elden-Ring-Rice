@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- panel fill (in waybar the middle is filled by CSS background-color; keep them equal) -->
+  <polygon points="14,1 82,1 95,14 95,82 82,95 14,95 1,82 1,14" fill="#0d0b0b" fill-opacity="0.92"/>
+  <!-- gold outer line -->
+  <polygon points="14,1 82,1 95,14 95,82 82,95 14,95 1,82 1,14" fill="none" stroke="#7a1f2b" stroke-width="2"/>
+  <!-- black hairline just inside it -->
+  <polygon points="15,3 81,3 93,15 93,81 81,93 15,93 3,81 3,15" fill="none" stroke="black" stroke-opacity="0.8" stroke-width="1.6"/>
+  <!-- faint inner gold line -->
+  <polygon points="16,5 80,5 91,16 91,80 80,91 16,91 5,80 5,16" fill="none" stroke="#b3302e" stroke-opacity="0.45" stroke-width="1"/>
+  <g >
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#b3302e"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#b3302e"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(96,0) scale(-1,1)">
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#b3302e"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#b3302e"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(0,96) scale(1,-1)">
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#b3302e"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#b3302e"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(96,96) scale(-1,-1)">
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#b3302e"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#b3302e"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="0.8"/>
+  </g>
+</svg>

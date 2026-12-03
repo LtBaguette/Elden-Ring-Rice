@@ -51,6 +51,7 @@ local menu        = "hyprlauncher"
 --
 hl.on("hyprland.start", function()
   hl.exec_cmd("waybar")
+  hl.exec_cmd("qs")  -- Quickshell: the panel under waybar's centre pill (~/.config/quickshell)
   hl.exec_cmd("nm-applet --indicator")
   hl.exec_cmd("blueman-applet")
   hl.exec_cmd("awww-daemon")  -- wallpaper daemon (replaces hyprpaper; set wallpapers with awww/waypaper)
@@ -287,6 +288,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call panel toggle"))  -- Quickshell panel
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))

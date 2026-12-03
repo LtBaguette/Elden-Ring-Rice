@@ -64,3 +64,6 @@ echo "Switched to: $theme"
 
 # waybar: SIGUSR2 makes it reload its config and CSS (which imports current/palette.css)
 pkill -SIGUSR2 -x waybar || true
+
+# Quickshell (panel under waybar's centre pill): re-read palette.css and the frame images
+qs ipc call theme reload >/dev/null 2>&1 || true

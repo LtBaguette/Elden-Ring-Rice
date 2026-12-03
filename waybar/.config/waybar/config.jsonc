@@ -49,7 +49,9 @@
     "hyprland/window": {
         "format": "{title}",
         "max-length": 48,
-        "separate-outputs": true   // each monitor shows its own focused window
+        "separate-outputs": true,  // each monitor shows its own focused window
+        // Click: open/close the Quickshell panel (Dashboard, Media, Performance)
+        "on-click": "qs ipc call panel toggle"
     },
 
     // ---------------------------------------------------------------- right
