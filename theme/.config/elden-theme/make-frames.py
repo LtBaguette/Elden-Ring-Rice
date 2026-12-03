@@ -5,11 +5,10 @@
 
 For each theme folder (golden/, scarlet-rot/, ...) reads palette.css and writes
 <theme>/frame/:
-    panel.svg/.png         9-slice frame: chamfered corners, gold outer line, black hairline,
-                           faint inner gold line, and an ornate cap on each end (big diamond
-                           with filigree). Used as a CSS border-image: the ends stay as drawn,
-                           the top/bottom edges stretch to the panel's width. H must be 2x the
-                           panel's height (waybar "height") or the end caps get squashed.
+    panel.svg/.png         9-slice frame: sharp square corners, gold outer line, black
+                           hairline, faint inner gold line, and an L-shaped gold bracket with
+                           a square stud in each corner. Used as a CSS border-image: the
+                           corners stay as drawn, the edges stretch to the panel's size.
     crest-top.svg/.png     filigree crest for the middle of the top edge
     crest-bottom.svg/.png  the same, flipped, for the bottom edge
 PNGs are rendered with rsvg-convert (GTK here can't load SVG directly).
@@ -22,69 +21,47 @@ import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Panel image (2x units). The CSS slices it 16 from the top/bottom and 28 from the sides:
-# those corner squares (28x16) hold the ornaments and never stretch.
+# Panel image (2x units). The CSS slices it 16 from the top/bottom and 28 from the sides;
+# those corner pieces (28x16) hold the brackets and never stretch.
 W, H = 160, 80
-C = 13                      # chamfer: how far the diagonal corner cut reaches
 SLICE_TB, SLICE_LR = 16, 28
 
 
-def octagon(inset, chamfer):
-    i, c = inset, chamfer
-    pts = [(c + i, i), (W - c - i, i), (W - i, c + i), (W - i, H - c - i),
-           (W - c - i, H - i), (c + i, H - i), (i, H - c - i), (i, c + i)]
-    return " ".join(f"{x:g},{y:g}" for x, y in pts)
+def rect(inset):
+    """Points of a square-cornered rectangle, `inset` units in from the image edge."""
+    i = inset
+    return f"{i},{i} {W - i},{i} {W - i},{H - i} {i},{H - i}"
 
 
-def side_cap(p):
-    """Left end of the panel (x < 28, full height); the right end is a mirrored copy.
-    The panel is always 40px tall (= H/2), so this part is shown undistorted."""
-    m = H / 2
+def corner_bracket(p):
+    """Top-left corner: a sharp L-shaped gold bracket with a square stud on the corner.
+    The other three corners are mirrored copies."""
     return f"""
-  <!-- filigree curls from the side diamond up and down toward the corners -->
-  <path d="M 11 {m - 8} C 11 {m - 14}, 17 {m - 15}, 17 {m - 20} C 17 {m - 24}, 12 {m - 25}, 11 {m - 21}"
-        fill="none" stroke="{p['primary']}" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M 11 {m + 8} C 11 {m + 14}, 17 {m + 15}, 17 {m + 20} C 17 {m + 24}, 12 {m + 25}, 11 {m + 21}"
-        fill="none" stroke="{p['primary']}" stroke-width="1.6" stroke-linecap="round"/>
-  <!-- leaves beside the diamond -->
-  <ellipse cx="19" cy="{m - 5}" rx="3.2" ry="1.4" fill="{p['primary']}" transform="rotate(35 19 {m - 5})"/>
-  <ellipse cx="19" cy="{m + 5}" rx="3.2" ry="1.4" fill="{p['primary']}" transform="rotate(-35 19 {m + 5})"/>
-  <!-- large diamond on the middle of the side -->
-  <polygon points="10,{m - 9} 19,{m} 10,{m + 9} 1,{m}" fill="{p['primary_hi']}"
-           stroke="{p['primary_dark']}" stroke-width="1.2"/>
-  <polygon points="10,{m - 4.5} 14.5,{m} 10,{m + 4.5} 5.5,{m}" fill="{p['primary_dark']}"/>
-  <circle cx="10" cy="{m}" r="1.4" fill="{p['primary_hi']}"/>
-  <!-- small diamonds on the cut corners -->
-  <polygon points="7,2 12,7 7,12 2,7" fill="{p['primary_hi']}" stroke="{p['primary_dark']}" stroke-width="0.8"/>
-  <polygon points="7,{H - 2} 12,{H - 7} 7,{H - 12} 2,{H - 7}" fill="{p['primary_hi']}"
-           stroke="{p['primary_dark']}" stroke-width="0.8"/>
-  <!-- curls along the top and bottom edges -->
-  <path d="M 13 4 C 17 4, 19 8, 22.5 7.5 C 25.5 7, 25.5 4, 23 4"
-        fill="none" stroke="{p['primary']}" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M 13 {H - 4} C 17 {H - 4}, 19 {H - 8}, 22.5 {H - 7.5} C 25.5 {H - 7}, 25.5 {H - 4}, 23 {H - 4}"
-        fill="none" stroke="{p['primary']}" stroke-width="1.4" stroke-linecap="round"/>"""
+  <!-- L bracket: along the top edge and down the side, just inside the lines -->
+  <polyline points="20,6.5 6.5,6.5 6.5,13" fill="none" stroke="{p['primary']}"
+            stroke-width="2" stroke-linecap="square"/>
+  <!-- square stud over the corner -->
+  <rect x="1" y="1" width="6" height="6" fill="{p['primary_hi']}"
+        stroke="{p['primary_dark']}" stroke-width="1"/>"""
 
 
 def panel_svg(p):
-    cap = side_cap(p)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-  <!-- panel fill, only inside the two end caps: between them CSS paints the fill
-       (so the crests can sit above it). Keep both equal: bg at 95%. -->
-  <clipPath id="caps">
-    <rect x="0" y="0" width="{SLICE_LR}" height="{H}"/>
-    <rect x="{W - SLICE_LR}" y="0" width="{SLICE_LR}" height="{H}"/>
-  </clipPath>
-  <polygon points="{octagon(1, C)}" fill="{p['bg']}" fill-opacity="0.95" clip-path="url(#caps)"/>
+    b = corner_bracket(p)
+    mirrors = ["", f'transform="translate({W},0) scale(-1,1)"',
+               f'transform="translate(0,{H}) scale(1,-1)"',
+               f'transform="translate({W},{H}) scale(-1,-1)"']
+    corners = "\n".join(f"  <g {m}>{b}\n  </g>" for m in mirrors)
+    # crispEdges: draw straight lines without anti-aliasing, so they stay knife-sharp
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"
+     shape-rendering="crispEdges">
+  <!-- no fill: CSS paints the panel's background under the whole frame -->
   <!-- gold outer line -->
-  <polygon points="{octagon(1, C)}" fill="none" stroke="{p['primary']}" stroke-opacity="0.85" stroke-width="2"/>
+  <polygon points="{rect(1)}" fill="none" stroke="{p['primary']}" stroke-opacity="0.85" stroke-width="2"/>
   <!-- black hairline just inside it -->
-  <polygon points="{octagon(3, C - 1)}" fill="none" stroke="black" stroke-opacity="0.85" stroke-width="1.6"/>
+  <polygon points="{rect(3)}" fill="none" stroke="black" stroke-opacity="0.85" stroke-width="2"/>
   <!-- faint inner gold line -->
-  <polygon points="{octagon(5, C - 2)}" fill="none" stroke="{p['primary_dark']}" stroke-width="1"/>
-  <g>{cap}
-  </g>
-  <g transform="translate({W},0) scale(-1,1)">{cap}
-  </g>
+  <polygon points="{rect(4.5)}" fill="none" stroke="{p['primary_dark']}" stroke-width="1"/>
+{corners}
 </svg>
 """
 
