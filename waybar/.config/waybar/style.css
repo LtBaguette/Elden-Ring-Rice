@@ -39,7 +39,10 @@ window#waybar {
     border-width: 8px 14px;
     border-image: url("file:///home/ltbaguette/.config/elden-theme/current/frame/panel.png") 16 28 / 8px 14px stretch;
     padding: 0 2px;
-    /* crests on top of the panel's fill (bg at 95%, same as the frame image's fill) */
+    /* crests on top of the panel's fill (bg at 95%, same as the frame image's fill).
+     * The fill stays inside the frame (padding-box): the frame image fills its own
+     * border area, cut corners included, so nothing dark shows outside the cuts.
+     * GTK clips background-color with the LAST layer's clip value, hence padding-box last. */
     background-image:
         url("file:///home/ltbaguette/.config/elden-theme/current/frame/crest-top.png"),
         url("file:///home/ltbaguette/.config/elden-theme/current/frame/crest-bottom.png");
@@ -47,7 +50,7 @@ window#waybar {
     background-position: center top, center bottom;
     background-repeat: no-repeat;
     background-origin: border-box, border-box;
-    background-clip: border-box, border-box;
+    background-clip: border-box, padding-box;
     background-color: alpha(@bg, 0.95);
 }
 
