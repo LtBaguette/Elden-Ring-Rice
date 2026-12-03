@@ -43,6 +43,7 @@ waypaper/.config/waypaper/       ->  ~/.config/waypaper/
 theme/.config/elden-theme/       ->  ~/.config/elden-theme/        (colour themes)
 fonts/.local/share/fonts/cinzel  ->  ~/.local/share/fonts/cinzel   (Cinzel, OFL)
 bin/.local/bin/elden-theme       ->  ~/.local/bin/elden-theme      (theme switcher)
+waybar/.config/waybar/           ->  ~/.config/waybar/             (bar: config.jsonc + style.css)
 wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring (not stowed)
 ```
 
@@ -87,6 +88,12 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 | primary_dark | #8a6d1f | #7a1f2b dried blood |
 | accent | #d9822b erdtree amber | #c9a227 gold |
 | accent2 | #b5541f ember | #8a6d1f tarnished gold |
+
+## Waybar
+- Floating islands (left: rune + Roman-numeral workspaces, centre: window title, right:
+  tray/audio/brightness/network/bluetooth/battery/clock). Autostarted from `hyprland.lua`.
+- Reload: `pkill -SIGUSR2 waybar` (style.css also auto-reloads on save). `elden-theme`
+  sends SIGUSR2 so the bar picks up the new palette.
 
 ## Fonts
 - Cinzel (headings/UI accents; variable font, weights Regular–Black) — family name `Cinzel`.
