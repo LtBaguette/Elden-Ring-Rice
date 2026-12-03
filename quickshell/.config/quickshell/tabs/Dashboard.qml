@@ -39,17 +39,8 @@ Item {
         height: page.height - y
     }
 
-    // Notifications (step 3)
-    Card {
+    Notifications {
         x: page.width - page.rightW; y: 0
         width: page.rightW; height: page.height
-        title: "NOTIFICATIONS"
-        Text {
-            anchors.centerIn: parent
-            text: "Nothing new"
-            color: Theme.fg_dim
-            font.family: Theme.mono
-            font.pixelSize: 12
-        }
     }
 }
