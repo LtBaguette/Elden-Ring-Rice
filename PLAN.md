@@ -10,7 +10,7 @@ One phase per session. Tick items off as they're done.
   Media (MPRIS) and Performance (CPU/RAM/heat/disk, battery, power profile)
 - [x] **3 — Hyprland look**: borders, gaps, rounding, shadows, blur
 - [x] **4 — Launcher + notifications**: rofi launcher (SUPER+R) + rune power menu; notifications = Quickshell (2b, dunst masked)
-- [ ] **5 — Lock/idle**: hyprlock, hypridle
+- [x] **5 — Lock/idle**: Great Rune hyprlock (`elden-lock`), hypridle, "YOU DIED" idle overlay
 - [ ] **6 — Terminal + fastfetch**: kitty, fastfetch
 - [ ] **7 — GTK/Qt/cursor/icons** (cursor done: own Elden-Ring theme)
 - [ ] **8 — Polish**: animations (heavy "trapdoor/slam/drag" motion for windows, workspaces,

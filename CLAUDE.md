@@ -21,7 +21,7 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
   - `hypr/.config/hypr/hyprland.conf` is a stale hyprlang leftover; Hyprland ignores it. Safe to delete.
 - sudo needs a password: the user runs sudo commands in their own terminal (kitty, Super+Q),
   not via `!` in Claude Code (no TTY there).
-- Installed: waybar, quickshell, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend), yay (AUR helper), hyprlock, hypridle, kitty, wofi, rofi, grim/slurp, stow.
+- Installed: hypridle (configured, phase 5), waybar, quickshell, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend), yay (AUR helper), hyprlock, hypridle, kitty, wofi, rofi, grim/slurp, stow.
   dunst is installed but **masked** (`systemctl --user mask dunst`) because Quickshell is the
   notification daemon; undo with `systemctl --user unmask dunst`.
 - Wallpaper: `awww-daemon` + `waypaper --restore` autostart in `hyprland.lua`. waypaper
@@ -153,6 +153,21 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   been lost when files were written).
 - Weather from wttr.in (location by IP), status picture `~/.local/share/elden-rice/avatar.png`,
   battery uses the flask images, brightness via brightnessctl (`intel_backlight`).
+
+## Lock + idle (phase 5)
+- Lock screen = hyprlock, idea "Great Rune": `hypr/.config/hypr/hyprlock.conf` (hyprlock still
+  uses hyprlang - that's correct, only Hyprland is Lua). Glowing Malenia rune, Cinzel clock/date,
+  password as text over a thin line + diamond, placeholder "You, I'm afraid, are maidenless".
+  Colours: `current/palette-hyprlock.conf` (`$primary`, `$glow`, ... per theme; keep in sync).
+- Always lock with `elden-lock` (bin package): links the current awww wallpaper to
+  `~/.cache/elden-rice/lock-wallpaper` (hyprlock's background), then runs hyprlock.
+  Safe preview: `elden-lock --grace 60` (any input unlocks). grim can't capture the lock screen.
+- Idle = `hypr/.config/hypr/hypridle.conf`: 4 min `qs ipc call youdied die` (on resume `revive`),
+  5 min `loginctl lock-session` (-> elden-lock), 10 min screen off, lock before sleep.
+  Screen on/off in Lua Hyprland: `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`.
+- "YOU DIED" = `quickshell/YouDied.qml`, overlay layer, namespace `elden-youdied`; picture is the
+  user's screenshot `~/.local/share/elden-rice/you-died.png` (untracked, like the rune).
+- Restart hypridle after edits: `pkill hypridle; hypridle &`.
 
 ## Cursor
 - Own cursor theme `Elden-Ring` (umber fill, parchment outline). Shapes come from the user's
