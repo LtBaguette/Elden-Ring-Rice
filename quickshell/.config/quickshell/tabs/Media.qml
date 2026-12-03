@@ -1,0 +1,277 @@
+// Media tab — whatever is playing (Spotify, Firefox, mpv...): any player that supports
+// MPRIS, the standard Linux "media player remote control" interface.
+// Shows the cover, title/artist/album, a progress bar (click to jump) and controls.
+// With several players open, buttons at the top-right switch between them.
+import QtQuick
+import Quickshell
+import Quickshell.Services.Mpris
+import qs
+
+Item {
+    id: page
+    readonly property var players: Mpris.players.values
+    property int chosen: -1     // index picked by the user; -1 = automatic
+    // automatic choice: the first one that's playing, else the first one
+    readonly property var player: {
+        if (chosen >= 0 && chosen < players.length) return players[chosen];
+        return players.find(p => p.isPlaying) || players[0] || null;
+    }
+
+    function time(s) {
+        s = Math.max(0, Math.floor(s));
+        return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    // MPRIS doesn't push the position continuously; ask for it every second while playing
+    Timer {
+        interval: 1000
+        running: page.visible && page.player !== null && page.player.isPlaying
+        repeat: true
+        onTriggered: page.player.positionChanged()
+    }
+
+    // ---- Nothing playing ----------------------------------------------------------
+    Column {
+        anchors.centerIn: parent
+        visible: page.player === null
+        spacing: 10
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "󰝛"
+            color: Theme.primary_dark
+            font.family: Theme.mono
+            font.pixelSize: 64
+        }
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "Nothing is playing"
+            color: Theme.fg_dim
+            font.family: Theme.serif
+            font.pixelSize: 18
+            font.weight: Font.Bold
+        }
+    }
+
+    // ---- Player ---------------------------------------------------------------------
+    Item {
+        anchors.fill: parent
+        visible: page.player !== null
+
+        // Cover art in a thin gold frame
+        Rectangle {
+            id: cover
+            width: parent.height; height: parent.height
+            color: Theme.bg
+            border.color: Theme.primary_dark
+            border.width: 1
+            Image {
+                id: art
+                anchors.fill: parent
+                anchors.margins: 6
+                source: page.player ? page.player.trackArtUrl : ""
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                smooth: true
+                mipmap: true
+            }
+            Text {   // no cover: a music note
+                anchors.centerIn: parent
+                visible: art.status !== Image.Ready
+                text: "󰝚"
+                color: Theme.primary_dark
+                font.family: Theme.mono
+                font.pixelSize: 96
+            }
+        }
+
+        Item {
+            id: info
+            anchors.left: cover.right
+            anchors.leftMargin: 28
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+
+            // Player switcher (only with more than one player)
+            Row {
+                anchors.right: parent.right
+                spacing: 6
+                visible: page.players.length > 1
+                Repeater {
+                    model: page.players
+                    Rectangle {
+                        required property var modelData
+                        required property int index
+                        readonly property bool active: modelData === page.player
+                        width: label.implicitWidth + 16; height: 22
+                        color: active ? Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.2) : "transparent"
+                        border.color: active ? Theme.primary : Theme.primary_dark
+                        border.width: 1
+                        Text {
+                            id: label
+                            anchors.centerIn: parent
+                            text: modelData.identity
+                            color: parent.active ? Theme.primary_hi : Theme.fg_dim
+                            font.family: Theme.mono
+                            font.pixelSize: 11
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: page.chosen = parent.index
+                        }
+                    }
+                }
+            }
+
+            Column {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.topMargin: 30
+                spacing: 8
+
+                Text {
+                    text: page.player ? page.player.identity.toUpperCase() : ""
+                    color: Theme.fg_dim
+                    font.family: Theme.serif
+                    font.pixelSize: 12
+                    font.weight: Font.Bold
+                    font.letterSpacing: 2
+                }
+                Text {
+                    width: parent.width
+                    text: page.player ? page.player.trackTitle || "Unknown title" : ""
+                    color: Theme.primary_hi
+                    font.family: Theme.serif
+                    font.pixelSize: 26
+                    font.weight: Font.Bold
+                    wrapMode: Text.Wrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                }
+                Text {
+                    width: parent.width
+                    text: page.player ? page.player.trackArtist : ""
+                    visible: text !== ""
+                    color: Theme.fg
+                    font.family: Theme.mono
+                    font.pixelSize: 15
+                    elide: Text.ElideRight
+                }
+                Text {
+                    width: parent.width
+                    text: page.player ? page.player.trackAlbum : ""
+                    visible: text !== ""
+                    color: Theme.fg_dim
+                    font.family: Theme.mono
+                    font.pixelSize: 13
+                    elide: Text.ElideRight
+                }
+            }
+
+            // Progress bar + times, then the controls
+            Column {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                spacing: 14
+
+                Item {
+                    width: parent.width
+                    height: 26
+                    visible: page.player !== null && page.player.lengthSupported && page.player.length > 0
+                    Rectangle {
+                        id: track
+                        width: parent.width; height: 6
+                        color: Theme.bg
+                        border.color: Theme.primary_dark
+                        border.width: 1
+                        Rectangle {
+                            x: 1; y: 1
+                            height: parent.height - 2
+                            width: page.player && page.player.length > 0
+                                   ? (parent.width - 2) * Math.min(1, page.player.position / page.player.length) : 0
+                            color: Theme.primary
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            anchors.margins: -8
+                            enabled: page.player !== null && page.player.canSeek
+                            cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                            onClicked: (e) => page.player.position = page.player.length * Math.max(0, Math.min(1, (e.x - 8) / track.width))
+                        }
+                    }
+                    Text {
+                        anchors.left: parent.left; anchors.bottom: parent.bottom
+                        text: page.player ? page.time(page.player.position) : ""
+                        color: Theme.fg_dim; font.family: Theme.mono; font.pixelSize: 11
+                    }
+                    Text {
+                        anchors.right: parent.right; anchors.bottom: parent.bottom
+                        text: page.player ? page.time(page.player.length) : ""
+                        color: Theme.fg_dim; font.family: Theme.mono; font.pixelSize: 11
+                    }
+                }
+
+                Row {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    spacing: 34
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "󰒮"
+                        opacity: page.player && page.player.canGoPrevious ? 1 : 0.35
+                        color: prevMouse.containsMouse ? Theme.primary_hi : Theme.primary
+                        font.family: Theme.mono; font.pixelSize: 28
+                        MouseArea {
+                            id: prevMouse
+                            anchors.fill: parent; anchors.margins: -6
+                            hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            onClicked: if (page.player && page.player.canGoPrevious) page.player.previous()
+                        }
+                    }
+
+                    // Play/pause on a gold diamond
+                    Item {
+                        width: 62; height: 62
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: 44; height: 44
+                            rotation: 45
+                            color: playMouse.containsMouse ? Theme.primary_hi : Theme.primary
+                            border.color: Theme.primary_dark
+                            border.width: 2
+                        }
+                        Text {
+                            anchors.centerIn: parent
+                            text: page.player && page.player.isPlaying ? "󰏤" : "󰐊"
+                            color: Theme.bg
+                            font.family: Theme.mono; font.pixelSize: 26
+                        }
+                        MouseArea {
+                            id: playMouse
+                            anchors.fill: parent
+                            hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            onClicked: if (page.player && page.player.canTogglePlaying) page.player.togglePlaying()
+                        }
+                    }
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "󰒭"
+                        opacity: page.player && page.player.canGoNext ? 1 : 0.35
+                        color: nextMouse.containsMouse ? Theme.primary_hi : Theme.primary
+                        font.family: Theme.mono; font.pixelSize: 28
+                        MouseArea {
+                            id: nextMouse
+                            anchors.fill: parent; anchors.margins: -6
+                            hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            onClicked: if (page.player && page.player.canGoNext) page.player.next()
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

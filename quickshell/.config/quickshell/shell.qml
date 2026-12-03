@@ -3,6 +3,7 @@
 // (toasts top-right; history on the Dashboard). Waybar stays the bar.
 //
 // Open/close from anywhere:   qs ipc call panel toggle      (waybar pill, SUPER+D)
+// Open on a tab:              qs ipc call panel tab media   (dashboard|media|performance)
 // Notifications:              qs ipc call notifs clear | dnd
 // After a theme switch:       qs ipc call theme reload      (elden-theme does this)
 // Debug: run `qs` in a terminal to see errors; it reloads by itself when a file is saved.
@@ -18,6 +19,7 @@ ShellRoot {
     Toasts { hidden: root.panelOpen }
 
     Panel {
+        id: panel
         open: root.panelOpen
         onCloseRequested: root.panelOpen = false
     }
@@ -27,6 +29,12 @@ ShellRoot {
         function toggle(): void { root.panelOpen = !root.panelOpen; }
         function open(): void { root.panelOpen = true; }
         function close(): void { root.panelOpen = false; }
+        // open on a tab: qs ipc call panel tab dashboard|media|performance
+        function tab(name: string): void {
+            const i = ["dashboard", "media", "performance"].indexOf(name);
+            if (i >= 0) panel.tab = i;
+            root.panelOpen = true;
+        }
     }
 
     // qs ipc call notifs clear | dnd   (e.g. for keybinds)

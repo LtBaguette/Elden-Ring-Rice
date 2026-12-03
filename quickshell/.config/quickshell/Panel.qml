@@ -125,10 +125,11 @@ PanelWindow {
             anchors.bottom: parent.bottom
 
             Dashboard { anchors.fill: parent; visible: panel.tab === 0 }
+            Media { anchors.fill: parent; visible: panel.tab === 1 }
             Text {
                 anchors.centerIn: parent
-                visible: panel.tab !== 0
-                text: panel.tab === 1 ? "Media — coming in step 4" : "Performance — coming in step 5"
+                visible: panel.tab === 2
+                text: "Performance — coming in step 5"
                 color: Theme.fg_dim
                 font.family: Theme.serif
                 font.pixelSize: 16
