@@ -6,6 +6,7 @@
 // Open on a tab:              qs ipc call panel tab media   (dashboard|media|performance)
 // Notifications:              qs ipc call notifs clear | dnd
 // After a theme switch:       qs ipc call theme reload      (elden-theme does this)
+// Idle screen (hypridle):      qs ipc call youdied die | revive
 // Debug: run `qs` in a terminal to see errors; it reloads by itself when a file is saved.
 import QtQuick
 import Quickshell
@@ -42,6 +43,15 @@ ShellRoot {
         target: "notifs"
         function clear(): void { Notifs.clearAll(); }
         function dnd(): void { Notifs.dnd = !Notifs.dnd; }
+    }
+
+    // "YOU DIED" idle screen, driven by hypridle (see hypr/hypridle.conf)
+    YouDied { id: youDied }
+
+    IpcHandler {
+        target: "youdied"
+        function die(): void { youDied.dead = true; }
+        function revive(): void { youDied.dead = false; }
     }
 
     IpcHandler {
