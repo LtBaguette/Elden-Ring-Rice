@@ -1,0 +1,108 @@
+/* Waybar — Elden Ring rice: floating islands, gold accents, Cinzel type.
+ * Colours: @bg, @primary, ... come from the active theme (switch with `elden-theme`).
+ * Waybar uses GTK3 CSS: a subset of web CSS (no flexbox/grid; @define-color variables). */
+
+@import url("file:///home/ltbaguette/.config/elden-theme/current/palette.css");
+
+* {
+    /* Cinzel for letters; glyphs it lacks (icons) fall back to the Nerd Font */
+    font-family: "Cinzel", "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* The bar itself is invisible; only the three islands are drawn */
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+/* ---- Islands ------------------------------------------------------------ */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: alpha(@bg, 0.88);
+    border: 1px solid @primary_dark;
+    border-radius: 12px;
+    padding: 0 10px;
+}
+
+/* No window focused (empty workspace): hide the centre island */
+window#waybar.empty .modules-center {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* Every module gets a bit of breathing room */
+#custom-rune, #workspaces, #window, #tray, #pulseaudio, #backlight,
+#network, #bluetooth, #battery, #clock {
+    padding: 0 6px;
+}
+
+tooltip {
+    background: @surface;
+    border: 1px solid @primary_dark;
+    border-radius: 8px;
+}
+tooltip label { color: @fg; }
+
+/* ---- Left: rune + workspaces ------------------------------------------- */
+#custom-rune {
+    font-family: "Noto Sans Runic";
+    font-size: 18px;
+    color: @primary;
+    padding-right: 10px;
+}
+#custom-rune:hover { color: @primary_hi; }
+
+#workspaces button {
+    color: @fg_dim;
+    background: transparent;
+    padding: 0 7px;
+    margin: 5px 1px;
+    border-radius: 8px;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+#workspaces button.empty { color: alpha(@fg_dim, 0.45); }   /* nothing open there */
+#workspaces button:hover {
+    color: @primary_hi;
+    background: @surface_hi;
+}
+#workspaces button.active {
+    color: @bg;
+    background: @primary;
+}
+#workspaces button.urgent {
+    color: @fg;
+    background: @red;
+}
+
+/* ---- Centre: window title ---------------------------------------------- */
+#window {
+    color: @primary;
+    letter-spacing: 1px;
+}
+
+/* ---- Right: system ----------------------------------------------------- */
+#pulseaudio, #backlight, #network, #bluetooth, #battery { color: @fg; }
+#pulseaudio.muted, #network.disconnected,
+#bluetooth.off, #bluetooth.disabled { color: @fg_dim; }
+
+#battery.charging, #battery.plugged { color: @green_hi; }
+#battery.warning:not(.charging) { color: @accent; }
+#battery.critical:not(.charging) {
+    color: @red_hi;
+    animation: flicker 1s steps(2) infinite;   /* blinks when nearly empty */
+}
+@keyframes flicker { to { color: @fg; } }
+
+#clock {
+    color: @primary;
+    font-weight: 700;
+}
+
+#tray > .needs-attention { background: @red; border-radius: 6px; }

@@ -1,0 +1,112 @@
+// Waybar — Elden Ring rice
+// Layout: three floating "islands" (left / centre / right). Their look lives in style.css.
+// Colours come from ~/.config/elden-theme/current/palette.css (imported in style.css).
+// Reload after editing:  pkill -SIGUSR2 waybar     (or just restart: pkill waybar; waybar &)
+// Docs: man waybar, man waybar-<module>   e.g. man waybar-hyprland-workspaces
+{
+    "layer": "top",              // draw above normal windows
+    "position": "top",
+    "height": 34,
+    // Gap between the bar and the screen edges; left/right match Hyprland's gaps_out (20)
+    "margin-top": 8,
+    "margin-left": 20,
+    "margin-right": 20,
+    "spacing": 4,                // pixels between modules inside an island
+    "reload_style_on_change": true, // re-read style.css automatically when it's saved
+
+    "modules-left":   ["custom/rune", "hyprland/workspaces"],
+    "modules-center": ["hyprland/window"],
+    "modules-right":  ["tray", "pulseaudio", "backlight", "network", "bluetooth", "battery", "clock"],
+
+    // ---------------------------------------------------------------- left
+    // ᛉ (Algiz rune) as a small emblem. Click: open the wallpaper picker.
+    "custom/rune": {
+        "format": "ᛉ",
+        "tooltip-format": "Choose wallpaper",
+        "on-click": "waypaper"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "I", "2": "II", "3": "III", "4": "IV", "5": "V",
+            "6": "VI", "7": "VII", "8": "VIII", "9": "IX", "10": "X"
+        },
+        // Always show I–V even when empty, so the bar doesn't jump around
+        "persistent-workspaces": { "*": 5 },
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1"
+    },
+
+    // ---------------------------------------------------------------- centre
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 48,
+        "separate-outputs": true   // each monitor shows its own focused window
+    },
+
+    // ---------------------------------------------------------------- right
+    "tray": {                      // icons of nm-applet, blueman-applet, etc.
+        "icon-size": 15,
+        "spacing": 8
+    },
+
+    "pulseaudio": {                // works with PipeWire via pipewire-pulse
+        "format": "{icon} {volume}",
+        "format-muted": "󰝟 muted",
+        "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",                                   // mixer window
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "network": {
+        "format-wifi": "󰖩",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "tooltip-format-disconnected": "Offline",
+        "on-click": "kitty -e nmtui"   // text UI to pick a Wi-Fi network
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "states": { "warning": 25, "critical": 10 },  // adds CSS classes .warning / .critical
+        "format": "{icon} {capacity}",
+        "format-charging": "󰂄 {capacity}",
+        "format-plugged": "󰚥 {capacity}",
+        "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %d %B}",   // click to toggle the date
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<b>{}</b>",
+                "today": "<b><u>{}</u></b>"
+            }
+        }
+    }
+}
