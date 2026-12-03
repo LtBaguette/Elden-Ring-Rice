@@ -27,3 +27,8 @@
 @define-color gold         #c9a227;
 @define-color gold_hi      #f0c75e;
 @define-color black_hi     #5e4a35;
+
+/* Scarlet rot: fixed (same in every theme), for things that are always rot-coloured */
+@define-color rot          #b3302e;
+@define-color rot_hi       #d04a3a;
+@define-color rot_dark     #7a1f2b;

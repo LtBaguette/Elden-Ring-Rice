@@ -28,6 +28,10 @@ local p = {
     gold         = "#c9a227",
     gold_hi      = "#f0c75e",
     black_hi     = "#5e4a35",
+    -- Scarlet rot: fixed (same in every theme), for things that are always rot-coloured
+    rot          = "#b3302e",
+    rot_hi       = "#d04a3a",
+    rot_dark     = "#7a1f2b",
 }
 
 -- Hyprland colour string, e.g. p.hypr("primary", "ee") -> "rgba(c9a227ee)"
