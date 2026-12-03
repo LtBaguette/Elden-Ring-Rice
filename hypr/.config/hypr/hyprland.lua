@@ -134,7 +134,7 @@ hl.config({
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
-        inactive_opacity = 0.88,     -- unfocused windows slightly see-through (blurred behind)
+        inactive_opacity = 0.7,      -- unfocused windows see-through (blurred behind)
 
         -- Shadow: on the focused window it's a faint gold glow, on the others a plain dark shadow
         shadow = {
