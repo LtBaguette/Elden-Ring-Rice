@@ -6,7 +6,7 @@
 {
     "layer": "top",              // draw above normal windows
     "position": "top",
-    "height": 34,
+    "height": 40,
     // Gap between the bar and the screen edges; left/right match Hyprland's gaps_out (20)
     "margin-top": 8,
     "margin-left": 20,

@@ -22,47 +22,50 @@ window#waybar {
 }
 
 /* ---- Panels ------------------------------------------------------------- */
-/* Each island is a framed panel, layered like this (outside -> inside):
- *   black outline (box-shadow) | tarnished-gold border | black hairline (inset box-shadow)
- *   | dark panel with gold L-brackets in the corners (background layers).
- * The corner brackets are tiny solid "gradients": GTK can't draw shapes, but it can paint
- * several sized/positioned background layers, and those still follow the theme colours.
- * Layers listed first are painted on top. */
+/* Each island is an ornate framed panel. The frame is a picture drawn by
+ * ~/.config/elden-theme/make-frames.py in the active theme's colours:
+ *   panel.png        - chamfered corners with a diamond + filigree, triple border lines.
+ *                      Used as a "border-image": cut into 9 pieces; the 4 corners stay
+ *                      as drawn, the edges stretch to the panel's size.
+ *   crest-*.png      - filigree crests, placed in the middle of the top and bottom edges.
+ * Images are drawn at 2x, so the numbers in the image (16, 28) are double the on-screen
+ * border widths (8px, 14px). */
 .modules-left,
 .modules-center,
 .modules-right {
-    border: 1px solid @primary_dark;
-    border-radius: 0;                     /* sharp corners */
-    margin-bottom: 4px;                   /* room for the drop shadow below */
-    padding: 0 12px;
-    box-shadow:
-        inset 0 0 0 1px alpha(black, 0.85),   /* black hairline just inside the gold */
-        0 0 0 1px alpha(black, 0.8),          /* black outline just outside it */
-        0 2px 4px alpha(black, 0.7);          /* soft drop shadow */
+    border-radius: 0;
+    border-style: solid;
+    border-width: 8px 14px;
+    border-image: url("file:///home/ltbaguette/.config/elden-theme/current/frame/panel.png") 16 28 / 8px 14px stretch;
+    padding: 0 2px;
+    /* Background layers, top first: two crests, then the panel's fill in 3 pieces.
+     * The frame image only fills its two end caps (so the cut corners stay cut); these
+     * fill everything between them: the content area, plus a strip half its height
+     * placed just above it (position -100%) and one just below it (200%), reaching into
+     * the top and bottom border bands. Percentages keep them aligned at any height.
+     * The crests are painted above that fill.
+     * The fill is a one-colour gradient because background-color can't be limited like
+     * this. Same colour as the frame's fill: bg at 95%. */
+    background-color: transparent;
     background-image:
-        /* corner brackets: a 12x2 bar + a 2x12 bar per corner */
-        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
-        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
-        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
-        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
-        /* the panel: dark, a touch lighter at the top, almost opaque */
-        linear-gradient(to bottom, alpha(@surface, 0.96), alpha(@bg, 0.96));
-    background-size:
-        12px 2px, 2px 12px,  12px 2px, 2px 12px,
-        12px 2px, 2px 12px,  12px 2px, 2px 12px,
-        100% 100%;
-    background-position:
-        left top,     left top,      right top,    right top,
-        left bottom,  left bottom,   right bottom, right bottom,
-        center;
+        url("file:///home/ltbaguette/.config/elden-theme/current/frame/crest-top.png"),
+        url("file:///home/ltbaguette/.config/elden-theme/current/frame/crest-bottom.png"),
+        linear-gradient(alpha(@bg, 0.95), alpha(@bg, 0.95)),
+        linear-gradient(alpha(@bg, 0.95), alpha(@bg, 0.95)),
+        linear-gradient(alpha(@bg, 0.95), alpha(@bg, 0.95));
+    background-size: 60px 8px, 60px 8px, 100% 100%, 100% 50%, 100% 50%;
+    background-position: center top, center bottom, 0 0, 0 -100%, 0 200%;
     background-repeat: no-repeat;
+    background-origin: border-box, border-box, padding-box, padding-box, padding-box;
+    background-clip: border-box;
 }
 
 /* No window focused (empty workspace): hide the centre panel completely */
 window#waybar.empty .modules-center {
     background-image: none;
+    background-color: transparent;
+    border-image: none;
     border-color: transparent;
-    box-shadow: none;
 }
 
 /* Every module gets a bit of breathing room */
@@ -103,7 +106,7 @@ tooltip label { color: @fg; }
     color: @fg_dim;
     background: transparent;
     padding: 0 8px;
-    margin: 4px 1px;
+    margin: 1px 1px;             /* small: the panel must stay 40px tall to fit its frame */
     border-radius: 0;
     box-shadow: none;
     transition: all 0.2s ease;
