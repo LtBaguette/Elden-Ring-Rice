@@ -12,16 +12,19 @@ import Quickshell.Services.Notifications
 
 Singleton {
     id: root
-    property var history: []   // [{ n: Notification, time: Date }]
-    property var popups: []    // same objects, while their toast is visible
+    property var history: []   // [{ id: number, n: Notification, time: Date }]
+    property var popups: []    // same entries, while their toast is visible
     property bool dnd: false
+    property int nextId: 0
 
+    // Entries are matched by `id`, not by object: a Repeater's modelData is a copy of the
+    // entry, so `e !== entry` was always true and toasts never went away.
     function remove(entry) {
-        history = history.filter(e => e !== entry);
-        popups = popups.filter(e => e !== entry);
+        history = history.filter(e => e.id !== entry.id);
+        popups = popups.filter(e => e.id !== entry.id);
     }
     function hidePopup(entry) {
-        popups = popups.filter(e => e !== entry);
+        popups = popups.filter(e => e.id !== entry.id);
     }
     function clearAll() {
         for (const e of history.slice())
@@ -37,7 +40,7 @@ Singleton {
 
         onNotification: (n) => {
             n.tracked = true;       // keep it (otherwise it's dropped immediately)
-            const entry = { n: n, time: new Date() };
+            const entry = { id: root.nextId++, n: n, time: new Date() };
             root.history = [entry].concat(root.history);
             if (!root.dnd)
                 root.popups = [entry].concat(root.popups).slice(0, 4);
