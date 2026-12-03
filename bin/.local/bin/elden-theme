@@ -47,3 +47,7 @@ echo "Switched to: $theme"
 
 # --- Reload running programs -------------------------------------------------
 # Filled in as later phases start reading the theme (Hyprland, waybar, kitty, ...).
+# "|| true": a program that isn't running is not an error.
+
+# waybar: SIGUSR2 makes it reload its config and CSS (which imports current/palette.css)
+pkill -SIGUSR2 -x waybar || true
