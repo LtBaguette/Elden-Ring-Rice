@@ -1,4 +1,4 @@
-/* Waybar — Elden Ring rice: floating islands, gold accents, Cinzel type.
+/* Waybar — Elden Ring rice: sharp-cornered framed panels (like the game's menus), Cinzel type.
  * Colours: @bg, @primary, ... come from the active theme (switch with `elden-theme`).
  * Waybar uses GTK3 CSS: a subset of web CSS (no flexbox/grid; @define-color variables). */
 
@@ -10,6 +10,7 @@
     font-size: 14px;
     font-weight: 600;
     min-height: 0;
+    text-shadow: 0 1px 2px alpha(black, 0.9);   /* engraved look, like the game's menu text */
     border: none;
     border-radius: 0;
 }
@@ -20,32 +21,67 @@ window#waybar {
     color: @fg;
 }
 
-/* ---- Islands ------------------------------------------------------------ */
+/* ---- Panels ------------------------------------------------------------- */
+/* Each island is a framed panel, layered like this (outside -> inside):
+ *   black outline (box-shadow) | tarnished-gold border | black hairline (inset box-shadow)
+ *   | dark panel with gold L-brackets in the corners (background layers).
+ * The corner brackets are tiny solid "gradients": GTK can't draw shapes, but it can paint
+ * several sized/positioned background layers, and those still follow the theme colours.
+ * Layers listed first are painted on top. */
 .modules-left,
 .modules-center,
 .modules-right {
-    background: alpha(@bg, 0.88);
     border: 1px solid @primary_dark;
-    border-radius: 12px;
-    padding: 0 10px;
+    border-radius: 0;                     /* sharp corners */
+    margin-bottom: 4px;                   /* room for the drop shadow below */
+    padding: 0 12px;
+    box-shadow:
+        inset 0 0 0 1px alpha(black, 0.85),   /* black hairline just inside the gold */
+        0 0 0 1px alpha(black, 0.8),          /* black outline just outside it */
+        0 2px 4px alpha(black, 0.7);          /* soft drop shadow */
+    background-image:
+        /* corner brackets: a 12x2 bar + a 2x12 bar per corner */
+        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
+        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
+        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
+        linear-gradient(@primary, @primary), linear-gradient(@primary, @primary),
+        /* the panel: dark, a touch lighter at the top, almost opaque */
+        linear-gradient(to bottom, alpha(@surface, 0.96), alpha(@bg, 0.96));
+    background-size:
+        12px 2px, 2px 12px,  12px 2px, 2px 12px,
+        12px 2px, 2px 12px,  12px 2px, 2px 12px,
+        100% 100%;
+    background-position:
+        left top,     left top,      right top,    right top,
+        left bottom,  left bottom,   right bottom, right bottom,
+        center;
+    background-repeat: no-repeat;
 }
 
-/* No window focused (empty workspace): hide the centre island */
+/* No window focused (empty workspace): hide the centre panel completely */
 window#waybar.empty .modules-center {
-    background: transparent;
+    background-image: none;
     border-color: transparent;
+    box-shadow: none;
 }
 
 /* Every module gets a bit of breathing room */
 #custom-rune, #workspaces, #window, #tray, #pulseaudio, #backlight,
 #network, #bluetooth, #custom-flask, #clock {
-    padding: 0 6px;
+    padding: 0 7px;
 }
 
+/* Thin dark-gold dividers between the modules of the right panel */
+.modules-right > widget > * {
+    border-left: 1px solid alpha(@primary_dark, 0.55);
+}
+.modules-right > widget:first-child > * { border-left: none; }
+
 tooltip {
-    background: @surface;
+    background: alpha(@bg, 0.97);
     border: 1px solid @primary_dark;
-    border-radius: 8px;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px black;
 }
 tooltip label { color: @fg; }
 
@@ -58,7 +94,7 @@ tooltip label { color: @fg; }
     background-repeat: no-repeat;
     background-position: center;
     min-width: 26px;
-    margin: 3px 6px 3px 0;
+    margin: 3px 0;
     opacity: 0.9;
 }
 #custom-rune:hover { opacity: 1; }
@@ -66,29 +102,34 @@ tooltip label { color: @fg; }
 #workspaces button {
     color: @fg_dim;
     background: transparent;
-    padding: 0 7px;
-    margin: 5px 1px;
-    border-radius: 8px;
+    padding: 0 8px;
+    margin: 4px 1px;
+    border-radius: 0;
     box-shadow: none;
     transition: all 0.2s ease;
 }
 #workspaces button.empty { color: alpha(@fg_dim, 0.45); }   /* nothing open there */
 #workspaces button:hover {
-    color: @primary_hi;
-    background: @surface_hi;
+    color: @fg;
+    background: alpha(@primary, 0.12);
 }
+/* Active workspace: like a selected item in the game's menus — a warm glow rising
+ * from a gold line at the bottom, with brighter text */
 #workspaces button.active {
-    color: @bg;
-    background: @primary;
+    color: @primary_hi;
+    background: linear-gradient(to top, alpha(@primary, 0.35), alpha(@primary, 0.0));
+    box-shadow: inset 0 -2px @primary;
+    text-shadow: 0 0 6px alpha(@primary_hi, 0.6);
 }
 #workspaces button.urgent {
     color: @fg;
-    background: @red;
+    background: linear-gradient(to top, alpha(@red, 0.6), alpha(@red, 0.0));
+    box-shadow: inset 0 -2px @red_hi;
 }
 
 /* ---- Centre: window title ---------------------------------------------- */
 #window {
-    color: @primary;
+    color: @fg;                           /* parchment, like the game's menu titles */
     letter-spacing: 1px;
 }
 
@@ -133,4 +174,4 @@ tooltip label { color: @fg; }
     font-weight: 700;
 }
 
-#tray > .needs-attention { background: @red; border-radius: 6px; }
+#tray > .needs-attention { background: alpha(@red, 0.6); }

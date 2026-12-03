@@ -90,7 +90,8 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 | accent2 | #b5541f ember | #8a6d1f tarnished gold |
 
 ## Waybar
-- Floating islands (left: rune + Roman-numeral workspaces, centre: window title, right:
+- Sharp-cornered framed panels like the game menus (gold border, black hairlines, gold
+  corner brackets drawn as background-gradient layers). Left: rune + Roman-numeral workspaces, centre: window title, right:
   tray/audio/brightness/network/bluetooth/battery/clock). Autostarted from `hyprland.lua`.
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
   (game art: kept **outside the repo**, untracked; drawn via `#custom-rune` background-image).
