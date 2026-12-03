@@ -94,7 +94,7 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   tray/audio/brightness/network/bluetooth/battery/clock). Autostarted from `hyprland.lua`.
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
   (game art: kept **outside the repo**, untracked; drawn via `#custom-rune` background-image).
-- Battery = `custom/flask`: `scripts/flask-battery.sh` prints JSON with class `lvl-0..lvl-100`;
+- Battery = `custom/flask` (golden flask, fills from the bottom):
   style.css maps each to `~/.local/share/elden-rice/flask/flask-N.png`. Those images are
   generated (untracked) by `scripts/make-flask-icons.py ~/.local/share/elden-rice/flask-source.png
   ~/.local/share/elden-rice/flask`.

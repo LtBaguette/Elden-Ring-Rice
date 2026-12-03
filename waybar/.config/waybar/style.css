@@ -102,8 +102,8 @@ tooltip label { color: @fg; }
     color: @fg;
     background-repeat: no-repeat;
     background-position: left center;
-    background-size: 24px 24px;
-    padding-left: 26px;
+    background-size: 20px 20px;
+    padding-left: 23px;
 }
 /* One image per 10% (images live outside the repo: game art) */
 #custom-flask.lvl-0   { background-image: url("file:///home/ltbaguette/.local/share/elden-rice/flask/flask-0.png"); }
