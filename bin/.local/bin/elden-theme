@@ -4,6 +4,8 @@
 #   elden-theme                 show the active theme and the available ones
 #   elden-theme golden          switch to Golden
 #   elden-theme scarlet-rot     switch to Scarlet Rot
+#   elden-theme next            switch to the next theme (alphabetical, wraps around);
+#                               used by the rune in waybar
 #
 # How it works: every program reads its colours from
 # ~/.config/elden-theme/current/, and "current" is a symlink to one theme
@@ -35,6 +37,17 @@ if [[ $# -eq 0 ]]; then
 fi
 
 theme="$1"
+if [[ "$theme" == "next" ]]; then
+    # the theme after the active one in the list, or the first if the active is last
+    mapfile -t all < <(list_themes)
+    active=$(active_theme)
+    theme="${all[0]}"
+    for i in "${!all[@]}"; do
+        if [[ "${all[$i]}" == "$active" ]]; then
+            theme="${all[$(( (i + 1) % ${#all[@]} ))]}"
+        fi
+    done
+fi
 if [[ ! -f "$THEME_DIR/$theme/palette.lua" ]]; then
     echo "Unknown theme: $theme" >&2
     echo "Available: $(list_themes | tr '\n' ' ')" >&2
