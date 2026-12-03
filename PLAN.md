@@ -11,11 +11,11 @@ One phase per session. Tick items off as they're done.
 - [ ] **3 — Hyprland look**: borders, gaps, rounding, shadows, blur, animations
   (heavy "trapdoor/slam/drag" motion for windows, workspaces, rofi, the panel, toasts and
   waybar's workspaces; border gleam needs the gradient border from this phase)
-- [ ] **4 — Launcher + notifications**: launcher = rofi; notifications = Quickshell (done in 2b, dunst masked)
+- [x] **4 — Launcher + notifications**: rofi launcher (SUPER+R) + rune power menu; notifications = Quickshell (2b, dunst masked)
 - [ ] **5 — Lock/idle**: hyprlock, hypridle
 - [ ] **6 — Terminal + fastfetch**: kitty, fastfetch
 - [ ] **7 — GTK/Qt/cursor/icons** (cursor done: own Elden-Ring theme)
 - [ ] **8 — Polish**: keybind for `elden-theme` (maybe per-theme wallpaper), GRUB theme (`/boot/efi/grub/grub.cfg`), screenshots (grim/slurp), README
 
 ## Notes / follow-ups
-- `hyprland.lua` sets `menu = "hyprlauncher"`; switch to wofi in phase 4.
+- Launcher is rofi (wofi no longer used).

@@ -48,6 +48,7 @@ bin/.local/bin/elden-theme       ->  ~/.local/bin/elden-theme      (theme switch
 waybar/.config/waybar/           ->  ~/.config/waybar/             (bar: config.jsonc + style.css)
 cursors/.local/share/icons/Elden-Ring -> ~/.local/share/icons/Elden-Ring (cursor theme)
 quickshell/.config/quickshell/   ->  ~/.config/quickshell/          (panel + notifications)
+rofi/.config/rofi/               ->  ~/.config/rofi/                (launcher + power menu)
 wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring (not stowed)
 ```
 
@@ -118,6 +119,14 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   ~/.local/share/elden-rice/flask`.
 - Reload: `pkill -SIGUSR2 waybar` (style.css also auto-reloads on save). `elden-theme`
   sends SIGUSR2 so the bar picks up the new palette.
+
+## Rofi (launcher, SUPER+R; power menu from the rune)
+- rofi 2.x, native Wayland. `config.rasi` (behaviour) -> `elden.rasi` (look, bottom-centre,
+  frame `current/frame/rofi.png`) ; `power.rasi` (top-left, `rofi-power.png`) imports elden.rasi.
+- Colours: `current/palette.rasi` (hyphenated keys, e.g. `primary-dark`; keep in sync with
+  the other palette files). Blur: `blur-rofi` layer rule in hyprland.lua.
+- rasi gotchas: no double quotes inside comments (whole file silently ignored), no `_` in
+  names, no `\n` inside `[...]` optional blocks, no `@variables` in gradients.
 
 ## Quickshell (panel + notifications)
 - `qs` (autostarted) runs `~/.config/quickshell/shell.qml`; it hot-reloads on save, but

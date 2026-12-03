@@ -1,0 +1,116 @@
+/* rofi — Elden Ring rice: launcher look (bottom-centre panel, search at the bottom).
+ * Same frame as the waybar panels: cut corners with claw diamonds, triple lines, crests.
+ * Colours come from the active theme: ~/.config/elden-theme/current/palette.rasi
+ * (switch with `elden-theme`; rofi reads it fresh every time it opens).
+ *
+ * How rofi themes work: the window is a tree of boxes —
+ *   window > mainbox > { listview > element > { element-icon, element-text },
+ *                        inputbar > { textbox-search, entry } }
+ * Each box is styled by name, much like CSS selectors. '* { }' sets defaults for all. */
+
+@import "~/.config/elden-theme/current/palette.rasi"
+
+* {
+    font:             "JetBrainsMono Nerd Font 11";
+    background-color: transparent;   /* boxes are see-through unless set below */
+    text-color:       @fg;
+    spacing:          0;
+}
+
+/* ---- Outer frame --------------------------------------------------------- */
+/* The frame is a picture of the whole window, drawn by ~/.config/elden-theme/make-frames.py
+ * in the active theme's colours (rofi can't stretch a frame the way waybar's border-image
+ * does). So the size is fixed: width/height here must match ROFI_W/ROFI_H in that script.
+ * 'both' = scale the picture to the window's width and height. */
+window {
+    location:         south;         /* anchor to the bottom-centre of the screen */
+    anchor:           south;
+    y-offset:         -24px;         /* lift it 24px above the bottom edge (negative = up) */
+    width:            620px;
+    height:           470px;
+    background-color: transparent;   /* the picture has the dark, slightly see-through fill */
+    background-image: url("/home/ltbaguette/.config/elden-theme/current/frame/rofi.png", both);
+    border:           0;
+    border-radius:    0;
+    padding:          20px 24px;     /* keep the content clear of the frame and its crests */
+}
+
+/* Stack order inside the window: list first (top), search box last (bottom) */
+mainbox {
+    children:         [ listview, inputbar ];
+    spacing:          10px;
+}
+
+/* ---- App list ------------------------------------------------------------ */
+listview {
+    lines:            8;             /* visible entries */
+    columns:          1;
+    fixed-height:     true;          /* keep the height steady while you type */
+    scrollbar:        false;
+    spacing:          2px;
+}
+
+element {
+    orientation:      horizontal;    /* icon left, text right */
+    padding:          6px 10px;
+    spacing:          12px;
+    border:           1px 0;         /* top/bottom lines, only coloured when selected */
+    border-color:     transparent;
+    border-radius:    0;
+    cursor:           pointer;
+}
+/* rofi has 'normal/alternate' rows and 'active/urgent' states; keep them all plain */
+element normal.normal, element alternate.normal,
+element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color:       @fg;
+}
+/* The highlighted (selected) entry, like a selected item in the game's menus: a raised
+ * band with thin dark-gold lines above and below, gold name.
+ * (rofi gradients can't use theme colours, so the band is a flat colour.) */
+element selected.normal, element selected.active {
+    background-color: @surface;
+    border-color:     @primary-dark;
+    text-color:       @primary-hi;
+}
+
+element-icon {
+    size:             32px;
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+}
+element-text {
+    vertical-align:   0.5;
+    markup:           true;          /* render <span ...> as formatting, not raw text */
+    background-color: transparent;
+    text-color:       inherit;       /* follow the element's colour (gold when selected) */
+    highlight:        bold;          /* letters matching your search are bolded */
+}
+
+/* ---- Search box (bottom) ------------------------------------------------- */
+inputbar {
+    children:         [ textbox-search, entry ];
+    background-color: @surface;
+    border:           1px;
+    border-color:     @primary-dark;
+    border-radius:    0;             /* sharp, like the frame */
+    padding:          8px 12px;
+    spacing:          10px;
+}
+textbox-search {
+    expand:           false;
+    str:              "󰍉";       /* magnifier glyph from the Nerd Font */
+    text-color:       @primary;
+    vertical-align:   0.5;
+}
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg-dim;      /* muted until you start typing */
+    text-color:        @fg;
+    cursor-color:      @primary;
+    vertical-align:    0.5;
+}
+
+/* Shown when nothing matches */
+message, textbox { text-color: @fg-dim; }

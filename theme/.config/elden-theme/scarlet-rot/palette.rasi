@@ -1,0 +1,39 @@
+/* Elden Ring rice - Scarlet Rot theme, rofi format (.rasi).
+ * Same keys/values as palette.css; keep palette.lua, palette.css, palette.rasi and
+ * kitty-colors.conf of this theme in sync. rofi reads current/palette.rasi.
+ * rofi names cannot contain _, so keys use - instead (fg_dim -> fg-dim, same colour).
+ * Use in rofi themes as @primary, @fg-dim, ... */
+
+* {
+    bg:           #0d0b0b;
+    surface:      #191514;
+    surface-hi:   #251f1c;
+    border:       #3b302a;
+    fg:           #e6dac4;
+    fg-dim:       #a89b84;
+    primary:      #b3302e;
+    primary-hi:   #d04a3a;
+    primary-dark: #7a1f2b;
+    accent:       #c9a227;
+    accent2:      #8a6d1f;
+    red:          #b3302e;
+    red-hi:       #e05a48;
+    green:        #7d8f4e;
+    green-hi:     #9aad62;
+    blue:         #5e7fa6;
+    blue-hi:      #7f9fc4;
+    magenta:      #8a3a5c;
+    magenta-hi:   #b05a7e;
+    cyan:         #5f9890;
+    cyan-hi:      #82b8ae;
+    gold:         #c9a227;
+    gold-hi:      #e8c766;
+    black-hi:     #5c4d40;
+    /* Scarlet rot: fixed (same in every theme) */
+    rot:          #b3302e;
+    rot-hi:       #d04a3a;
+    rot-dark:     #7a1f2b;
+
+    /* rofi-only: bg at ~92% opacity, so Hyprland's blur shows through the launcher */
+    bg-glass:     #0d0b0beb;
+}

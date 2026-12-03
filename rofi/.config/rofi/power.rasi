@@ -1,0 +1,22 @@
+/* rofi — Elden Ring rice: power menu (opened by clicking the rune in waybar).
+ * Reuses the launcher's look (elden.rasi) and changes only the size, position and parts.
+ * Its frame picture is frame/rofi-power.png; width/height must match POWER_W/POWER_H in
+ * ~/.config/elden-theme/make-frames.py. */
+
+@import "~/.config/rofi/elden.rasi"
+
+window {
+    location:         north west;    /* top-left, just under the rune */
+    anchor:           north west;
+    x-offset:         20px;          /* same left edge as the bar */
+    y-offset:         8px;           /* the bar reserves its own space, so this is below it */
+    width:            230px;
+    height:           250px;
+    background-image: url("/home/ltbaguette/.config/elden-theme/current/frame/rofi-power.png", both);
+    padding:          18px 20px;
+}
+
+mainbox  { children: [ listview ]; }   /* no search box: just pick one */
+listview { lines: 4; fixed-height: true; }
+element  { padding: 7px 10px; }
+element-text { font: "Cinzel Bold 11"; vertical-align: 0.5; }

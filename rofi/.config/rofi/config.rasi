@@ -1,0 +1,29 @@
+/* rofi — Elden Ring rice: behaviour settings. The look is in elden.rasi.
+ * Note: never put double quotes inside a comment here — rofi's parser chokes on them.
+ * rofi reads this file automatically from ~/.config/rofi/config.rasi.
+ * Try changes without Hyprland: run `rofi -show drun` in a terminal.
+ * Docs: man rofi, man rofi-theme, man rofi-drun */
+
+configuration {
+    modes:            "drun";       /* drun = 'desktop run': apps from .desktop files */
+    show-icons:       true;
+    drun-match-fields: "name,generic,keywords,categories"; /* what the search looks at */
+
+    /* Each entry: name, then (if the app has one) its comment on a 2nd, smaller, dimmed line.
+     * [ ... ] = only shown when the field inside isn't empty (no line break allowed inside).
+     * drun output is Pango markup, so <span> styles the text instead of showing up literally. */
+    drun-display-format: "{name}\n[<span size='small' alpha='60%'>{comment}</span>]";
+
+    display-drun:     "";           /* no 'drun:' label in front of the search box */
+    disable-history:  false;        /* often-used apps float to the top */
+    terminal:         "kitty";      /* used for apps that must run in a terminal */
+    click-to-exit:    true;         /* clicking outside the launcher closes it */
+
+    /* Mouse: the highlight follows the pointer, and one click opens the entry.
+     * (Default is click = select, double-click = open.) Applies to the power menu too. */
+    hover-select:     true;
+    me-select-entry:  "";
+    me-accept-entry:  "MousePrimary";
+}
+
+@theme "~/.config/rofi/elden.rasi"

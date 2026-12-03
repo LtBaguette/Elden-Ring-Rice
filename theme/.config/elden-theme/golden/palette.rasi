@@ -1,0 +1,39 @@
+/* Elden Ring rice - Golden theme, rofi format (.rasi).
+ * Same keys/values as palette.css; keep palette.lua, palette.css, palette.rasi and
+ * kitty-colors.conf of this theme in sync. rofi reads current/palette.rasi.
+ * rofi names cannot contain _, so keys use - instead (fg_dim -> fg-dim, same colour).
+ * Use in rofi themes as @primary, @fg-dim, ... */
+
+* {
+    bg:           #0f0b08;
+    surface:      #1c140e;
+    surface-hi:   #2a1f15;
+    border:       #43301c;
+    fg:           #ecdcbc;
+    fg-dim:       #ab9a7c;
+    primary:      #c9a227;
+    primary-hi:   #f0c75e;
+    primary-dark: #8a6d1f;
+    accent:       #d9822b;
+    accent2:      #b5541f;
+    red:          #9e2b25;
+    red-hi:       #c94a3c;
+    green:        #8a9a4f;
+    green-hi:     #a6b865;
+    blue:         #6a87a8;
+    blue-hi:      #8aa6c6;
+    magenta:      #9a4a5e;
+    magenta-hi:   #bf6a80;
+    cyan:         #6a9e92;
+    cyan-hi:      #8cbfb2;
+    gold:         #c9a227;
+    gold-hi:      #f0c75e;
+    black-hi:     #5e4a35;
+    /* Scarlet rot: fixed (same in every theme) */
+    rot:          #b3302e;
+    rot-hi:       #d04a3a;
+    rot-dark:     #7a1f2b;
+
+    /* rofi-only: bg at ~92% opacity, so Hyprland's blur shows through the launcher */
+    bg-glass:     #0f0b08eb;
+}

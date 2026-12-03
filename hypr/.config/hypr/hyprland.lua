@@ -37,7 +37,9 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+-- App launcher (config: ~/.config/rofi). "pkill ... ||" makes SUPER+R a toggle:
+-- if rofi is already open it gets closed, otherwise a new launcher opens.
+local menu        = "pkill -x rofi || rofi -show drun"
 
 
 -------------------
@@ -374,6 +376,14 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
+
+-- Blur behind the rofi launcher. rofi opens as a "layer" (like waybar), named "rofi".
+hl.layer_rule({
+    name         = "blur-rofi",
+    match        = { namespace = "^rofi$" },
+    blur         = true,
+    ignore_alpha = 0.5,  -- don't blur fully-transparent pixels (the rounded corners)
+})
 
 -- Blur behind the Quickshell panel (its layer namespace is set in Panel.qml)
 hl.layer_rule({
