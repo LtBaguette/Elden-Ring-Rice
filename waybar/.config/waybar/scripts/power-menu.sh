@@ -14,7 +14,7 @@ choice=$(printf '%s\n' "$lock" "$logout" "$reboot" "$poweroff" |
     rofi -dmenu -i -p "" -theme ~/.config/rofi/power.rasi)
 
 case "$choice" in
-    "$lock")     hyprlock ;;
+    "$lock")     elden-lock ;;
     "$logout")   command -v hyprshutdown >/dev/null && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()' ;;
     "$reboot")   systemctl reboot ;;
     "$poweroff") systemctl poweroff ;;

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# elden-lock — lock the screen with the Elden Ring lock screen (hyprlock).
+#
+# hyprlock's config can only name a fixed background picture, but the wallpaper
+# changes (waypaper). So before locking, point a fixed symlink at whatever awww
+# is showing right now; hyprlock.conf uses that symlink as its background.
+# Used by: the rune power menu, hypridle (idle + before sleep).
+
+link="$HOME/.cache/elden-rice/lock-wallpaper"
+mkdir -p "$(dirname "$link")"
+
+# "awww query" prints e.g. ": eDP-1: 1280x800, ..., currently displaying: image: /path/pic.jpg"
+wall=$(awww query 2>/dev/null | sed -n 's/.*currently displaying: image: //p' | head -n1)
+[[ -n "$wall" && -f "$wall" ]] && ln -sfn "$wall" "$link"
+
+# Already locked (e.g. idle lock, then lid closed)? Don't start a second one.
+pidof hyprlock >/dev/null && exit 0
+exec hyprlock "$@"
