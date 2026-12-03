@@ -21,7 +21,9 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
   - `hypr/.config/hypr/hyprland.conf` is a stale hyprlang leftover; Hyprland ignores it. Safe to delete.
 - sudo needs a password: the user runs sudo commands in their own terminal (kitty, Super+Q),
   not via `!` in Claude Code (no TTY there).
-- Installed: waybar, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend), yay (AUR helper), hyprlock, hypridle, kitty, wofi, dunst, grim/slurp, stow.
+- Installed: waybar, quickshell, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend), yay (AUR helper), hyprlock, hypridle, kitty, wofi, rofi, grim/slurp, stow.
+  dunst is installed but **masked** (`systemctl --user mask dunst`) because Quickshell is the
+  notification daemon; undo with `systemctl --user unmask dunst`.
 - Wallpaper: `awww-daemon` + `waypaper --restore` autostart in `hyprland.lua`. waypaper
   rewrites `waypaper/.config/waypaper/config.ini` (all keys, comments stripped) whenever it
   saves, so keep explanations here, not in that file. Key settings: `backend = awww`,
@@ -45,6 +47,7 @@ fonts/.local/share/fonts/cinzel  ->  ~/.local/share/fonts/cinzel   (Cinzel, OFL)
 bin/.local/bin/elden-theme       ->  ~/.local/bin/elden-theme      (theme switcher)
 waybar/.config/waybar/           ->  ~/.config/waybar/             (bar: config.jsonc + style.css)
 cursors/.local/share/icons/Elden-Ring -> ~/.local/share/icons/Elden-Ring (cursor theme)
+quickshell/.config/quickshell/   ->  ~/.config/quickshell/          (panel + notifications)
 wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring (not stowed)
 ```
 
@@ -102,8 +105,8 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   triple border lines (CSS `border-image` of `current/frame/panel.png`), small filigree
   crests top/bottom-centre (background layers). User dislikes rounded/soft shapes and
   big end ornaments. Left: rune + Roman-numeral
-  workspaces; centre: window title; right: tray/audio/brightness/network/bluetooth/
-  battery/clock. Autostarted from `hyprland.lua`.
+  workspaces; centre: window title (click = Quickshell panel); right: tray/network/
+  bluetooth/battery/clock (volume + brightness live in the panel). Autostarted from `hyprland.lua`.
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
   Rune clicks (`custom/rune`): left = power menu (`scripts/power-menu.sh`, rofi
   `power.rasi`), right = `elden-theme next` (Golden <-> Scarlet Rot), middle = waypaper.
@@ -115,6 +118,25 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   ~/.local/share/elden-rice/flask`.
 - Reload: `pkill -SIGUSR2 waybar` (style.css also auto-reloads on save). `elden-theme`
   sends SIGUSR2 so the bar picks up the new palette.
+
+## Quickshell (panel + notifications)
+- `qs` (autostarted) runs `~/.config/quickshell/shell.qml`; it hot-reloads on save, but
+  **restart it** (`pkill -x qs; qs &`) after changing `IpcHandler` functions.
+  Errors: run `qs` in a terminal. Qt version warning at startup = rebuild/update quickshell.
+- Panel: `PanelWindow` namespace `elden-panel` (blur layer rule in hyprland.lua), opened by the
+  centre pill / SUPER+D. Tabs Dashboard, Media, Performance (`tabs/`, cards in `cards/`).
+  Closes on Esc / click outside.
+- IPC: `qs ipc call panel toggle|open|close`, `qs ipc call panel tab media`,
+  `qs ipc call notifs clear|dnd`, `qs ipc call theme reload` (called by `elden-theme`).
+  Don't name IPC functions `show`/`list`/`call` (clash with `qs ipc` sub-commands).
+- `Theme.qml` singleton parses `current/palette.css` (no extra palette file). `Frame.qml` =
+  claw frame from `current/frame/card.png` (9-slice, drawn at 2x). `Card.qml` = plain sharp box.
+- `Notifs.qml` singleton = NotificationServer; toasts (`Toasts.qml`, namespace `elden-toast`)
+  top-right, hidden while the panel is open; DND toggle on the Dashboard card.
+- Icons: Nerd Font glyphs; write them as `"\u{f0xxx}"` escapes in QML (raw glyphs have
+  been lost when files were written).
+- Weather from wttr.in (location by IP), status picture `~/.local/share/elden-rice/avatar.png`,
+  battery uses the flask images, brightness via brightnessctl (`intel_backlight`).
 
 ## Cursor
 - Own cursor theme `Elden-Ring` (umber fill, parchment outline). Shapes come from the user's
