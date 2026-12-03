@@ -117,8 +117,10 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   sends SIGUSR2 so the bar picks up the new palette.
 
 ## Cursor
-- Own cursor theme `Elden-Ring` (parchment-gold, dark outline; drawn by us, inspired by a
-  commercial pack the user showed: never copy that pack). Built by
+- Own cursor theme `Elden-Ring` (umber fill, parchment outline). Shapes come from the user's
+  3x3 sprite sheet `src/sprite-sheet.svg` (64x64 cells, `<g id="cursor-NAME">`); resize
+  arrows aren't on the sheet and are drawn in the script in the same style; the wait/progress
+  arc is rotated to animate. Built by
   `cursors/.local/share/icons/Elden-Ring/src/make-cursors.py` (writes `../cursors/`, Xcursor
   files packed in Python, no xcursorgen; aliases as symlinks; rest inherits Adwaita).
 - Set by `XCURSOR_THEME` in hyprland.lua + `gsettings ... cursor-theme` at login.

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <!-- default (Default Pointer) -->
+  <g id="cursor-default" transform="translate(0, 0)">
+    <path d="M10 8 C13.5 18 14.2 31 11.5 46.5 L22 39 Q25.5 46 25.5 52.5 L39.5 46.5 Q33.5 42.5 29.5 35.5 L44 32.5 C31 27.5 20.5 21 10 8 Z" fill="#5a4e3a" stroke="#a8997c" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  </g>
+  <!-- crosshair (Crosshair / Precision) -->
+  <g id="cursor-crosshair" transform="translate(64, 0)">
+    <g stroke-linecap="round">
+        <path d="M32 10 V54 M10 32 H54" fill="none" stroke="#a8997c" stroke-width="7.2"/>
+        <path d="M32 10 V54 M10 32 H54" fill="none" stroke="#5a4e3a" stroke-width="3.6"/>
+      </g>
+  </g>
+  <!-- wait (Busy / Loading Ring) -->
+  <g id="cursor-wait" transform="translate(128, 0)">
+    <circle cx="32" cy="32" r="20" fill="none" stroke="#a8997c" stroke-width="11"/>
+      <path d="M15.62 20.53 A20 20 0 0 0 33.74 51.92" fill="none" stroke="#5a4e3a" stroke-width="5.2" stroke-linecap="round"/>
+  </g>
+  <!-- text (Text / I-Beam) -->
+  <g id="cursor-text" transform="translate(0, 64)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 12 V52 M26 9 Q32 13 38 9 M26 55 Q32 51 38 55" stroke="#a8997c" stroke-width="3"/>
+        <path d="M32 12 V52" stroke="#5a4e3a" stroke-width="1.2"/>
+        <circle cx="32" cy="7.5" r="1.5" fill="#a8997c" stroke="none"/>
+        <circle cx="32" cy="56.5" r="1.5" fill="#a8997c" stroke="none"/>
+      </g>
+  </g>
+  <!-- move (Move / 4-Way Arrow) -->
+  <g id="cursor-move" transform="translate(64, 64)">
+    <path d="M32 10 L41 19 L35 19 L35 29 L45 29 L45 23 L54 32 L45 41 L45 35 L35 35 L35 45 L41 45 L32 54 L23 45 L29 45 L29 35 L19 35 L19 41 L10 32 L19 23 L19 29 L29 29 L29 19 L23 19 Z" fill="#5a4e3a" stroke="#a8997c" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  </g>
+  <!-- pointer (Link Select / Hand) -->
+  <g id="cursor-pointer" transform="translate(128, 64)">
+    <path d="M25 36 V13 C25 9.5 31.5 9.5 31.5 13 V25.5 C32.5 23 38 23 38.5 26 C40 24.2 44.5 24.8 45 28 C46.8 26.8 50.5 28 50.5 31.5 V41 C50.5 46.5 47 51 44.5 54.5 H29 C27 51 24 47.5 20.5 44 L14 37.5 C11.5 35 14 30.8 17.5 31.8 L25 36 Z" fill="#5a4e3a" stroke="#a8997c" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M31.8 25.5 V33.5 M38.5 26.5 V34 M44.8 28.5 V35" fill="none" stroke="#a8997c" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- not-allowed (Unavailable / No-Drop) -->
+  <g id="cursor-not-allowed" transform="translate(0, 128)">
+    <path fill-rule="evenodd" d="M32 10 A22 22 0 1 0 32 54 A22 22 0 1 0 32 10 Z M24.16 19.21 A15 15 0 0 1 44.79 39.84 Z M39.84 44.79 A15 15 0 0 1 19.21 24.16 Z" fill="#5a4e3a" stroke="#a8997c" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <!-- help (Help Select) -->
+  <g id="cursor-help" transform="translate(64, 128)">
+    <g transform="translate(-1, -1) scale(0.84)">
+        <path d="M10 8 C13.5 18 14.2 31 11.5 46.5 L22 39 Q25.5 46 25.5 52.5 L39.5 46.5 Q33.5 42.5 29.5 35.5 L44 32.5 C31 27.5 20.5 21 10 8 Z" fill="#5a4e3a" stroke="#a8997c" stroke-width="4.5" stroke-linejoin="miter" stroke-miterlimit="4"/>
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 40.5 C40 36.2 50 36.2 50 40.5 C50 43.8 45.3 44.5 45.3 48.2" stroke="#a8997c" stroke-width="8.2"/>
+        <path d="M40 40.5 C40 36.2 50 36.2 50 40.5 C50 43.8 45.3 44.5 45.3 48.2" stroke="#5a4e3a" stroke-width="3.6"/>
+      </g>
+      <circle cx="45.3" cy="55.5" r="4" fill="#a8997c"/>
+      <circle cx="45.3" cy="55.5" r="1.8" fill="#5a4e3a"/>
+  </g>
+  <!-- progress (Working in Background) -->
+  <g id="cursor-progress" transform="translate(128, 128)">
+    <g transform="translate(-2, 4) scale(0.84)">
+        <path d="M10 8 C13.5 18 14.2 31 11.5 46.5 L22 39 Q25.5 46 25.5 52.5 L39.5 46.5 Q33.5 42.5 29.5 35.5 L44 32.5 C31 27.5 20.5 21 10 8 Z" fill="#5a4e3a" stroke="#a8997c" stroke-width="4.5" stroke-linejoin="miter" stroke-miterlimit="4"/>
+      </g>
+      <g transform="translate(31, 3) scale(0.52)">
+        <circle cx="32" cy="32" r="20" fill="none" stroke="#a8997c" stroke-width="11"/>
+        <path d="M15.62 20.53 A20 20 0 0 0 33.74 51.92" fill="none" stroke="#5a4e3a" stroke-width="5.2" stroke-linecap="round"/>
+      </g>
+  </g>
+</svg>

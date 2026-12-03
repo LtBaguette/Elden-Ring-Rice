@@ -1,101 +1,86 @@
 #!/usr/bin/env python3
-"""Build the Elden-Ring cursor theme: parchment-gold shapes with a dark outline.
+"""Build the Elden-Ring cursor theme from sprite-sheet.svg (a 3x3 sheet of 64x64 cells).
 
     python3 make-cursors.py        (run from anywhere; writes ../cursors/)
 
-Each cursor is drawn here as SVG (32x32 units), rendered with rsvg-convert at 24, 36 and
-48 px (36 = 24 at the screen's 1.5x scale), and packed into an Xcursor file — the format
-Linux cursor themes use. The packing is done in Python so the xcursorgen tool isn't needed.
+Each cell of the sheet is a <g id="cursor-NAME">; it is cut out, rendered with rsvg-convert
+at 24, 36 and 48 px (36 = 24 at the screen's 1.5x scale), and packed into an Xcursor file —
+the format Linux cursor themes use. The packing is done in Python so xcursorgen isn't needed.
+The resize arrows aren't on the sheet, so they are drawn here in the same style, and the
+loading arc of wait/progress is rotated to animate them.
 Also creates the alias names apps ask for (left_ptr, hand2, ns-resize, ...) as symlinks.
 Cursors not made here come from Adwaita (index.theme: Inherits=Adwaita).
 Needs: rsvg-convert (librsvg), python-pillow.
 """
 import io
-import math
 import os
 import shutil
 import struct
 import subprocess
+import xml.etree.ElementTree as ET
 
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "cursors")
+SHEET = os.path.join(HERE, "sprite-sheet.svg")
 SIZES = [24, 36, 48]
+CELL = 64
 
-# Colours: dark outline, and a gold-parchment fill lit from the top-left
-OUTLINE = "#1a150e"
-LIGHT, MID, DARK = "#e6d39c", "#b8a06a", "#7d6738"
+# Colours of the sheet: dark umber fill, pale parchment outline
+FILL, EDGE = "#5a4e3a", "#a8997c"
 
-DEFS = f"""<defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="{LIGHT}"/><stop offset="0.55" stop-color="{MID}"/>
-    <stop offset="1" stop-color="{DARK}"/>
-  </linearGradient>
-</defs>"""
-# Every shape: gradient fill, dark outline drawn under it (paint-order) so it sits outside
-STYLE = f'fill="url(#g)" stroke="{OUTLINE}" stroke-width="2" stroke-linejoin="miter" paint-order="stroke"'
+NS = "http://www.w3.org/2000/svg"
+ET.register_namespace("", NS)
+CELLS = {g.get("id")[len("cursor-"):]: g
+         for g in ET.parse(SHEET).getroot().iter(f"{{{NS}}}g")
+         if (g.get("id") or "").startswith("cursor-")}
+SPINNER_ARC = "M15.62 20.53 A20"  # the dark arc inside the loading ring
+
+
+def cell(name, spin=None):
+    """The SVG body of one sheet cell (its own translate dropped); with spin, the loading
+    arc is rotated by that many degrees about the ring's centre."""
+    g = CELLS[name]
+    for el in g.iter():
+        if (el.get("d") or "").startswith(SPINNER_ARC):
+            if spin is None:
+                el.attrib.pop("transform", None)
+            else:
+                el.set("transform", f"rotate({spin} 32 32)")
+    return "".join(ET.tostring(child, encoding="unicode") for child in g)
 
 
 def svg(body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">{DEFS}{body}</svg>'
-
-
-ARROW = f'<path {STYLE} d="M 3 2 L 3 24 L 8.5 19 L 12.5 28 L 16 26.5 L 12 18 L 19.5 18 Z"/>'
-
-
-def ring(cx, cy, r_out, r_in, gap_angle=None):
-    """A thick ring; with gap_angle, a dark notch is cut into it at that angle (degrees)."""
-    body = (f'<path {STYLE} fill-rule="evenodd" d="M {cx - r_out} {cy} a {r_out} {r_out} 0 1 0 {2 * r_out} 0 '
-            f'a {r_out} {r_out} 0 1 0 {-2 * r_out} 0 Z M {cx - r_in} {cy} a {r_in} {r_in} 0 1 0 {2 * r_in} 0 '
-            f'a {r_in} {r_in} 0 1 0 {-2 * r_in} 0 Z"/>')
-    if gap_angle is not None:
-        # a dark crescent inside the ring, which rotates in the animation
-        a0, a1 = math.radians(gap_angle), math.radians(gap_angle + 110)
-        rm = (r_out + r_in) / 2
-        x0, y0 = cx + rm * math.cos(a0), cy + rm * math.sin(a0)
-        x1, y1 = cx + rm * math.cos(a1), cy + rm * math.sin(a1)
-        body += (f'<path d="M {x0:.2f} {y0:.2f} A {rm} {rm} 0 0 1 {x1:.2f} {y1:.2f}" fill="none" '
-                 f'stroke="{OUTLINE}" stroke-opacity="0.75" stroke-width="{(r_out - r_in) * 0.45:.2f}" '
-                 f'stroke-linecap="round"/>')
-    return body
+    return (f'<svg xmlns="{NS}" width="{CELL}" height="{CELL}" '
+            f'viewBox="0 0 {CELL} {CELL}">{body}</svg>')
 
 
 def double_arrow(angle):
-    """Two-headed resize arrow through the centre, rotated by `angle` degrees."""
-    return (f'<g transform="rotate({angle} 16 16)"><path {STYLE} d="M 2 16 L 8 10 L 8 14 L 24 14 '
-            f'L 24 10 L 30 16 L 24 22 L 24 18 L 8 18 L 8 22 Z"/></g>')
+    """Two-headed resize arrow through the centre, in the style of the sheet's move cursor."""
+    return (f'<path transform="rotate({angle} 32 32)" d="M10 32 L19 23 L19 29 L45 29 L45 23 '
+            f'L54 32 L45 41 L45 35 L19 35 L19 41 Z" fill="{FILL}" stroke="{EDGE}" '
+            f'stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="3"/>')
 
-
-HAND = (f'<path {STYLE} d="M 11 3.5 C 11 1.5, 14.5 1.5, 14.5 3.5 L 14.5 12.5 C 14.5 10.8, 17.8 10.8, 17.8 12.5 '
-        f'L 17.8 13.5 C 17.8 11.8, 21 11.8, 21 13.5 L 21 14.8 C 21 13.2, 24.2 13.2, 24.2 14.8 L 24.2 22 '
-        f'C 24.2 26.5, 21.5 29.5, 17.5 29.5 L 15 29.5 C 12 29.5, 10.5 28, 9 25.5 L 5.2 19.3 '
-        f'C 4.3 17.6, 6.5 16, 8 17.4 L 11 20.5 Z"/>')
 
 STATIC = {
-    # name: (svg body, hotspot x, hotspot y) in 32-unit coordinates
-    "default": (ARROW, 3, 2),
-    "text": (f'<path {STYLE} d="M 11 3 L 21 3 L 21 6 L 17.5 6 L 17.5 26 L 21 26 L 21 29 L 11 29 '
-             f'L 11 26 L 14.5 26 L 14.5 6 L 11 6 Z"/>', 16, 16),
-    "crosshair": (f'<path {STYLE} d="M 14 3 L 18 3 L 18 14 L 29 14 L 29 18 L 18 18 L 18 29 L 14 29 '
-                  f'L 14 18 L 3 18 L 3 14 L 14 14 Z"/>', 16, 16),
-    "move": (f'<path {STYLE} d="M 16 1.5 L 21 7 L 18 7 L 18 14 L 25 14 L 25 11 L 30.5 16 L 25 21 L 25 18 '
-             f'L 18 18 L 18 25 L 21 25 L 16 30.5 L 11 25 L 14 25 L 14 18 L 7 18 L 7 21 L 1.5 16 '
-             f'L 7 11 L 7 14 L 14 14 L 14 7 L 11 7 Z"/>', 16, 16),
-    "pointer": (HAND, 12.7, 2),
-    "not-allowed": (ring(16, 16, 13, 8.5) +
-                    f'<path {STYLE} d="M 8.5 10.5 L 10.5 8.5 L 23.5 21.5 L 21.5 23.5 Z"/>', 16, 16),
-    "help": (ARROW + f'<text x="24" y="30" text-anchor="middle" font-family="Cinzel" font-weight="900" '
-             f'font-size="15" {STYLE.replace('stroke-width="2"', 'stroke-width="1.6"')}>?</text>', 3, 2),
-    "ew-resize": (double_arrow(0), 16, 16),
-    "ns-resize": (double_arrow(90), 16, 16),
-    "nwse-resize": (double_arrow(45), 16, 16),
-    "nesw-resize": (double_arrow(-45), 16, 16),
+    # name: (svg body, hotspot x, hotspot y) in 64-unit cell coordinates
+    "default": (cell("default"), 10, 8),
+    "text": (cell("text"), 32, 32),
+    "crosshair": (cell("crosshair"), 32, 32),
+    "move": (cell("move"), 32, 32),
+    "pointer": (cell("pointer"), 28, 10),
+    "not-allowed": (cell("not-allowed"), 32, 32),
+    "help": (cell("help"), 7.4, 5.7),  # the sheet's arrow, scaled 0.84 and moved (-1, -1)
+    "ew-resize": (double_arrow(0), 32, 32),
+    "ns-resize": (double_arrow(90), 32, 32),
+    "nwse-resize": (double_arrow(45), 32, 32),
+    "nesw-resize": (double_arrow(-45), 32, 32),
 }
 # animated: name -> (list of svg bodies, hotspot, delay ms)
 ANIMATED = {
-    "wait": ([ring(16, 16, 12, 6.5, a) for a in range(0, 360, 30)], (16, 16), 60),
-    "progress": ([ARROW + ring(24, 24, 6.5, 3.2, a) for a in range(0, 360, 30)], (3, 2), 60),
+    "wait": ([cell("wait", a) for a in range(0, 360, 30)], (32, 32), 60),
+    "progress": ([cell("progress", a) for a in range(0, 360, 30)], (6.4, 10.7), 60),
 }
 
 ALIASES = {
@@ -160,7 +145,7 @@ def xcursor(frames):
 def build(name, bodies, hot, delay):
     frames = []
     for size in SIZES:
-        k = size / 32
+        k = size / CELL
         for body in bodies:
             frames.append((size, render(body, size), round(hot[0] * k), round(hot[1] * k), delay))
     with open(os.path.join(OUT, name), "wb") as f:

@@ -1,4 +1,4 @@
 [Icon Theme]
 Name=Elden-Ring
-Comment=Parchment-gold cursors with a dark outline (Elden Ring rice). Built by src/make-cursors.py
+Comment=Umber cursors with a parchment outline (Elden Ring rice), from src/sprite-sheet.svg. Built by src/make-cursors.py
 Inherits=Adwaita
