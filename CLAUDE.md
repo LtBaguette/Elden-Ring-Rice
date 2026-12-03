@@ -76,7 +76,7 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   - waybar/wofi CSS: `@import url("file:///home/ltbaguette/.config/elden-theme/current/palette.css");`
     then `@primary`, `@fg`, ...
   - kitty: `include ~/.config/elden-theme/current/kitty-colors.conf`.
-- Switch: `elden-theme golden|scarlet-rot` (no args = show active). Its "Reload running
+- Switch: `elden-theme golden|scarlet-rot|next` (no args = show active). Its "Reload running
   programs" section must be extended whenever a phase makes a program read the theme.
 - Keys: bg, surface, surface_hi, border, fg, fg_dim, primary, primary_hi, primary_dark,
   accent, accent2, red(_hi), green(_hi), blue(_hi), magenta(_hi), cyan(_hi), gold(_hi), black_hi.
@@ -104,6 +104,9 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   workspaces; centre: window title; right: tray/audio/brightness/network/bluetooth/
   battery/clock. Autostarted from `hyprland.lua`.
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
+  Rune clicks (`custom/rune`): left = power menu (`scripts/power-menu.sh`, rofi
+  `power.rasi`), right = `elden-theme next` (Golden <-> Scarlet Rot), middle = waypaper.
+  Tooltip from `scripts/rune.sh`.
   (game art: kept **outside the repo**, untracked; drawn via `#custom-rune` background-image).
 - Battery = `custom/flask` (golden flask, fills from the bottom):
   style.css maps each to `~/.local/share/elden-rice/flask/flask-N.png`. Those images are

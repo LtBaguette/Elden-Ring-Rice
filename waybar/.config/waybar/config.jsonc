@@ -20,11 +20,20 @@
 
     // ---------------------------------------------------------------- left
     // Malenia's Great Rune as the emblem (image drawn by style.css, see #custom-rune).
-    // The text is just spaces: an empty module would be hidden. Click: wallpaper picker.
+    // scripts/rune.sh prints blank text (an empty module would be hidden) and a tooltip
+    // naming the active theme; it runs once, and again whenever waybar reloads
+    // (elden-theme makes it reload after switching).
+    //   left-click:   power menu (lock / log out / reboot / shut down)
+    //   right-click:  switch theme, Golden <-> Scarlet Rot
+    //   middle-click: wallpaper picker
+    // Full paths: waybar may not have ~/.local/bin in its PATH.
     "custom/rune": {
-        "format": "   ",
-        "tooltip-format": "Choose wallpaper",
-        "on-click": "waypaper"
+        "exec": "~/.config/waybar/scripts/rune.sh",
+        "return-type": "json",
+        "interval": "once",
+        "on-click": "~/.config/waybar/scripts/power-menu.sh",
+        "on-click-right": "~/.local/bin/elden-theme next",
+        "on-click-middle": "waypaper"
     },
 
     "hyprland/workspaces": {
