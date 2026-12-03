@@ -5,10 +5,10 @@
 
 For each theme folder (golden/, scarlet-rot/, ...) reads palette.css and writes
 <theme>/frame/:
-    panel.svg/.png         9-slice frame: sharp square corners, gold outer line, black
-                           hairline, faint inner gold line, and an L-shaped gold bracket with
-                           a square stud in each corner. Used as a CSS border-image: the
-                           corners stay as drawn, the edges stretch to the panel's size.
+    panel.svg/.png         9-slice frame: cut (chamfered) corners, each with a glowing
+                           diamond gripped by two filigree curls like a claw; gold outer
+                           line, black hairline, faint inner gold line. Used as a CSS
+                           border-image: corners stay as drawn, edges stretch to fit.
     crest-top.svg/.png     filigree crest for the middle of the top edge
     crest-bottom.svg/.png  the same, flipped, for the bottom edge
 PNGs are rendered with rsvg-convert (GTK here can't load SVG directly).
@@ -21,46 +21,53 @@ import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Panel image (2x units). The CSS slices it 16 from the top/bottom and 28 from the sides;
-# those corner pieces (28x16) hold the brackets and never stretch.
+# Panel image (2x units). The CSS slices it 16 from the top/bottom and 28 from the sides:
+# those corner pieces (28x16) hold the ornaments and never stretch.
 W, H = 160, 80
+C = 13                      # chamfer: how far the diagonal corner cut reaches
 SLICE_TB, SLICE_LR = 16, 28
 
 
-def rect(inset):
-    """Points of a square-cornered rectangle, `inset` units in from the image edge."""
-    i = inset
-    return f"{i},{i} {W - i},{i} {W - i},{H - i} {i},{H - i}"
+def octagon(inset, chamfer):
+    i, c = inset, chamfer
+    pts = [(c + i, i), (W - c - i, i), (W - i, c + i), (W - i, H - c - i),
+           (W - c - i, H - i), (c + i, H - i), (i, H - c - i), (i, c + i)]
+    return " ".join(f"{x:g},{y:g}" for x, y in pts)
 
 
-def corner_bracket(p):
-    """Top-left corner: a sharp L-shaped gold bracket with a square stud on the corner.
+def corner_ornament(p):
+    """Top-left corner: a glowing diamond on the cut corner, gripped by two matching
+    filigree curls (one along the top edge, one down the side) like a claw.
     The other three corners are mirrored copies."""
     return f"""
-  <!-- L bracket: along the top edge and down the side, just inside the lines -->
-  <polyline points="20,6.5 6.5,6.5 6.5,13" fill="none" stroke="{p['primary']}"
-            stroke-width="2" stroke-linecap="square"/>
-  <!-- square stud over the corner -->
-  <rect x="1" y="1" width="6" height="6" fill="{p['primary_hi']}"
-        stroke="{p['primary_dark']}" stroke-width="1"/>"""
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="{p['primary']}" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="{p['primary']}"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="{p['primary']}" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="{p['primary']}"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="{p['primary_hi']}"
+           stroke="{p['primary_dark']}" stroke-width="0.8"/>"""
 
 
 def panel_svg(p):
-    b = corner_bracket(p)
+    orn = corner_ornament(p)
     mirrors = ["", f'transform="translate({W},0) scale(-1,1)"',
                f'transform="translate(0,{H}) scale(1,-1)"',
                f'transform="translate({W},{H}) scale(-1,-1)"']
-    corners = "\n".join(f"  <g {m}>{b}\n  </g>" for m in mirrors)
-    # crispEdges: draw straight lines without anti-aliasing, so they stay knife-sharp
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"
-     shape-rendering="crispEdges">
-  <!-- no fill: CSS paints the panel's background under the whole frame -->
+    corners = "\n".join(f"  <g {m}>{orn}\n  </g>" for m in mirrors)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+  <!-- panel fill (the middle is filled by CSS background-color; keep the two equal) -->
+  <polygon points="{octagon(1, C)}" fill="{p['bg']}" fill-opacity="0.95"/>
   <!-- gold outer line -->
-  <polygon points="{rect(1)}" fill="none" stroke="{p['primary']}" stroke-opacity="0.85" stroke-width="2"/>
+  <polygon points="{octagon(1, C)}" fill="none" stroke="{p['primary_dark']}" stroke-width="2"/>
   <!-- black hairline just inside it -->
-  <polygon points="{rect(3)}" fill="none" stroke="black" stroke-opacity="0.85" stroke-width="2"/>
+  <polygon points="{octagon(3, C - 1)}" fill="none" stroke="black" stroke-opacity="0.8" stroke-width="1.6"/>
   <!-- faint inner gold line -->
-  <polygon points="{rect(4.5)}" fill="none" stroke="{p['primary_dark']}" stroke-width="1"/>
+  <polygon points="{octagon(5, C - 2)}" fill="none" stroke="{p['primary']}" stroke-opacity="0.45" stroke-width="1"/>
 {corners}
 </svg>
 """
@@ -72,12 +79,12 @@ def crest_svg(p, flip):
     half = f"""
     <path d="M 52 6 C 45 6, 42 13, 35 11.5 C 30.5 10.5, 31 5.5, 35 6"
           fill="none" stroke="{p['primary']}" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M 35 6 C 30 3, 24 3, 18 3.5" fill="none" stroke="{p['primary']}"
+    <path d="M 35 6 C 30 3, 24 3, 18 3.5" fill="none" stroke="{p['primary_dark']}"
           stroke-width="1.4" stroke-linecap="round"/>
     <ellipse cx="45" cy="3.2" rx="3.2" ry="1.3" fill="{p['primary']}" transform="rotate(-12 45 3.2)"/>
     <circle cx="15" cy="3.5" r="1.3" fill="{p['primary']}"/>"""
     t = 'transform="translate(0,22) scale(1,-1)"' if flip else ""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="120" height="16" viewBox="0 0 120 22" preserveAspectRatio="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="120" height="22" viewBox="0 0 120 22">
   <g {t}>
     <g>{half}
     </g>

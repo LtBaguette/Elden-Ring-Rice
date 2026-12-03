@@ -96,10 +96,11 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 | accent2 | #b5541f ember | #8a6d1f tarnished gold |
 
 ## Waybar
-- Three framed panels like the game's menus: **sharp square corners** (user dislikes
-  rounding and busy end ornaments), triple border lines, small gold L-brackets + square
-  studs in the corners (CSS `border-image` of `current/frame/panel.png`), and filigree
-  crests top/bottom-centre (background layers). Left: rune + Roman-numeral
+- Three framed panels like the game's menus (look chosen by the user, keep it): cut
+  corners, each a glowing gold diamond gripped by two matching filigree curls ("claw"),
+  triple border lines (CSS `border-image` of `current/frame/panel.png`), small filigree
+  crests top/bottom-centre (background layers). User dislikes rounded/soft shapes and
+  big end ornaments. Left: rune + Roman-numeral
   workspaces; centre: window title; right: tray/audio/brightness/network/bluetooth/
   battery/clock. Autostarted from `hyprland.lua`.
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`

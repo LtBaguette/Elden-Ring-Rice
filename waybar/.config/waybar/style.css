@@ -24,7 +24,8 @@ window#waybar {
 /* ---- Panels ------------------------------------------------------------- */
 /* Each island is an ornate framed panel. The frame is a picture drawn by
  * ~/.config/elden-theme/make-frames.py in the active theme's colours:
- *   panel.png        - sharp corners with gold L-brackets and studs, triple border lines.
+ *   panel.png        - cut corners, each a glowing diamond gripped by two filigree curls
+ *                      (a claw), triple border lines.
  *                      Used as a "border-image": cut into 9 pieces; the 4 corners stay
  *                      as drawn, the edges stretch to the panel's size.
  *   crest-*.png      - filigree crests, placed in the middle of the top and bottom edges.
@@ -38,19 +39,16 @@ window#waybar {
     border-width: 8px 14px;
     border-image: url("file:///home/ltbaguette/.config/elden-theme/current/frame/panel.png") 16 28 / 8px 14px stretch;
     padding: 0 2px;
-    /* Background: the two crests on top of a dark fill (bg at 95%) covering the whole
-     * panel, frame area included (border-box). The fill is a one-colour gradient layer
-     * rather than background-color so it sits under the crests. */
-    background-color: transparent;
+    /* crests on top of the panel's fill (bg at 95%, same as the frame image's fill) */
     background-image:
         url("file:///home/ltbaguette/.config/elden-theme/current/frame/crest-top.png"),
-        url("file:///home/ltbaguette/.config/elden-theme/current/frame/crest-bottom.png"),
-        linear-gradient(alpha(@bg, 0.95), alpha(@bg, 0.95));
-    background-size: 60px 8px, 60px 8px, 100% 100%;
-    background-position: center top, center bottom, center;
+        url("file:///home/ltbaguette/.config/elden-theme/current/frame/crest-bottom.png");
+    background-size: 48px 9px, 48px 9px;
+    background-position: center top, center bottom;
     background-repeat: no-repeat;
-    background-origin: border-box;
-    background-clip: border-box;
+    background-origin: border-box, border-box;
+    background-clip: border-box, border-box;
+    background-color: alpha(@bg, 0.95);
 }
 
 /* No window focused (empty workspace): hide the centre panel completely */
@@ -99,7 +97,7 @@ tooltip label { color: @fg; }
     color: @fg_dim;
     background: transparent;
     padding: 0 8px;
-    margin: 1px 1px;
+    margin: 4px 1px;
     border-radius: 0;
     box-shadow: none;
     transition: all 0.2s ease;

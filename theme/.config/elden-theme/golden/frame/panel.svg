@@ -1,42 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80"
-     shape-rendering="crispEdges">
-  <!-- no fill: CSS paints the panel's background under the whole frame -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80">
+  <!-- panel fill (the middle is filled by CSS background-color; keep the two equal) -->
+  <polygon points="14,1 146,1 159,14 159,66 146,79 14,79 1,66 1,14" fill="#0f0b08" fill-opacity="0.95"/>
   <!-- gold outer line -->
-  <polygon points="1,1 159,1 159,79 1,79" fill="none" stroke="#c9a227" stroke-opacity="0.85" stroke-width="2"/>
+  <polygon points="14,1 146,1 159,14 159,66 146,79 14,79 1,66 1,14" fill="none" stroke="#8a6d1f" stroke-width="2"/>
   <!-- black hairline just inside it -->
-  <polygon points="3,3 157,3 157,77 3,77" fill="none" stroke="black" stroke-opacity="0.85" stroke-width="2"/>
+  <polygon points="15,3 145,3 157,15 157,65 145,77 15,77 3,65 3,15" fill="none" stroke="black" stroke-opacity="0.8" stroke-width="1.6"/>
   <!-- faint inner gold line -->
-  <polygon points="4.5,4.5 155.5,4.5 155.5,75.5 4.5,75.5" fill="none" stroke="#8a6d1f" stroke-width="1"/>
+  <polygon points="16,5 144,5 155,16 155,64 144,75 16,75 5,64 5,16" fill="none" stroke="#c9a227" stroke-opacity="0.45" stroke-width="1"/>
   <g >
-  <!-- L bracket: along the top edge and down the side, just inside the lines -->
-  <polyline points="20,6.5 6.5,6.5 6.5,13" fill="none" stroke="#c9a227"
-            stroke-width="2" stroke-linecap="square"/>
-  <!-- square stud over the corner -->
-  <rect x="1" y="1" width="6" height="6" fill="#f0c75e"
-        stroke="#8a6d1f" stroke-width="1"/>
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#c9a227"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#c9a227"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#f0c75e"
+           stroke="#8a6d1f" stroke-width="0.8"/>
   </g>
   <g transform="translate(160,0) scale(-1,1)">
-  <!-- L bracket: along the top edge and down the side, just inside the lines -->
-  <polyline points="20,6.5 6.5,6.5 6.5,13" fill="none" stroke="#c9a227"
-            stroke-width="2" stroke-linecap="square"/>
-  <!-- square stud over the corner -->
-  <rect x="1" y="1" width="6" height="6" fill="#f0c75e"
-        stroke="#8a6d1f" stroke-width="1"/>
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#c9a227"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#c9a227"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#f0c75e"
+           stroke="#8a6d1f" stroke-width="0.8"/>
   </g>
   <g transform="translate(0,80) scale(1,-1)">
-  <!-- L bracket: along the top edge and down the side, just inside the lines -->
-  <polyline points="20,6.5 6.5,6.5 6.5,13" fill="none" stroke="#c9a227"
-            stroke-width="2" stroke-linecap="square"/>
-  <!-- square stud over the corner -->
-  <rect x="1" y="1" width="6" height="6" fill="#f0c75e"
-        stroke="#8a6d1f" stroke-width="1"/>
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#c9a227"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#c9a227"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#f0c75e"
+           stroke="#8a6d1f" stroke-width="0.8"/>
   </g>
   <g transform="translate(160,80) scale(-1,-1)">
-  <!-- L bracket: along the top edge and down the side, just inside the lines -->
-  <polyline points="20,6.5 6.5,6.5 6.5,13" fill="none" stroke="#c9a227"
-            stroke-width="2" stroke-linecap="square"/>
-  <!-- square stud over the corner -->
-  <rect x="1" y="1" width="6" height="6" fill="#f0c75e"
-        stroke="#8a6d1f" stroke-width="1"/>
+  <!-- claw: curl along the top edge ... -->
+  <path d="M 13 3.5 C 17 3.5, 19 7.5, 22.5 7 C 25.5 6.5, 25.5 3.5, 23 3.5"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="26.5" cy="9" r="1.1" fill="#c9a227"/>
+  <!-- ... and the same curl mirrored down the side -->
+  <path d="M 3.5 13 C 3.5 17, 7.5 19, 7 22.5 C 6.5 25.5, 3.5 25.5, 3.5 23"
+        fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="9" cy="26.5" r="1.1" fill="#c9a227"/>
+  <!-- glowing diamond on the cut corner -->
+  <polygon points="7,2.5 11.5,7 7,11.5 2.5,7" fill="#f0c75e"
+           stroke="#8a6d1f" stroke-width="0.8"/>
   </g>
 </svg>
