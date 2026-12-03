@@ -8,7 +8,7 @@ One phase per session. Tick items off as they're done.
 - [x] **2b — Panel (Quickshell)**: centre pill / SUPER+D opens a framed panel with tabs
   Dashboard (weather, status, clock, calendar, volume/brightness, notifications),
   Media (MPRIS) and Performance (CPU/RAM/heat/disk, battery, power profile)
-- [ ] **3 — Hyprland look**: borders, gaps, rounding, shadows, blur
+- [x] **3 — Hyprland look**: borders, gaps, rounding, shadows, blur
 - [x] **4 — Launcher + notifications**: rofi launcher (SUPER+R) + rune power menu; notifications = Quickshell (2b, dunst masked)
 - [ ] **5 — Lock/idle**: hyprlock, hypridle
 - [ ] **6 — Terminal + fastfetch**: kitty, fastfetch
