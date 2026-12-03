@@ -1,6 +1,7 @@
 // Toasts — new notifications pop up at the top-right, under the bar, in the claw frame,
-// and disappear after a few seconds (critical ones stay until clicked).
-// Click a toast: run its default action (if any) and hide it. Right-click: dismiss it.
+// and disappear after 15 seconds (all of them, critical ones too). Hidden toasts stay in
+// the panel's notification list until dismissed.
+// Click a toast: hide it and run its default action (if any). Right-click: dismiss it.
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -38,9 +39,11 @@ PanelWindow {
                 height: body.implicitHeight + padding * 2
                 padding: 16
 
+                // Same 15 s for every toast: some apps ask for a very long or no timeout
+                // (and critical ones used to never time out), which left toasts stuck.
                 Timer {
-                    interval: toast.n.expireTimeout > 0 ? toast.n.expireTimeout : 5000
-                    running: toast.n.urgency !== NotificationUrgency.Critical
+                    interval: 15000
+                    running: true
                     onTriggered: Notifs.hidePopup(toast.modelData)
                 }
 
@@ -55,9 +58,11 @@ PanelWindow {
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     onClicked: (e) => {
                         if (e.button === Qt.RightButton) { toast.n.dismiss(); return; }
-                        const def = toast.n.actions.find(a => a.identifier === "default");
-                        if (def) def.invoke();
+                        // Hide first, so a failing action can't leave the toast on screen.
+                        const n = toast.n;
                         Notifs.hidePopup(toast.modelData);
+                        for (const a of n.actions)
+                            if (a.identifier === "default") { a.invoke(); break; }
                     }
                 }
             }

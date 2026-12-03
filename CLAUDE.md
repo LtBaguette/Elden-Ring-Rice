@@ -150,7 +150,8 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
 - `Theme.qml` singleton parses `current/palette.css` (no extra palette file). `Frame.qml` =
   claw frame from `current/frame/card.png` (9-slice, drawn at 2x). `Card.qml` = plain sharp box.
 - `Notifs.qml` singleton = NotificationServer; toasts (`Toasts.qml`, namespace `elden-toast`)
-  top-right, hidden while the panel is open; DND toggle on the Dashboard card.
+  top-right, hidden while the panel is open; every toast hides after 15 s (still listed in the
+  panel until dismissed); DND toggle on the Dashboard card.
 - Icons: Nerd Font glyphs; write them as `"\u{f0xxx}"` escapes in QML (raw glyphs have
   been lost when files were written).
 - Weather from wttr.in (location by IP), status picture `~/.local/share/elden-rice/avatar.png`,
