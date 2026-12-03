@@ -57,6 +57,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("sleep 1 && waypaper --restore")  -- re-apply the last wallpaper picked in waypaper
   hl.exec_cmd("hypridle")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
+  -- GTK apps take the cursor from this setting instead of XCURSOR_THEME
+  hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme Elden-Ring")
 end)
 
 -------------------------------
@@ -65,6 +67,9 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
+-- Cursor: the rice's own Elden-Ring theme (stow package "cursors",
+-- ~/.local/share/icons/Elden-Ring). XCURSOR_* is read by Hyprland and most apps.
+hl.env("XCURSOR_THEME", "Elden-Ring")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 

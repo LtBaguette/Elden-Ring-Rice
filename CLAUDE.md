@@ -44,10 +44,11 @@ theme/.config/elden-theme/       ->  ~/.config/elden-theme/        (colour theme
 fonts/.local/share/fonts/cinzel  ->  ~/.local/share/fonts/cinzel   (Cinzel, OFL)
 bin/.local/bin/elden-theme       ->  ~/.local/bin/elden-theme      (theme switcher)
 waybar/.config/waybar/           ->  ~/.config/waybar/             (bar: config.jsonc + style.css)
+cursors/.local/share/icons/Elden-Ring -> ~/.local/share/icons/Elden-Ring (cursor theme)
 wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring (not stowed)
 ```
 
-- `~/.local/share/fonts` and `~/.local/bin` are real dirs (created before stowing) so stow
+- `~/.local/share/fonts`, `~/.local/share/icons` and `~/.local/bin` are real dirs (created before stowing) so stow
   links only our entries inside them — keep it that way.
 
 - `.stowrc` sets `--target=~`. Folding is on: when `~/.config/<app>` doesn't exist, stow
@@ -114,6 +115,14 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
   ~/.local/share/elden-rice/flask`.
 - Reload: `pkill -SIGUSR2 waybar` (style.css also auto-reloads on save). `elden-theme`
   sends SIGUSR2 so the bar picks up the new palette.
+
+## Cursor
+- Own cursor theme `Elden-Ring` (parchment-gold, dark outline; drawn by us, inspired by a
+  commercial pack the user showed: never copy that pack). Built by
+  `cursors/.local/share/icons/Elden-Ring/src/make-cursors.py` (writes `../cursors/`, Xcursor
+  files packed in Python, no xcursorgen; aliases as symlinks; rest inherits Adwaita).
+- Set by `XCURSOR_THEME` in hyprland.lua + `gsettings ... cursor-theme` at login.
+  Apply live: `hyprctl setcursor Elden-Ring 24`.
 
 ## Fonts
 - Cinzel (headings/UI accents; variable font, weights Regular–Black) — family name `Cinzel`.
