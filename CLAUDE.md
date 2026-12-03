@@ -123,7 +123,7 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 ## Hyprland look (phase 3)
 - `hyprland.lua` loads `current/palette.lua` as `p` before LOOK AND FEEL: rounding 0 (sharp),
   border 2px gradient `primary_hi -> primary_dark` 45deg (inactive: `border`), active shadow =
-  faint `primary` glow, gaps 6 / {12,20,20,20} (20 = waybar side margins), blur 6x2 + noise.
+  faint `primary` glow, unfocused windows 88% opaque, gaps 6 / {12,20,20,20} (20 = waybar side margins), blur 6x2 + noise.
 - `elden-theme` runs `hyprctl reload` (safe: autostart is inside `hl.on("hyprland.start")`).
 - Lua gotcha: `gaps_out` takes a number or `{ top=, right=, bottom=, left= }`, not a string.
 
