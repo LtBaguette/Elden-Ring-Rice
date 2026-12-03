@@ -50,6 +50,7 @@ cursors/.local/share/icons/Elden-Ring -> ~/.local/share/icons/Elden-Ring (cursor
 quickshell/.config/quickshell/   ->  ~/.config/quickshell/          (panel + notifications)
 rofi/.config/rofi/               ->  ~/.config/rofi/                (launcher + power menu)
 wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring (not stowed)
+sddm/                            ->  NOT stowed: login screen theme, installed by sddm/install.sh
 ```
 
 - `~/.local/share/fonts`, `~/.local/share/icons` and `~/.local/bin` are real dirs (created before stowing) so stow
@@ -171,6 +172,17 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 - "YOU DIED" = `quickshell/YouDied.qml`, overlay layer, namespace `elden-youdied`; picture is the
   user's screenshot `~/.local/share/elden-rice/you-died.png` (untracked, like the rune).
 - Restart hypridle after edits: `pkill hypridle; hypridle &`.
+
+## Login screen (SDDM)
+- SDDM = the login screen after boot (hyprlock only locks a running session). Theme
+  `sddm/elden-ring/` (Main.qml, Qt6, `QtVersion=6`) is a copy of the hyprlock look + session
+  switcher (bottom-left) and RESTART / SHUT DOWN (bottom-right).
+- SDDM can't read /home (700), so `sddm/install.sh` builds a self-contained copy in
+  `~/.cache/elden-rice/sddm-theme`: Cinzel.ttf, rune.png, background.jpg (current wallpaper,
+  blurred/darkened with PIL), theme.conf (colours from `current/palette-hyprlock.conf`).
+- `sddm/install.sh --test` = preview window (fake login, no sudo, safe). `sddm/install.sh` =
+  sudo copy to `/usr/share/sddm/themes/elden-ring` + `/etc/sddm.conf.d/10-elden-ring.conf`.
+  `--uninstall` removes both. Re-run after changing theme/wallpaper (not automatic: needs sudo).
 
 ## Cursor
 - Own cursor theme `Elden-Ring` (umber fill, parchment outline). Shapes come from the user's

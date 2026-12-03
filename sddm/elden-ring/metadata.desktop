@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Elden Ring
+Description=Great Rune login screen, matching the Elden Ring rice's lock screen (hyprlock)
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=elden-ring
+Theme-API=2.0
+QtVersion=6
