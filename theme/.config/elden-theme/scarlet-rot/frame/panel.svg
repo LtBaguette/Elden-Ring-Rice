@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80">
+  <!-- panel fill, only inside the two end caps: between them CSS paints the fill
+       (so the crests can sit above it). Keep both equal: bg at 95%. -->
+  <clipPath id="caps">
+    <rect x="0" y="0" width="28" height="80"/>
+    <rect x="132" y="0" width="28" height="80"/>
+  </clipPath>
+  <polygon points="14,1 146,1 159,14 159,66 146,79 14,79 1,66 1,14" fill="#0d0b0b" fill-opacity="0.95" clip-path="url(#caps)"/>
+  <!-- gold outer line -->
+  <polygon points="14,1 146,1 159,14 159,66 146,79 14,79 1,66 1,14" fill="none" stroke="#b3302e" stroke-opacity="0.85" stroke-width="2"/>
+  <!-- black hairline just inside it -->
+  <polygon points="15,3 145,3 157,15 157,65 145,77 15,77 3,65 3,15" fill="none" stroke="black" stroke-opacity="0.85" stroke-width="1.6"/>
+  <!-- faint inner gold line -->
+  <polygon points="16,5 144,5 155,16 155,64 144,75 16,75 5,64 5,16" fill="none" stroke="#7a1f2b" stroke-width="1"/>
+  <g>
+  <!-- filigree curls from the side diamond up and down toward the corners -->
+  <path d="M 11 32.0 C 11 26.0, 17 25.0, 17 20.0 C 17 16.0, 12 15.0, 11 19.0"
+        fill="none" stroke="#b3302e" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 11 48.0 C 11 54.0, 17 55.0, 17 60.0 C 17 64.0, 12 65.0, 11 61.0"
+        fill="none" stroke="#b3302e" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- leaves beside the diamond -->
+  <ellipse cx="19" cy="35.0" rx="3.2" ry="1.4" fill="#b3302e" transform="rotate(35 19 35.0)"/>
+  <ellipse cx="19" cy="45.0" rx="3.2" ry="1.4" fill="#b3302e" transform="rotate(-35 19 45.0)"/>
+  <!-- large diamond on the middle of the side -->
+  <polygon points="10,31.0 19,40.0 10,49.0 1,40.0" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="1.2"/>
+  <polygon points="10,35.5 14.5,40.0 10,44.5 5.5,40.0" fill="#7a1f2b"/>
+  <circle cx="10" cy="40.0" r="1.4" fill="#d04a3a"/>
+  <!-- small diamonds on the cut corners -->
+  <polygon points="7,2 12,7 7,12 2,7" fill="#d04a3a" stroke="#7a1f2b" stroke-width="0.8"/>
+  <polygon points="7,78 12,73 7,68 2,73" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="0.8"/>
+  <!-- curls along the top and bottom edges -->
+  <path d="M 13 4 C 17 4, 19 8, 22.5 7.5 C 25.5 7, 25.5 4, 23 4"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M 13 76 C 17 76, 19 72, 22.5 72.5 C 25.5 73, 25.5 76, 23 76"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(160,0) scale(-1,1)">
+  <!-- filigree curls from the side diamond up and down toward the corners -->
+  <path d="M 11 32.0 C 11 26.0, 17 25.0, 17 20.0 C 17 16.0, 12 15.0, 11 19.0"
+        fill="none" stroke="#b3302e" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 11 48.0 C 11 54.0, 17 55.0, 17 60.0 C 17 64.0, 12 65.0, 11 61.0"
+        fill="none" stroke="#b3302e" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- leaves beside the diamond -->
+  <ellipse cx="19" cy="35.0" rx="3.2" ry="1.4" fill="#b3302e" transform="rotate(35 19 35.0)"/>
+  <ellipse cx="19" cy="45.0" rx="3.2" ry="1.4" fill="#b3302e" transform="rotate(-35 19 45.0)"/>
+  <!-- large diamond on the middle of the side -->
+  <polygon points="10,31.0 19,40.0 10,49.0 1,40.0" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="1.2"/>
+  <polygon points="10,35.5 14.5,40.0 10,44.5 5.5,40.0" fill="#7a1f2b"/>
+  <circle cx="10" cy="40.0" r="1.4" fill="#d04a3a"/>
+  <!-- small diamonds on the cut corners -->
+  <polygon points="7,2 12,7 7,12 2,7" fill="#d04a3a" stroke="#7a1f2b" stroke-width="0.8"/>
+  <polygon points="7,78 12,73 7,68 2,73" fill="#d04a3a"
+           stroke="#7a1f2b" stroke-width="0.8"/>
+  <!-- curls along the top and bottom edges -->
+  <path d="M 13 4 C 17 4, 19 8, 22.5 7.5 C 25.5 7, 25.5 4, 23 4"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M 13 76 C 17 76, 19 72, 22.5 72.5 C 25.5 73, 25.5 76, 23 76"
+        fill="none" stroke="#b3302e" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+</svg>
