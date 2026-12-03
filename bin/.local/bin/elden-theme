@@ -62,6 +62,10 @@ echo "Switched to: $theme"
 # Filled in as later phases start reading the theme (Hyprland, waybar, kitty, ...).
 # "|| true": a program that isn't running is not an error.
 
+# Hyprland: re-run hyprland.lua, which reads current/palette.lua (window borders, shadows).
+# Autostart lines only run at login, so this doesn't start programs twice.
+hyprctl reload >/dev/null 2>&1 || true
+
 # waybar: SIGUSR2 makes it reload its config and CSS (which imports current/palette.css)
 pkill -SIGUSR2 -x waybar || true
 

@@ -120,6 +120,13 @@ wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring
 - Reload: `pkill -SIGUSR2 waybar` (style.css also auto-reloads on save). `elden-theme`
   sends SIGUSR2 so the bar picks up the new palette.
 
+## Hyprland look (phase 3)
+- `hyprland.lua` loads `current/palette.lua` as `p` before LOOK AND FEEL: rounding 0 (sharp),
+  border 2px gradient `primary_hi -> primary_dark` 45deg (inactive: `border`), active shadow =
+  faint `primary` glow, gaps 6 / {12,20,20,20} (20 = waybar side margins), blur 6x2 + noise.
+- `elden-theme` runs `hyprctl reload` (safe: autostart is inside `hl.on("hyprland.start")`).
+- Lua gotcha: `gaps_out` takes a number or `{ top=, right=, bottom=, left= }`, not a string.
+
 ## Rofi (launcher, SUPER+R; power menu from the rune)
 - rofi 2.x, native Wayland. `config.rasi` (behaviour) -> `elden.rasi` (look, bottom-centre,
   frame `current/frame/rofi.png`) ; `power.rasi` (top-left, `rofi-power.png`) imports elden.rasi.

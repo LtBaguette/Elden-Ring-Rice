@@ -100,17 +100,24 @@ hl.env("HYPRCURSOR_SIZE", "24")
 ---- LOOK AND FEEL ----
 -----------------------
 
+-- Colours come from the active theme (~/.config/elden-theme/current/palette.lua), so
+-- `elden-theme` can recolour everything; it runs `hyprctl reload` after switching.
+-- p.hypr("primary", "ee") -> "rgba(c9a227ee)" (the last two digits are opacity, ff = solid).
+local p = dofile(os.getenv("HOME") .. "/.config/elden-theme/current/palette.lua")
+
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
+        gaps_in  = 6,                -- between two windows (so 12px apart)
+        gaps_out = { top = 12, right = 20, bottom = 20, left = 20 },  -- 20 = the bar's side margins
 
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            -- focused window: bright gold fading to dark gold, diagonally (like gilded metal)
+            active_border   = { colors = { p.hypr("primary_hi", "ff"), p.hypr("primary_dark", "ff") }, angle = 45 },
+            -- other windows: the dull umber used for the bar's divider lines
+            inactive_border = p.hypr("border", "cc"),
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -123,25 +130,28 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
+        rounding = 0,                -- sharp corners, like the frames
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
 
+        -- Shadow: on the focused window it's a faint gold glow, on the others a plain dark shadow
         shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
+            enabled        = true,
+            range          = 14,
+            render_power   = 3,
+            color          = p.hypr("primary", "40"),
+            color_inactive = p.hypr("bg", "aa"),
         },
 
+        -- Blur behind see-through windows/panels (kitty, rofi, the Quickshell panel)
         blur = {
             enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
+            size      = 6,
+            passes    = 2,
+            vibrancy  = 0.17,
+            noise     = 0.015,       -- a little grain, so it reads as smoky glass not plastic
         },
     },
 
