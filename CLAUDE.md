@@ -50,6 +50,7 @@ cursors/.local/share/icons/Elden-Ring -> ~/.local/share/icons/Elden-Ring (cursor
 quickshell/.config/quickshell/   ->  ~/.config/quickshell/          (panel + notifications)
 rofi/.config/rofi/               ->  ~/.config/rofi/                (launcher + power menu)
 wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring (not stowed)
+spotify-launcher/.config/spotify-launcher.conf -> Spotify runs native Wayland (sharp at 1.5 scale)
 sddm/                            ->  NOT stowed: login screen theme, installed by sddm/install.sh
 ```
 
