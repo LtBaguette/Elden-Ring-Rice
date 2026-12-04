@@ -203,9 +203,10 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
 - kitty: `kitty.conf` includes `current/kitty-colors.conf`; JetBrains Mono Nerd Font 11,
   padding, `background_opacity 0.88` (Hyprland blurs it), beam cursor + `cursor_trail`, slant tabs.
   Reload: Ctrl+Shift+F5 or `pkill -SIGUSR1 -x kitty` (`elden-theme` does this).
-- fastfetch: logo = `~/.local/share/elden-rice/fastfetch-rune.png` (game art of the glowing rune,
-  cut out of its dark background with its own colours kept, from `fastfetch-rune-source.png` by
-  `fastfetch/.config/fastfetch/make-rune.py`, untracked; old gold version = `fastfetch-rune-gold.png`, `make-rune.py ... gold`) via `kitty-direct` (only works in kitty), `width` only (no
+- fastfetch: logo = `~/.local/share/elden-rice/malenia-rune.png` (same picture as waybar's rune,
+  width 18; user's choice after trying gold/recoloured/cut-out versions, which they disliked.
+  `fastfetch/.config/fastfetch/make-rune.py` and the `fastfetch-rune*.png` files are from those
+  tries and unused) via `kitty-direct` (only works in kitty), `width` only (no
   `height`, so kitty keeps the aspect ratio; both = stretched). Elden Ring key
   names, "Great Rune" line = active theme. Colours are ANSI names (`yellow` = color3 = gold in
   both themes) so they follow the theme with no per-theme file. fastfetch 2.x: no CLI module
