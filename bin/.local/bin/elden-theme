@@ -71,3 +71,6 @@ pkill -SIGUSR2 -x waybar || true
 
 # Quickshell (panel under waybar's centre pill): re-read palette.css and the frame images
 qs ipc call theme reload >/dev/null 2>&1 || true
+
+# kitty: SIGUSR1 makes every kitty window re-read kitty.conf (which includes current/kitty-colors.conf)
+pkill -SIGUSR1 -x kitty || true
