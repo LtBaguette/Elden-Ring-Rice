@@ -32,7 +32,6 @@ window#waybar {
  * Images are drawn at 2x, so the numbers in the image (16, 28) are double the on-screen
  * border widths (8px, 14px). */
 .modules-left,
-.modules-center,
 .modules-right {
     border-radius: 0;
     border-style: solid;
@@ -54,16 +53,8 @@ window#waybar {
     background-color: alpha(@bg, 0.95);
 }
 
-/* No window focused (empty workspace): hide the centre panel completely */
-window#waybar.empty .modules-center {
-    background-image: none;
-    background-color: transparent;
-    border-image: none;
-    border-color: transparent;
-}
-
 /* Every module gets a bit of breathing room */
-#custom-rune, #workspaces, #window, #tray,
+#custom-rune, #workspaces, #tray,
 #network, #bluetooth, #custom-flask, #clock {
     padding: 0 7px;
 }
@@ -140,10 +131,22 @@ tooltip label { color: @fg; }
     text-shadow: 0 0 6px alpha(@rot_hi, 0.7);
 }
 
-/* ---- Centre: window title ---------------------------------------------- */
-#window {
-    color: @fg;                           /* parchment, like the game's menu titles */
-    letter-spacing: 1px;
+/* ---- Centre: the rune arc ---------------------------------------------- */
+/* No framed panel here: just a glowing rune arc floating in the middle of the bar.
+ * The picture is cut out of the user's screenshot (game art, so it lives outside the repo)
+ * by scripts/make-rune-arc.py: ~/.local/share/elden-rice/rune-arc.png, and a brighter
+ * rune-arc-hover.png shown on mouse-over. Click = open the Quickshell panel. */
+#custom-arc {
+    min-width: 170px;
+    margin: 0; padding: 0;
+    background-image: url("file:///home/ltbaguette/.local/share/elden-rice/rune-arc.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: background-image 200ms ease;
+}
+#custom-arc:hover {
+    background-image: url("file:///home/ltbaguette/.local/share/elden-rice/rune-arc-hover.png");
 }
 
 /* ---- Right: system ----------------------------------------------------- */

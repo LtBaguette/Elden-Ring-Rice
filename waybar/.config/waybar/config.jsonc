@@ -15,7 +15,7 @@
     "reload_style_on_change": true, // re-read style.css automatically when it's saved
 
     "modules-left":   ["custom/rune", "hyprland/workspaces"],
-    "modules-center": ["hyprland/window"],
+    "modules-center": ["custom/arc"],
     "modules-right":  ["tray", "network", "bluetooth", "custom/flask", "clock"],
 
     // ---------------------------------------------------------------- left
@@ -46,11 +46,12 @@
     },
 
     // ---------------------------------------------------------------- centre
-    "hyprland/window": {
-        "format": "{title}",
-        "max-length": 48,
-        "separate-outputs": true,  // each monitor shows its own focused window
-        // Click: open/close the Quickshell panel (Dashboard, Media, Performance)
+    // A glowing rune arc (picture drawn by style.css, see #custom-arc). No text: the
+    // format is just spaces, because an empty module would be hidden.
+    // Click: open/close the Quickshell panel (Dashboard, Media, Performance)
+    "custom/arc": {
+        "format": " ",
+        "tooltip": false,
         "on-click": "qs ipc call panel toggle"
     },
 

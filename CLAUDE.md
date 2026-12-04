@@ -115,13 +115,18 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   triple border lines (CSS `border-image` of `current/frame/panel.png`), small filigree
   crests top/bottom-centre (background layers). User dislikes rounded/soft shapes and
   big end ornaments. Left: rune + Roman-numeral
-  workspaces; centre: window title (click = Quickshell panel); right: tray/network/
+  workspaces; centre: no panel, just a glowing rune arc (`custom/arc`, no text; click =
+  Quickshell panel); right: tray/network/
   bluetooth/battery/clock (volume + brightness live in the panel). Autostarted from `hyprland.lua`.
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
   Rune clicks (`custom/rune`): left = power menu (`scripts/power-menu.sh`, rofi
   `power.rasi`), right = `elden-theme next` (Golden <-> Scarlet Rot), middle = waypaper.
   No tooltip (user doesn't want one).
   (game art: kept **outside the repo**, untracked; drawn via `#custom-rune` background-image).
+- Rune arc = `~/.local/share/elden-rice/rune-arc.png` (+ `rune-arc-hover.png`, brighter), cut
+  out of the user's screenshot `rune-arc-source.png` (untracked game art) by
+  `scripts/make-rune-arc.py SOURCE OUT_DIR` (brightness -> alpha, dark halo under it).
+  `#custom-arc` min-width 170px = `pillW` in quickshell `Panel.qml`; keep them equal.
 - Battery = `custom/flask` (golden flask, fills from the bottom):
   style.css maps each to `~/.local/share/elden-rice/flask/flask-N.png`. Those images are
   generated (untracked) by `scripts/make-flask-icons.py ~/.local/share/elden-rice/flask-source.png
@@ -151,9 +156,9 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   **restart it** (`pkill -x qs; qs &`) after changing `IpcHandler` functions.
   Errors: run `qs` in a terminal. Qt version warning at startup = rebuild/update quickshell.
 - Panel: `PanelWindow` namespace `elden-panel` (blur layer rule in hyprland.lua), opened by the
-  centre pill / SUPER+D. Grows out of the pill (user's idea, keep it): an Overlay layer at waybar's
-  height starts as a frame the pill's size (width estimated from the active title with TextMetrics),
-  extends sideways into the tab bar, then drops down (OutBack thud); closing reverses it.
+  centre rune arc / SUPER+D. Grows out of the arc (user's idea, keep it): an Overlay layer at
+  waybar's height starts as a frame the arc's size (`pillW`) with the arc glowing inside it,
+  extends sideways into the tab bar (arc fades), then drops down (OutBack thud); closing reverses it.
   Hyprland's layer animation is off for it (`no-anim-elden-panel` in `animations.lua`). Tabs Dashboard, Media, Performance (`tabs/`, cards in `cards/`).
   Closes on Esc / click outside.
 - IPC: `qs ipc call panel toggle|open|close`, `qs ipc call panel tab media`,

@@ -1,7 +1,7 @@
-// Panel — grows out of waybar's centre pill, "transformer" style:
-//   open : a frame the size of the pill appears on top of it, extends sideways into the
+// Panel — grows out of waybar's centre rune arc, "transformer" style:
+//   open : a frame the size of the arc appears on top of it, extends sideways into the
 //          tab bar, then the body drops down like a trapdoor (with a small thud).
-//   close: the body lifts back up, then the bar shrinks back into the pill.
+//   close: the body lifts back up, then the bar shrinks back into the arc.
 // It's a "layer-shell" surface (like waybar and rofi): it floats above windows and
 // doesn't take space from them. Hyprland's own layer animation is off for it
 // (layer rule in hypr/animations.lua) because the motion is drawn here.
@@ -22,26 +22,9 @@ PanelWindow {
     readonly property int fullH: 443    // pages keep the same size as before (836x367)
     readonly property int barH: 44     // waybar's height = the pill's height = our tab bar
 
-    // Width of waybar's centre pill. Waybar can't tell us, so measure the same text with the
-    // same font: the focused window's title (max 48 chars, like waybar's max-length) in
-    // Cinzel 14px semi-bold, 1px letter spacing, + 27px of frame/padding (measured against
-    // the real pill in screenshots). No window = no pill: start from a small square.
-    readonly property var activeWin: Hyprland.activeToplevel
-    readonly property bool hasPill: activeWin !== null && activeWin.workspace === Hyprland.focusedWorkspace
-                                    && (activeWin.title ?? "") !== ""
-    readonly property string pillText: {
-        const t = hasPill ? activeWin.title : "";
-        return t.length > 48 ? t.slice(0, 47) + "…" : t;
-    }
-    TextMetrics {
-        id: pillMetrics
-        text: panel.pillText
-        font.family: Theme.serif
-        font.pixelSize: 14
-        font.weight: Font.DemiBold
-        font.letterSpacing: 1
-    }
-    readonly property real pillW: hasPill ? Math.min(fullW, pillMetrics.advanceWidth + 27) : barH
+    // Width of waybar's centre button (the rune arc, `min-width` of #custom-arc in
+    // waybar/style.css): the panel starts at this size, right on top of it.
+    readonly property real pillW: 170
 
     // Current size of the drawn shape (animated). Starts as the pill.
     property real shapeW: pillW
@@ -252,6 +235,19 @@ PanelWindow {
                         GradientStop { position: 0.85; color: Theme.primary_dark }
                         GradientStop { position: 1; color: "transparent" }
                     }
+                }
+
+                // The rune arc from waybar, drawn again in the middle of the bar so the panel
+                // seems to grow out of it; it fades as the bar widens into the tab row
+                Image {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: (panel.barH - 6 - height) / 2
+                    width: panel.pillW - 6
+                    height: width * sourceSize.height / Math.max(1, sourceSize.width)
+                    source: "file://" + Quickshell.env("HOME") + "/.local/share/elden-rice/rune-arc-hover.png"
+                    opacity: Math.max(0, 1 - content.widen * 2.5)
+                    visible: opacity > 0
+                    smooth: true; mipmap: true
                 }
 
                 // Big rune circle behind all pages, turning very slowly (Sigil.qml)
