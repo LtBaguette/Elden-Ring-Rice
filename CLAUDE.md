@@ -129,6 +129,8 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   sends SIGUSR2 so the bar picks up the new palette.
 
 ## Hyprland look (phase 3)
+- Motion (phase 8) in `hypr/.config/hypr/animations.lua`: curves slam (in, overshoot),
+  trapdoor (out, falls), drag (moves/workspaces); rotating `borderangle` gleam.
 - `hyprland.lua` loads `current/palette.lua` as `p` before LOOK AND FEEL: rounding 0 (sharp),
   border 2px gradient `primary_hi -> primary_dark` 45deg (inactive: `border`), active shadow =
   faint `primary` glow, unfocused windows 70% opaque, gaps 6 / {12,20,20,20} (20 = waybar side margins), blur 6x2 + noise.
@@ -148,7 +150,10 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   **restart it** (`pkill -x qs; qs &`) after changing `IpcHandler` functions.
   Errors: run `qs` in a terminal. Qt version warning at startup = rebuild/update quickshell.
 - Panel: `PanelWindow` namespace `elden-panel` (blur layer rule in hyprland.lua), opened by the
-  centre pill / SUPER+D. Tabs Dashboard, Media, Performance (`tabs/`, cards in `cards/`).
+  centre pill / SUPER+D. Grows out of the pill (user's idea, keep it): an Overlay layer at waybar's
+  height starts as a frame the pill's size (width estimated from the active title with TextMetrics),
+  extends sideways into the tab bar, then drops down (OutBack thud); closing reverses it.
+  Hyprland's layer animation is off for it (`no-anim-elden-panel` in `animations.lua`). Tabs Dashboard, Media, Performance (`tabs/`, cards in `cards/`).
   Closes on Esc / click outside.
 - IPC: `qs ipc call panel toggle|open|close`, `qs ipc call panel tab media`,
   `qs ipc call notifs clear|dnd`, `qs ipc call theme reload` (called by `elden-theme`).

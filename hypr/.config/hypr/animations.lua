@@ -54,3 +54,10 @@ hl.layer_rule({
     match   = { namespace = "^elden-youdied$" },
     no_anim = true,
 })
+
+-- The Quickshell panel draws its own "grow out of the pill" motion (Panel.qml); don't slide it
+hl.layer_rule({
+    name    = "no-anim-elden-panel",
+    match   = { namespace = "^elden-panel$" },
+    no_anim = true,
+})
