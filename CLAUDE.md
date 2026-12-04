@@ -203,7 +203,8 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
 - kitty: `kitty.conf` includes `current/kitty-colors.conf`; JetBrains Mono Nerd Font 11,
   padding, `background_opacity 0.88` (Hyprland blurs it), beam cursor + `cursor_trail`, slant tabs.
   Reload: Ctrl+Shift+F5 or `pkill -SIGUSR1 -x kitty` (`elden-theme` does this).
-- fastfetch: logo = `malenia-rune.png` via `kitty-direct` (only works in kitty), Elden Ring key
+- fastfetch: logo = `malenia-rune.png` via `kitty-direct` (only works in kitty), `width` only (no
+  `height`, so kitty keeps the aspect ratio; both = stretched). Elden Ring key
   names, "Great Rune" line = active theme. Colours are ANSI names (`yellow` = color3 = gold in
   both themes) so they follow the theme with no per-theme file. fastfetch 2.x: no CLI module
   options (`--host-format` errors); test formats with a temp config `fastfetch -c file.jsonc`.
