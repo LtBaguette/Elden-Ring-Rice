@@ -24,8 +24,8 @@
   },
   "modules": [
     "break",
-    { "type": "custom", "format": "{#1;33}◆  T H E   T A R N I S H E D  ◆" },
-    { "type": "custom", "format": "{#90}─────────────────────────────────" },
+    { "type": "custom", "format": "{#1;33}◆  B L A D E   O F   M I Q U E L L A  ◆" },
+    { "type": "custom", "format": "{#90}───────────────────────────────────────" },
     { "type": "os",       "key": "Realm",       "format": "{pretty-name}" },
     { "type": "host",     "key": "Vessel",      "format": "ASUS {family}" },
     { "type": "kernel",   "key": "Bloodline" },
