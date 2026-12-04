@@ -54,6 +54,8 @@ spotify-launcher/.config/spotify-launcher.conf -> Spotify runs native Wayland (s
 kitty/.config/kitty/             ->  ~/.config/kitty/               (terminal)
 fastfetch/.config/fastfetch/     ->  ~/.config/fastfetch/           (system info + rune)
 bash/.bashrc                     ->  ~/.bashrc                      (prompt, runs fastfetch)
+gtk/.config/gtk-3.0, gtk-4.0     ->  ~/.config/gtk-{3,4}.0          (GTK app colours + corners)
+qt/.config/qt6ct/                ->  ~/.config/qt6ct/               (Qt app style/colours/icons)
 sddm/                            ->  NOT stowed: login screen theme, installed by sddm/install.sh
 ```
 
@@ -213,6 +215,26 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
   options (`--host-format` errors); test formats with a temp config `fastfetch -c file.jsonc`.
 - `.bashrc`: prompt `◆ folder ›` (ANSI 33/90), runs fastfetch when `$KITTY_WINDOW_ID` is set and
   `SHLVL` is 1 (kitty gives its shell SHLVL=0 -> 1). Old .bashrc: `~/.config-backup-2026-12-02/.bashrc.before-phase6`.
+
+## GTK / Qt / icons (phase 7)
+- Every theme folder also holds `gtk3.css`, `gtk4.css`, `qt6ct-colors.conf`, `kdeglobals.ini`,
+  generated from its `palette.css` by `theme/.config/elden-theme/make-app-colors.py` (re-run
+  after palette changes, commit the output; don't hand-edit them).
+- GTK: base theme `adw-gtk3-dark` (pacman `adw-gtk-theme`), set with gsettings at login in
+  hyprland.lua (+ `color-scheme prefer-dark`, `icon-theme Papirus-Dark`). `gtk/.../gtk.css`
+  imports `current/gtk3.css` / `current/gtk4.css` (libadwaita colour names / CSS variables;
+  plain GTK4 apps like pavucontrol follow them too) and sets `border-radius: 0` (radios stay round).
+  `settings.ini` = fallback only. Font stays Adwaita Sans (user's choice).
+- Qt: `QT_QPA_PLATFORMTHEME=qt6ct` (hl.env), `qt6ct.conf` = Fusion + `current/qt6ct-colors.conf`
+  + Papirus-Dark. The qt6ct GUI rewrites qt6ct.conf on Apply (comments lost).
+- KDE apps (Dolphin) ignore the qt6ct palette: KDE Frameworks apply a named colour scheme
+  (`[UiSettings] ColorScheme` in their rc, falling back to kdeglobals; default = light Breeze).
+  `apply-kde-colors.py` (run by `elden-theme`) links `~/.local/share/color-schemes/EldenRing.colors`
+  -> `current/kdeglobals.ini` and merges that file's keys into `~/.config/kdeglobals` (other keys kept).
+  Pre-phase-7 kdeglobals: `~/.config-backup-2026-12-02/kdeglobals.before-phase7`.
+- Icons: Papirus-Dark, folders recoloured yellow system-wide with
+  `sudo papirus-folders -C yellow --theme Papirus-Dark` (undo: `-D`). One colour for all themes.
+- Theme switches reach GTK/Qt/KDE windows opened afterwards; open ones keep old colours.
 
 ## Fonts
 - Cinzel (headings/UI accents; variable font, weights Regular–Black) — family name `Cinzel`.

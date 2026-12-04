@@ -13,7 +13,7 @@ One phase per session. Tick items off as they're done.
 - [x] **5 — Lock/idle**: Great Rune hyprlock (`elden-lock`), hypridle, "YOU DIED" idle overlay
 - [x] **5b — Login screen**: SDDM theme matching the lock screen (`sddm/install.sh`)
 - [x] **6 — Terminal + fastfetch**: kitty, fastfetch (rune logo), gold bash prompt
-- [ ] **7 — GTK/Qt/cursor/icons** (cursor done: own Elden-Ring theme)
+- [x] **7 — GTK/Qt/cursor/icons**: GTK + Qt/KDE apps recoloured from the palette (follow theme switches), sharp corners, Papirus-Dark with yellow folders, own Elden-Ring cursor
 - [ ] **8 — Polish**: animations (heavy "trapdoor/slam/drag" motion for windows, workspaces,
   rofi, the panel, toasts and waybar's workspaces; border gleam = rotating gradient border;
   beziers in the Quickshell plan), keybind for `elden-theme` (maybe per-theme wallpaper), GRUB theme (`/boot/efi/grub/grub.cfg`), screenshots (grim/slurp), README

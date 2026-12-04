@@ -9,8 +9,8 @@ For each theme folder (golden/, scarlet-rot/, ...) reads palette.css and writes:
     gtk4.css            the same colours as CSS variables (--window-bg-color, ...), which is
                         how GTK4/libadwaita apps take them; imported by ~/.config/gtk-4.0/gtk.css
     qt6ct-colors.conf   Qt palette (22 colours) for qt6ct -> Qt6 apps (Dolphin, ...)
-    kdeglobals.ini      KDE colour groups (+ icon theme); KDE apps (Dolphin) draw parts of their windows
-                        from these instead of the Qt palette. elden-theme copies them into
+    kdeglobals.ini      KDE colour scheme "EldenRing" (+ icon theme): KDE apps (Dolphin) take
+                        their colours from it instead of from qt6ct. elden-theme copies it into
                         ~/.config/kdeglobals with apply-kde-colors.py.
 Re-run after changing a palette.css, and commit the output. Programs use current/.
 """
@@ -175,6 +175,10 @@ def write_kde(theme, p):
                 f.write(f"{k}={kde(v)}\n")
         # KDE's own icon loader reads this (Qt's icon theme comes from qt6ct.conf)
         f.write("\n[Icons]\nTheme=Papirus-Dark\n")
+        # KDE apps pick a whole colour scheme by name at startup and it overrides qt6ct's
+        # palette (without this they fall back to light Breeze). apply-kde-colors.py makes
+        # ~/.local/share/color-schemes/EldenRing.colors a link to this very file.
+        f.write("\n[UiSettings]\nColorScheme=EldenRing\n")
 
 
 for theme in sorted(os.listdir(HERE)):
