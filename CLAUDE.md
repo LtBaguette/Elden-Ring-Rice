@@ -57,6 +57,7 @@ bash/.bashrc                     ->  ~/.bashrc                      (prompt, run
 gtk/.config/gtk-3.0, gtk-4.0     ->  ~/.config/gtk-{3,4}.0          (GTK app colours + corners)
 qt/.config/qt6ct/                ->  ~/.config/qt6ct/               (Qt app style/colours/icons)
 sddm/                            ->  NOT stowed: login screen theme, installed by sddm/install.sh
+grub/                            ->  NOT stowed: boot menu theme, installed by grub/install.sh
 ```
 
 - `~/.local/share/fonts`, `~/.local/share/icons` and `~/.local/bin` are real dirs (created before stowing) so stow
@@ -190,6 +191,22 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
 - `sddm/install.sh --test` = preview window (fake login, no sudo, safe). `sddm/install.sh` =
   sudo copy to `/usr/share/sddm/themes/elden-ring` + `/etc/sddm.conf.d/10-elden-ring.conf`.
   `--uninstall` removes both. Re-run after changing theme/wallpaper (not automatic: needs sudo).
+
+## Boot menu (GRUB, phase 8)
+- "Which path, Tarnished?": red pill / blue pill idea. Two framed pictures, Arch (red,
+  Malenia wallpaper 1274286.jpg) and Windows (blue, the blade-runner wallpaper); the
+  highlighted one lights up. Dark column on the right shows the entry name + countdown.
+- Trick: icons per menu-entry class (`icons/arch.png`, `icons/windows.png`) are pictures of
+  the whole left part of the screen (1300x1200); items are screen-tall so only the selected one
+  shows. Entries without those classes (Advanced options, UEFI Firmware) show `background.png`
+  (nothing lit) - their names stay readable in the column. Boot entries are NOT modified.
+- `grub/make-theme.py` renders it (PIL + `grub-mkfont` for Cinzel .pf2) for 1920x1200;
+  `grub/install.sh --preview` = build + mock-ups in `~/.cache/elden-rice/grub-theme` (no sudo);
+  `grub/install.sh` = sudo copy to `/boot/efi/grub/themes/elden-ring`, sets GRUB_THEME,
+  GRUB_GFXMODE=1920x1200,auto, GRUB_TERMINAL_OUTPUT=gfxterm, GRUB_DISABLE_BOOTNEXT=true in
+  /etc/default/grub (backup `/etc/default/grub.before-elden-ring`), runs grub-mkconfig.
+  `--uninstall` restores the backup. Pictures: ARCH_WALL/WINDOWS_WALL(+_FOCUS) env vars.
+- Windows partition uses BitLocker: keep the recovery key handy when changing boot stuff.
 
 ## Cursor
 - Own cursor theme `Elden-Ring` (umber fill, parchment outline). Shapes come from the user's
