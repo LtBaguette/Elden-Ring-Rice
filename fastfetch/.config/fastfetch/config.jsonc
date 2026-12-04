@@ -1,0 +1,48 @@
+// fastfetch - Elden Ring rice
+// Runs when a terminal opens (see ~/.bashrc); run `fastfetch` any time.
+// Colours are terminal colour NAMES ("yellow" = color3 = gold, "black" bright = dim),
+// so they follow the active elden-theme through kitty-colors.conf automatically.
+// Docs: https://github.com/fastfetch-cli/fastfetch/wiki/Configuration
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    // kitty-direct = kitty draws the picture itself from the file (sharp, fast)
+    "type": "kitty-direct",
+    "source": "~/.local/share/elden-rice/malenia-rune.png",
+    "width": 18,  // in terminal columns
+    "height": 9,  // in terminal rows
+    "padding": { "top": 2, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "yellow", "title": "yellow", "output": "default" },
+    "key": { "width": 15 },
+    "bar": { "char": { "elapsed": "━", "total": "─" }, "width": 12 }
+  },
+  "modules": [
+    "break",
+    { "type": "custom", "format": "{#1;33}◆  T H E   T A R N I S H E D  ◆" },
+    { "type": "custom", "format": "{#90}─────────────────────────────────" },
+    { "type": "os",       "key": "Realm",       "format": "{pretty-name}" },
+    { "type": "host",     "key": "Vessel",      "format": "ASUS {family}" },
+    { "type": "kernel",   "key": "Bloodline" },
+    { "type": "uptime",   "key": "Since Grace" },
+    { "type": "packages", "key": "Runes Held" },
+    { "type": "wm",       "key": "Domain" },
+    { "type": "shell",    "key": "Incantation" },
+    { "type": "terminal", "key": "Sorcery" },
+    {
+      // which elden-theme is active (folder name the "current" link points to)
+      "type": "command", "key": "Great Rune",
+      "text": "basename \"$(readlink ~/.config/elden-theme/current)\""
+    },
+    { "type": "custom", "format": "{#90}─────────────────────────────────" },
+    { "type": "cpu",      "key": "Strength",    "format": "{name} ({cores-logical} threads)" },
+    { "type": "gpu",      "key": "Arcane",      "format": "{name}" },
+    { "type": "memory",   "key": "Mind" },
+    { "type": "disk",     "key": "Endurance",   "folders": "/" },
+    { "type": "battery",  "key": "Flask" },
+    "break",
+    { "type": "colors", "symbol": "diamond", "paddingLeft": 0 }
+  ]
+}
