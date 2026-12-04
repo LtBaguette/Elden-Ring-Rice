@@ -8,10 +8,12 @@
   "logo": {
     // kitty-direct = kitty draws the picture itself from the file (sharp, fast)
     "type": "kitty-direct",
-    "source": "~/.local/share/elden-rice/malenia-rune.png",
+    // big grey Great Rune (1024 px source, transparent background, trimmed to the rune);
+    // source kept as fastfetch-rune-source.png next to it
+    "source": "~/.local/share/elden-rice/fastfetch-rune.png",
     // only a width: kitty then picks the height from the picture's own shape,
     // so the rune stays a circle (setting both stretches it to fit the box)
-    "width": 18,  // in terminal columns
+    "width": 22,  // in terminal columns
     "padding": { "top": 2, "left": 2, "right": 4 }
   },
   "display": {
