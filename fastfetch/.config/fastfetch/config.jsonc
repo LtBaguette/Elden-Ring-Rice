@@ -8,8 +8,8 @@
   "logo": {
     // kitty-direct = kitty draws the picture itself from the file (sharp, fast)
     "type": "kitty-direct",
-    // big grey Great Rune (1024 px source, transparent background, trimmed to the rune);
-    // source kept as fastfetch-rune-source.png next to it
+    // golden Great Rune, made from the grey fastfetch-rune-source.png next to it by
+    // make-rune.py (in this folder): trims the empty border, recolours grey -> gold
     "source": "~/.local/share/elden-rice/fastfetch-rune.png",
     // only a width: kitty then picks the height from the picture's own shape,
     // so the rune stays a circle (setting both stretches it to fit the box)

@@ -204,7 +204,7 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
   padding, `background_opacity 0.88` (Hyprland blurs it), beam cursor + `cursor_trail`, slant tabs.
   Reload: Ctrl+Shift+F5 or `pkill -SIGUSR1 -x kitty` (`elden-theme` does this).
 - fastfetch: logo = `~/.local/share/elden-rice/fastfetch-rune.png` (user's big grey rune, trimmed
-  from `fastfetch-rune-source.png`, untracked) via `kitty-direct` (only works in kitty), `width` only (no
+  and recoloured gold from `fastfetch-rune-source.png` by `fastfetch/.config/fastfetch/make-rune.py`, untracked) via `kitty-direct` (only works in kitty), `width` only (no
   `height`, so kitty keeps the aspect ratio; both = stretched). Elden Ring key
   names, "Great Rune" line = active theme. Colours are ANSI names (`yellow` = color3 = gold in
   both themes) so they follow the theme with no per-theme file. fastfetch 2.x: no CLI module
