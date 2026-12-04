@@ -203,10 +203,7 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
 - kitty: `kitty.conf` includes `current/kitty-colors.conf`; JetBrains Mono Nerd Font 11,
   padding, `background_opacity 0.88` (Hyprland blurs it), beam cursor + `cursor_trail`, slant tabs.
   Reload: Ctrl+Shift+F5 or `pkill -SIGUSR1 -x kitty` (`elden-theme` does this).
-- fastfetch: logo = the user's "O Death, become my blade" dagger drawing via `kitty-direct` (only
-  works in kitty): `~/.local/share/elden-rice/fastfetch-logo.png` (untracked), made from
-  `blade-source.png` by `fastfetch/.config/fastfetch/make-logo.py SRC OUT [#colour]` (paper ->
-  transparent, pencil -> parchment); 17x21 cells for its tall shape. Elden Ring key
+- fastfetch: logo = `malenia-rune.png` via `kitty-direct` (only works in kitty), Elden Ring key
   names, "Great Rune" line = active theme. Colours are ANSI names (`yellow` = color3 = gold in
   both themes) so they follow the theme with no per-theme file. fastfetch 2.x: no CLI module
   options (`--host-format` errors); test formats with a temp config `fastfetch -c file.jsonc`.

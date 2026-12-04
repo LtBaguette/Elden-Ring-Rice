@@ -8,12 +8,10 @@
   "logo": {
     // kitty-direct = kitty draws the picture itself from the file (sharp, fast)
     "type": "kitty-direct",
-    // the "O Death, become my blade" dagger drawing with the paper removed; made by
-    // make-logo.py (next to this file) from ~/.local/share/elden-rice/blade-source.png
-    "source": "~/.local/share/elden-rice/fastfetch-logo.png",
-    "width": 17,   // in terminal columns
-    "height": 21,  // in terminal rows (about the height of the info column)
-    "padding": { "top": 1, "left": 2, "right": 4 }
+    "source": "~/.local/share/elden-rice/malenia-rune.png",
+    "width": 18,  // in terminal columns
+    "height": 9,  // in terminal rows
+    "padding": { "top": 2, "left": 2, "right": 4 }
   },
   "display": {
     "separator": "  ",
