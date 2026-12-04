@@ -81,6 +81,10 @@ hl.env("XCURSOR_THEME", "Elden-Ring")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- Qt apps (Dolphin, ...): take style, colours and icons from qt6ct
+-- (~/.config/qt6ct/qt6ct.conf -> the active theme's qt6ct-colors.conf)
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+
 
 -----------------------
 ----- PERMISSIONS -----

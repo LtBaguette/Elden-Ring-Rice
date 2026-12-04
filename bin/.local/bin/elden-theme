@@ -74,3 +74,8 @@ qs ipc call theme reload >/dev/null 2>&1 || true
 
 # kitty: SIGUSR1 makes every kitty window re-read kitty.conf (which includes current/kitty-colors.conf)
 pkill -SIGUSR1 -x kitty || true
+
+# KDE apps (Dolphin): copy the theme's colour groups into ~/.config/kdeglobals.
+# GTK and Qt apps need nothing here: their config files import current/ directly.
+# All three only change for windows opened after the switch.
+python3 "$THEME_DIR/apply-kde-colors.py" || true

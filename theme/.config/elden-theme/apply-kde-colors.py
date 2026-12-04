@@ -5,7 +5,7 @@
 
 KDE apps (Dolphin, ...) read their colours from ~/.config/kdeglobals. That file also holds
 the apps' own settings (e.g. which terminal Dolphin opens), so it isn't replaced: only the
-[Colors:*] groups from current/kdeglobals.ini are swapped in, everything else is kept.
+groups in current/kdeglobals.ini ([Colors:*], [Icons]) are swapped in, everything else is kept.
 Called by elden-theme on every switch. Already-open KDE windows keep their old colours.
 """
 import configparser
