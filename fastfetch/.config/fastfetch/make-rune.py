@@ -1,21 +1,30 @@
 #!/usr/bin/env python3
-"""Make fastfetch's golden Great Rune logo from the grey source picture.
+"""Make fastfetch's Great Rune logo from the grey source picture.
 
-Usage: make-rune.py SOURCE.png OUTPUT.png
+Usage: make-rune.py SOURCE.png OUTPUT.png [original|gold]
   e.g. make-rune.py ~/.local/share/elden-rice/fastfetch-rune-source.png \
                     ~/.local/share/elden-rice/fastfetch-rune.png
 
 What it does:
   1. trims the empty transparent border (so `width` in config.jsonc sizes the rune itself)
-  2. recolours by brightness: dark detail -> dark gold, light haze -> bright gold,
-     keeping the transparency, so the shading of the original stays visible.
+  2. recolours by brightness, keeping the transparency, so the shading stays visible:
+     original (default) = the game rune's colours (as in waybar's malenia-rune.png):
+                          dark petals -> scarlet, light haze -> pale cream
+     gold               = dark detail -> dark gold, light haze -> bright gold
 Needs python-pillow.
 """
 import sys
 from PIL import Image
 
-# gold ramp (Golden theme: primary_dark, gold, gold_hi)
-STOPS = [(0.0, (0x8a, 0x6d, 0x1f)), (0.55, (0xc9, 0xa2, 0x27)), (1.0, (0xf0, 0xc7, 0x5e))]
+# colour ramps: (brightness 0..1, colour); brightness between stops is blended
+RAMPS = {
+    # sampled from the in-game rune: scarlet rot petals, rose-beige glow, cream haze
+    "original": [(0.0, (0x7a, 0x2a, 0x22)), (0.35, (0xb8, 0x50, 0x3c)),
+                 (0.7, (0xc9, 0x9a, 0x82)), (1.0, (0xf0, 0xe0, 0xc8))],
+    # Golden theme: primary_dark, gold, gold_hi
+    "gold": [(0.0, (0x8a, 0x6d, 0x1f)), (0.55, (0xc9, 0xa2, 0x27)), (1.0, (0xf0, 0xc7, 0x5e))],
+}
+STOPS = RAMPS[sys.argv[3] if len(sys.argv) > 3 else "original"]
 
 
 def ramp(t):
