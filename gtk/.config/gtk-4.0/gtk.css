@@ -1,0 +1,10 @@
+/* GTK4 / libadwaita apps: Elden Ring look.
+ * libadwaita takes its colours from CSS variables (--window-bg-color, ...); the active
+ * theme's gtk4.css sets them (made by elden-theme/make-app-colors.py).
+ * New windows pick up a theme switch; already-open ones keep their colours. */
+@import url("file:///home/ltbaguette/.config/elden-theme/current/gtk4.css");
+
+/* sharp corners like the rest of the rice */
+* { border-radius: 0; }
+/* ...except round radio buttons, which would look like checkboxes otherwise */
+checkbutton radio, radio { border-radius: 100%; }

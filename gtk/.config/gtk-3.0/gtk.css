@@ -1,0 +1,11 @@
+/* GTK3 apps (waypaper, pavucontrol, blueman, file dialogs, ...): Elden Ring look.
+ * The base theme is adw-gtk3-dark (GTK3 copy of the GTK4 look, set with gsettings in
+ * hyprland.lua). This file only changes its colours and corners.
+ * Colours: the active theme's gtk3.css (made by elden-theme/make-app-colors.py).
+ * New windows pick up a theme switch; already-open ones keep their colours. */
+@import url("file:///home/ltbaguette/.config/elden-theme/current/gtk3.css");
+
+/* sharp corners like the rest of the rice (buttons, entries, menus, popovers, windows) */
+* { border-radius: 0; }
+/* ...except round radio buttons, which would look like checkboxes otherwise */
+radio { border-radius: 100%; }

@@ -62,6 +62,11 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   -- GTK apps take the cursor from this setting instead of XCURSOR_THEME
   hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme Elden-Ring")
+  -- GTK apps: dark adw-gtk3 base theme (recoloured by ~/.config/gtk-3.0/gtk.css),
+  -- dark mode for libadwaita/Firefox/portals, Papirus-Dark icons (yellow folders)
+  hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark")
+  hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
+  hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark")
 end)
 
 -------------------------------
