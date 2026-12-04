@@ -12,7 +12,7 @@ One phase per session. Tick items off as they're done.
 - [x] **4 — Launcher + notifications**: rofi launcher (SUPER+R) + rune power menu; notifications = Quickshell (2b, dunst masked)
 - [x] **5 — Lock/idle**: Great Rune hyprlock (`elden-lock`), hypridle, "YOU DIED" idle overlay
 - [x] **5b — Login screen**: SDDM theme matching the lock screen (`sddm/install.sh`)
-- [ ] **6 — Terminal + fastfetch**: kitty, fastfetch
+- [x] **6 — Terminal + fastfetch**: kitty, fastfetch (rune logo), gold bash prompt
 - [ ] **7 — GTK/Qt/cursor/icons** (cursor done: own Elden-Ring theme)
 - [ ] **8 — Polish**: animations (heavy "trapdoor/slam/drag" motion for windows, workspaces,
   rofi, the panel, toasts and waybar's workspaces; border gleam = rotating gradient border;

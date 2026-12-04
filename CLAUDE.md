@@ -51,6 +51,9 @@ quickshell/.config/quickshell/   ->  ~/.config/quickshell/          (panel + not
 rofi/.config/rofi/               ->  ~/.config/rofi/                (launcher + power menu)
 wallpapers                       ->  symlink to ~/Pictures/Wallpapers/Elden Ring (not stowed)
 spotify-launcher/.config/spotify-launcher.conf -> Spotify runs native Wayland (sharp at 1.5 scale)
+kitty/.config/kitty/             ->  ~/.config/kitty/               (terminal)
+fastfetch/.config/fastfetch/     ->  ~/.config/fastfetch/           (system info + rune)
+bash/.bashrc                     ->  ~/.bashrc                      (prompt, runs fastfetch)
 sddm/                            ->  NOT stowed: login screen theme, installed by sddm/install.sh
 ```
 
@@ -195,6 +198,17 @@ sddm/                            ->  NOT stowed: login screen theme, installed b
   files packed in Python, no xcursorgen; aliases as symlinks; rest inherits Adwaita).
 - Set by `XCURSOR_THEME` in hyprland.lua + `gsettings ... cursor-theme` at login.
   Apply live: `hyprctl setcursor Elden-Ring 24`.
+
+## Terminal (phase 6)
+- kitty: `kitty.conf` includes `current/kitty-colors.conf`; JetBrains Mono Nerd Font 11,
+  padding, `background_opacity 0.88` (Hyprland blurs it), beam cursor + `cursor_trail`, slant tabs.
+  Reload: Ctrl+Shift+F5 or `pkill -SIGUSR1 -x kitty` (`elden-theme` does this).
+- fastfetch: logo = `malenia-rune.png` via `kitty-direct` (only works in kitty), Elden Ring key
+  names, "Great Rune" line = active theme. Colours are ANSI names (`yellow` = color3 = gold in
+  both themes) so they follow the theme with no per-theme file. fastfetch 2.x: no CLI module
+  options (`--host-format` errors); test formats with a temp config `fastfetch -c file.jsonc`.
+- `.bashrc`: prompt `◆ folder ›` (ANSI 33/90), runs fastfetch when `$KITTY_WINDOW_ID` is set and
+  `SHLVL` is 1 (kitty gives its shell SHLVL=0 -> 1). Old .bashrc: `~/.config-backup-2026-12-02/.bashrc.before-phase6`.
 
 ## Fonts
 - Cinzel (headings/UI accents; variable font, weights Regular–Black) — family name `Cinzel`.
