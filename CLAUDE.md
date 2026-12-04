@@ -157,8 +157,8 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   Errors: run `qs` in a terminal. Qt version warning at startup = rebuild/update quickshell.
 - Panel: `PanelWindow` namespace `elden-panel` (blur layer rule in hyprland.lua), opened by the
   centre rune arc / SUPER+D. Grows out of the arc (user's idea, keep it): an Overlay layer at
-  waybar's height starts as a frame the arc's size (`pillW`) with the arc glowing inside it,
-  extends sideways into the tab bar (arc fades), then drops down (OutBack thud); closing reverses it.
+  waybar's height starts as an invisible frame the arc's size (`pillW`) that fades in while it
+  extends sideways into the tab bar (no black box over the arc), then drops down (OutBack thud); closing reverses it.
   Hyprland's layer animation is off for it (`no-anim-elden-panel` in `animations.lua`). Tabs Dashboard, Media, Performance (`tabs/`, cards in `cards/`).
   Closes on Esc / click outside.
 - IPC: `qs ipc call panel toggle|open|close`, `qs ipc call panel tab media`,

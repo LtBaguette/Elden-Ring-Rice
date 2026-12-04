@@ -1,6 +1,6 @@
 // Panel — grows out of waybar's centre rune arc, "transformer" style:
-//   open : a frame the size of the arc appears on top of it, extends sideways into the
-//          tab bar, then the body drops down like a trapdoor (with a small thud).
+//   open : an invisible frame the size of the arc, on top of it, extends sideways into the
+//          tab bar while fading in, then the body drops down like a trapdoor (with a small thud).
 //   close: the body lifts back up, then the bar shrinks back into the arc.
 // It's a "layer-shell" surface (like waybar and rofi): it floats above windows and
 // doesn't take space from them. Hyprland's own layer animation is off for it
@@ -103,6 +103,8 @@ PanelWindow {
         width: panel.shapeW
         height: panel.shapeH
         padding: 0
+        // see-through at the start, so waybar's rune arc shows; fades in as it widens
+        opacity: Math.min(1, content.widen * 3)
 
         focus: true
         Keys.onEscapePressed: panel.closeRequested()
@@ -235,19 +237,6 @@ PanelWindow {
                         GradientStop { position: 0.85; color: Theme.primary_dark }
                         GradientStop { position: 1; color: "transparent" }
                     }
-                }
-
-                // The rune arc from waybar, drawn again in the middle of the bar so the panel
-                // seems to grow out of it; it fades as the bar widens into the tab row
-                Image {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    y: (panel.barH - 6 - height) / 2
-                    width: panel.pillW - 6
-                    height: width * sourceSize.height / Math.max(1, sourceSize.width)
-                    source: "file://" + Quickshell.env("HOME") + "/.local/share/elden-rice/rune-arc-hover.png"
-                    opacity: Math.max(0, 1 - content.widen * 2.5)
-                    visible: opacity > 0
-                    smooth: true; mipmap: true
                 }
 
                 // Big rune circle behind all pages, turning very slowly (Sigil.qml)
