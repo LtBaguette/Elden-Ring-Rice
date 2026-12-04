@@ -1,4 +1,4 @@
-// Clock — big hours and minutes in Cinzel, with three small diamonds between, and the date.
+// Clock — big hours and minutes in Cinzel with an ornate knot between, and the date.
 import QtQuick
 import Quickshell
 import qs
@@ -19,18 +19,12 @@ Card {
             font.family: Theme.serif
             font.pixelSize: 40
             font.weight: Font.Bold
+            style: Text.Raised; styleColor: "black"
         }
-        Row {
+        Divider {   // ornate knot between hours and minutes
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: 6
-            Repeater {
-                model: 3
-                Rectangle {   // a small square turned 45° = diamond
-                    width: 6; height: 6
-                    rotation: 45
-                    color: Theme.primary
-                }
-            }
+            width: 84
+            knotWidth: 55
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -39,6 +33,7 @@ Card {
             font.family: Theme.serif
             font.pixelSize: 40
             font.weight: Font.Bold
+            style: Text.Raised; styleColor: "black"
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter

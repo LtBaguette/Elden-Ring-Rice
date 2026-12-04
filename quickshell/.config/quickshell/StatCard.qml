@@ -1,5 +1,6 @@
-// StatCard — one Performance reading: title, big number, a detail line, a history graph
-// (last ~2 minutes, gold line) and a segmented bar. Turns red above `warnAt`.
+// StatCard — one Performance reading: heading (+ lore name), big number with a divider
+// knot under it, a detail line, a history graph (last ~2 minutes, gold line over a faint
+// grid) and a Gauge. Turns red above `warnAt`.
 import QtQuick
 import qs
 
@@ -22,7 +23,9 @@ Card {
             font.family: Theme.serif
             font.pixelSize: 30
             font.weight: Font.Bold
+            style: Text.Raised; styleColor: "black"
         }
+        Divider { width: parent.width; knotWidth: 45 }
         Text {
             width: parent.width
             text: card.detail
@@ -36,7 +39,7 @@ Card {
         Canvas {
             id: graph
             width: parent.width
-            height: parent.height - 100
+            height: parent.height - 118
             visible: card.history.length > 1
             onPaint: {
                 const ctx = getContext("2d");
@@ -63,26 +66,27 @@ Card {
                 function onHistoryChanged() { graph.requestPaint(); }
                 function onTintChanged() { graph.requestPaint(); }
             }
-            // baseline
-            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
-        }
-        Item { width: 1; height: graph.visible ? 0 : parent.height - 100 }
-
-        // Segmented bar: 20 sharp cells, lit up to the value
-        Row {
-            width: parent.width
-            spacing: 2
+            // grid: dotted lines at 25 / 50 / 75 %, baseline below
             Repeater {
-                model: 20
-                Rectangle {
+                model: 3
+                Row {
                     required property int index
-                    width: (parent.width - 19 * 2) / 20
-                    height: 8
-                    color: (index + 0.5) / 20 <= card.value ? card.tint : Theme.bg
-                    border.color: Theme.border
-                    border.width: (index + 0.5) / 20 <= card.value ? 0 : 1
+                    y: graph.height * (index + 1) / 4
+                    spacing: 3
+                    Repeater {
+                        model: Math.max(0, Math.floor(graph.width / 5))
+                        Rectangle { width: 2; height: 1; color: Theme.border }
+                    }
                 }
             }
+            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.primary_dark }
+        }
+        Item { width: 1; height: graph.visible ? 0 : parent.height - 118 }
+
+        Gauge {
+            width: parent.width
+            value: card.value
+            tint: card.tint
         }
     }
 }

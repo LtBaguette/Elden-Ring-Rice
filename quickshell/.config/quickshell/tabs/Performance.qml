@@ -103,6 +103,7 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "PROCESSOR"
+            lore: "Strength"
             big: Math.round(page.cpu * 100) + "%"
             detail: "\u{f0ee0} " + page.threads + " threads"
             value: page.cpu
@@ -111,6 +112,7 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "MEMORY"
+            lore: "Mind"
             big: Math.round(page.memUsed / page.memTotal * 100) + "%"
             detail: page.gib(page.memUsed) + " / " + page.gib(page.memTotal) + " GiB"
             value: page.memUsed / page.memTotal
@@ -119,6 +121,7 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "HEAT"
+            lore: "Fire"
             big: page.tempPath === "" ? "–" : Math.round(page.temp) + "°C"
             detail: "CPU package"
             value: Math.min(1, page.temp / 100)
@@ -128,6 +131,7 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "STORAGE"
+            lore: "Endurance"
             big: Math.round(page.diskUsed / page.diskSize * 100) + "%"
             detail: (page.diskUsed / 1e9).toFixed(0) + " / " + (page.diskSize / 1e9).toFixed(0) + " GB  ·  /"
             value: page.diskUsed / page.diskSize
@@ -142,6 +146,7 @@ Item {
         anchors.bottom: parent.bottom
         width: (parent.width - page.gap) / 2
         title: "SACRED FLASK"
+        lore: "Vigour"
 
         readonly property var dev: UPower.displayDevice
         readonly property real pct: dev && dev.ready ? dev.percentage : 0
@@ -153,11 +158,11 @@ Item {
         }
 
         Row {
-            anchors.verticalCenter: parent.verticalCenter
+            id: flaskRow
             spacing: 18
             Image {
                 anchors.verticalCenter: parent.verticalCenter
-                width: 72; height: 72
+                width: 64; height: 64
                 source: "file://" + Quickshell.env("HOME") + "/.local/share/elden-rice/flask/flask-"
                         + Math.min(100, Math.max(0, Math.round(battery.pct * 10) * 10)) + ".png"
                 fillMode: Image.PreserveAspectFit
@@ -193,6 +198,29 @@ Item {
                 }
             }
         }
+        // item description, in the game's style
+        Divider {
+            id: flaskRule
+            anchors.top: flaskRow.bottom
+            anchors.topMargin: 6
+            width: parent.width
+            knotWidth: 50
+        }
+        Text {
+            anchors.top: flaskRule.bottom
+            anchors.topMargin: 4
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            text: battery.charging ? "The flask is refilling at a site of grace."
+                : battery.full ? "Filled to the brim. No need to rest."
+                : battery.pct <= 0.15 ? "Nearly drained. Seek a site of grace, Tarnished."
+                : "A golden vessel of restoring tears. Drink sparingly."
+            color: Theme.fg_dim
+            font.family: Theme.serif
+            font.pixelSize: 11
+            font.italic: true
+        }
     }
 
     Card {
@@ -203,11 +231,13 @@ Item {
         anchors.right: parent.right
         width: (parent.width - page.gap) / 2
         title: "POWER PROFILE"
+        lore: "Stance"
 
         // power-profiles-daemon must be running (systemctl status power-profiles-daemon)
         Row {
-            anchors.fill: parent
-            anchors.topMargin: 4
+            id: profileRow
+            width: parent.width
+            height: parent.height - 24
             spacing: 8
             Repeater {
                 model: [
@@ -228,6 +258,16 @@ Item {
                     border.color: active ? Theme.primary : Theme.border
                     border.width: 1
 
+                    Rectangle {   // diamond on the top edge of the active one
+                        visible: btn.active
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: -width / 2
+                        width: 9; height: 9
+                        rotation: 45
+                        color: Theme.primary_hi
+                        border.color: Theme.primary_dark
+                        border.width: 1
+                    }
                     Rectangle {   // gold line under the active one, like the tabs
                         visible: btn.active
                         anchors.bottom: parent.bottom
@@ -264,6 +304,19 @@ Item {
                     }
                 }
             }
+        }
+        // what the chosen stance does, in the game's style
+        Text {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            text: PowerProfiles.profile === PowerProfile.PowerSaver ? "Tread softly. Conserve what light remains."
+                : PowerProfiles.profile === PowerProfile.Performance ? "Burn bright, as the Erdtree once did."
+                : "Neither haste nor rest: the way of the Tarnished."
+            color: Theme.fg_dim
+            font.family: Theme.serif
+            font.pixelSize: 11
+            font.italic: true
         }
     }
 }

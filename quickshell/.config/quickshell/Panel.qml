@@ -174,7 +174,42 @@ PanelWindow {
                                 color: Theme.primary
                                 visible: tabItem.active
                             }
+                            Image {   // knot sitting on the gold line
+                                visible: tabItem.active
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                anchors.verticalCenter: parent.bottom
+                                anchors.verticalCenterOffset: -1
+                                width: 60; height: 12
+                                source: Theme.dir === "" ? "" : "file://" + Theme.frameDir + "/knot.png"
+                                smooth: true; mipmap: true
+                            }
+                            Rectangle {   // small diamond between tabs
+                                visible: tabItem.index > 0
+                                anchors.verticalCenter: parent.verticalCenter
+                                x: -width / 2
+                                width: 6; height: 6
+                                rotation: 45
+                                color: Theme.primary_dark
+                            }
+                            Image {   // flourishes either side of the active tab's name
+                                visible: tabItem.active
+                                anchors.right: tabLabel.left; anchors.rightMargin: 10
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 29; height: 12
+                                source: Theme.dir === "" ? "" : "file://" + Theme.frameDir + "/fleuron.png"
+                                mirror: true
+                                smooth: true; mipmap: true
+                            }
+                            Image {
+                                visible: tabItem.active
+                                anchors.left: tabLabel.right; anchors.leftMargin: 10
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 29; height: 12
+                                source: Theme.dir === "" ? "" : "file://" + Theme.frameDir + "/fleuron.png"
+                                smooth: true; mipmap: true
+                            }
                             Row {
+                                id: tabLabel
                                 anchors.centerIn: parent
                                 spacing: 10
                                 Text {
@@ -210,7 +245,22 @@ PanelWindow {
                     x: 19
                     width: parent.width - 38
                     height: 1
-                    color: Theme.primary_dark
+                    gradient: Gradient {   // fades out towards both ends
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0; color: "transparent" }
+                        GradientStop { position: 0.15; color: Theme.primary_dark }
+                        GradientStop { position: 0.85; color: Theme.primary_dark }
+                        GradientStop { position: 1; color: "transparent" }
+                    }
+                }
+
+                // Big rune circle behind all pages, turning very slowly (Sigil.qml)
+                Sigil {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: panel.barH + 10
+                    width: 520; height: 520
+                    strength: 0.05
+                    visible: panel.shown && panel.tab !== 1    // Media has its own
                 }
 
                 // ---- Pages -------------------------------------------------------------------

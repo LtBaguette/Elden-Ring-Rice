@@ -31,24 +31,46 @@ Item {
     }
 
     // ---- Nothing playing ----------------------------------------------------------
-    Column {
-        anchors.centerIn: parent
+    // A large rune circle turning slowly behind a silent note and a line of flavour text
+    Item {
+        anchors.fill: parent
         visible: page.player === null
-        spacing: 10
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: "󰝛"
-            color: Theme.primary_dark
-            font.family: Theme.mono
-            font.pixelSize: 64
+        Sigil {
+            anchors.centerIn: parent
+            width: parent.height * 1.05; height: width
+            strength: 0.13
         }
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: "Nothing is playing"
-            color: Theme.fg_dim
-            font.family: Theme.serif
-            font.pixelSize: 18
-            font.weight: Font.Bold
+        Column {
+            anchors.centerIn: parent
+            spacing: 10
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: "\u{f075b}"
+                color: Theme.primary_dark
+                font.family: Theme.mono
+                font.pixelSize: 56
+                style: Text.Raised; styleColor: "black"
+            }
+            Divider { width: 320; knotWidth: 70; anchors.horizontalCenter: parent.horizontalCenter }
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: "Nothing is playing"
+                color: Theme.fg
+                font.family: Theme.serif
+                font.pixelSize: 18
+                font.weight: Font.Bold
+                font.letterSpacing: 1
+                style: Text.Raised; styleColor: "black"
+            }
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: "Only silence lingers in the Lands Between."
+                color: Theme.fg_dim
+                font.family: Theme.serif
+                font.pixelSize: 12
+                font.italic: true
+            }
+            Divider { width: 320; knotWidth: 70; anchors.horizontalCenter: parent.horizontalCenter }
         }
     }
 
@@ -57,27 +79,38 @@ Item {
         anchors.fill: parent
         visible: page.player !== null
 
-        // Cover art in a thin gold frame
-        Rectangle {
+        // Cover art on an ornate plate
+        Card {
             id: cover
             width: parent.height; height: parent.height
-            color: Theme.bg
-            border.color: Theme.primary_dark
-            border.width: 1
+            padding: 10
+            sheen: false
             Image {
                 id: art
                 anchors.fill: parent
-                anchors.margins: 6
                 source: page.player ? page.player.trackArtUrl : ""
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 smooth: true
                 mipmap: true
             }
-            Text {   // no cover: a music note
+            Rectangle {   // thin dark-gold line around the picture
+                anchors.fill: parent
+                color: "transparent"
+                border.color: Theme.primary_dark
+                border.width: 1
+            }
+            Sigil {   // no cover: a still sigil and a music note
                 anchors.centerIn: parent
                 visible: art.status !== Image.Ready
-                text: "󰝚"
+                width: parent.width * 0.9; height: width
+                strength: 0.15
+                turnSeconds: 0
+            }
+            Text {
+                anchors.centerIn: parent
+                visible: art.status !== Image.Ready
+                text: "\u{f075a}"
                 color: Theme.primary_dark
                 font.family: Theme.mono
                 font.pixelSize: 96
@@ -131,13 +164,10 @@ Item {
                 anchors.topMargin: 30
                 spacing: 8
 
-                Text {
+                Heading {
+                    width: parent.width
                     text: page.player ? page.player.identity.toUpperCase() : ""
-                    color: Theme.fg_dim
-                    font.family: Theme.serif
-                    font.pixelSize: 12
-                    font.weight: Font.Bold
-                    font.letterSpacing: 2
+                    lore: page.player && page.player.isPlaying ? "Now playing" : "Paused"
                 }
                 Text {
                     width: parent.width
@@ -149,6 +179,7 @@ Item {
                     wrapMode: Text.Wrap
                     maximumLineCount: 2
                     elide: Text.ElideRight
+                    style: Text.Raised; styleColor: "black"
                 }
                 Text {
                     width: parent.width
@@ -166,8 +197,10 @@ Item {
                     color: Theme.fg_dim
                     font.family: Theme.mono
                     font.pixelSize: 13
+                    font.italic: true
                     elide: Text.ElideRight
                 }
+                Divider { width: parent.width; knotWidth: 70 }
             }
 
             // Progress bar + times, then the controls
@@ -181,19 +214,12 @@ Item {
                     width: parent.width
                     height: 26
                     visible: page.player !== null && page.player.lengthSupported && page.player.length > 0
-                    Rectangle {
+                    Gauge {
                         id: track
-                        width: parent.width; height: 6
-                        color: Theme.bg
-                        border.color: Theme.primary_dark
-                        border.width: 1
-                        Rectangle {
-                            x: 1; y: 1
-                            height: parent.height - 2
-                            width: page.player && page.player.length > 0
-                                   ? (parent.width - 2) * Math.min(1, page.player.position / page.player.length) : 0
-                            color: Theme.primary
-                        }
+                        width: parent.width
+                        thumb: true
+                        notches: false
+                        value: page.player && page.player.length > 0 ? page.player.position / page.player.length : 0
                         MouseArea {
                             anchors.fill: parent
                             anchors.margins: -8
@@ -235,6 +261,14 @@ Item {
                     // Play/pause on a gold diamond
                     Item {
                         width: 62; height: 62
+                        Rectangle {   // outer outline diamond
+                            anchors.centerIn: parent
+                            width: 56; height: 56
+                            rotation: 45
+                            color: "transparent"
+                            border.color: Theme.primary_dark
+                            border.width: 1
+                        }
                         Rectangle {
                             anchors.centerIn: parent
                             width: 44; height: 44

@@ -6,6 +6,8 @@ import qs
 
 Card {
     id: card
+    title: "SKIES"
+    lore: place
     property string temp: "–"
     property string desc: "Loading…"
     property string place: ""
@@ -34,7 +36,8 @@ Card {
             text: card.icon(card.code, card.night)
             color: Theme.primary
             font.family: Theme.mono
-            font.pixelSize: 54
+            font.pixelSize: 46
+            style: Text.Raised; styleColor: "black"
         }
         Column {
             anchors.verticalCenter: parent.verticalCenter
@@ -43,21 +46,15 @@ Card {
                 text: card.temp + "°C"
                 color: Theme.primary_hi
                 font.family: Theme.serif
-                font.pixelSize: 30
+                font.pixelSize: 26
                 font.weight: Font.Bold
+                style: Text.Raised; styleColor: "black"
             }
             Text {
                 text: card.desc
                 color: Theme.fg
                 font.family: Theme.mono
                 font.pixelSize: 13
-            }
-            Text {
-                text: card.place
-                visible: text !== ""
-                color: Theme.fg_dim
-                font.family: Theme.mono
-                font.pixelSize: 11
             }
         }
     }

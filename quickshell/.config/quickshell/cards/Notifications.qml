@@ -6,6 +6,7 @@ import qs
 Card {
     id: card
     title: "NOTIFICATIONS"
+    headerReserve: 44     // room for the bell and broom buttons
 
     Row {   // header buttons, top-right (next to the title)
         parent: card
@@ -37,13 +38,41 @@ Card {
         }
     }
 
-    Text {
-        anchors.centerIn: parent
+    // Empty: a faint sigil and a line of flavour text between two dividers
+    Item {
+        anchors.fill: parent
         visible: Notifs.history.length === 0
-        text: Notifs.dnd ? "Do Not Disturb" : "Nothing new"
-        color: Theme.fg_dim
-        font.family: Theme.mono
-        font.pixelSize: 12
+        Sigil {
+            anchors.centerIn: parent
+            width: Math.min(parent.width, parent.height) * 0.9; height: width
+            strength: 0.1
+        }
+        Column {
+            anchors.centerIn: parent
+            width: parent.width
+            spacing: 8
+            Divider { width: parent.width * 0.8; anchors.horizontalCenter: parent.horizontalCenter; knotWidth: 50 }
+            Text {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                text: Notifs.dnd ? "Do Not Disturb" : "Nothing new"
+                color: Theme.fg
+                font.family: Theme.serif
+                font.pixelSize: 13
+                font.weight: Font.Bold
+            }
+            Text {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: Notifs.dnd ? "Messages wait in silence until you return." : "No messages lie here."
+                color: Theme.fg_dim
+                font.family: Theme.serif
+                font.pixelSize: 11
+                font.italic: true
+            }
+            Divider { width: parent.width * 0.8; anchors.horizontalCenter: parent.horizontalCenter; knotWidth: 50 }
+        }
     }
 
     ListView {

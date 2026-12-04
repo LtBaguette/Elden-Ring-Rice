@@ -33,15 +33,36 @@ Card {
         anchors.fill: parent
         spacing: 4
 
-        Text {
+        // month name between two flourishes (the right one mirrored)
+        Item {
             width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            text: Qt.formatDateTime(clock.date, "MMMM yyyy")
-            color: Theme.primary
-            font.family: Theme.serif
-            font.pixelSize: 14
-            font.weight: Font.Bold
-            font.letterSpacing: 1
+            height: monthName.height
+            Text {
+                id: monthName
+                anchors.centerIn: parent
+                text: Qt.formatDateTime(clock.date, "MMMM yyyy")
+                color: Theme.primary
+                font.family: Theme.serif
+                font.pixelSize: 14
+                font.weight: Font.Bold
+                font.letterSpacing: 1
+                style: Text.Raised; styleColor: "black"
+            }
+            Image {
+                anchors.right: monthName.left; anchors.rightMargin: 8
+                anchors.verticalCenter: parent.verticalCenter
+                width: 30; height: 12.5
+                source: Theme.dir === "" ? "" : "file://" + Theme.frameDir + "/fleuron.png"
+                mirror: true
+                smooth: true; mipmap: true
+            }
+            Image {
+                anchors.left: monthName.right; anchors.leftMargin: 8
+                anchors.verticalCenter: parent.verticalCenter
+                width: 30; height: 12.5
+                source: Theme.dir === "" ? "" : "file://" + Theme.frameDir + "/fleuron.png"
+                smooth: true; mipmap: true
+            }
         }
 
         Grid {
@@ -58,7 +79,7 @@ Card {
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     text: modelData
-                    color: Theme.fg
+                    color: modelData === "Sa" || modelData === "Su" ? Theme.primary : Theme.fg
                     font.family: Theme.serif
                     font.pixelSize: 12
                     font.weight: Font.Bold
@@ -69,10 +90,20 @@ Card {
                 Item {
                     required property var modelData
                     width: parent.cellW; height: parent.cellH
+                    Rectangle {   // outer outline diamond + soft glow around today
+                        visible: modelData.today
+                        anchors.centerIn: parent
+                        width: Math.min(parent.width, parent.height) * 0.98
+                        height: width
+                        rotation: 45
+                        color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
+                        border.color: Theme.primary_dark
+                        border.width: 1
+                    }
                     Rectangle {
                         visible: modelData.today
                         anchors.centerIn: parent
-                        width: Math.min(parent.width, parent.height) * 0.72
+                        width: Math.min(parent.width, parent.height) * 0.68
                         height: width
                         rotation: 45
                         color: Theme.primary

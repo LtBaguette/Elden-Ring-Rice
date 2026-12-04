@@ -7,6 +7,8 @@ import qs
 
 Card {
     id: card
+    title: "TARNISHED"
+    lore: "Status"
     property string os: "Linux"
     property string wm: "Hyprland"
     property string uptime: ""
@@ -17,9 +19,9 @@ Card {
         anchors.leftMargin: 4
         spacing: 18
 
-        // Picture in a sharp gold-bordered square
+        // Picture in a sharp gold-bordered square with a diamond on each corner
         Rectangle {
-            width: 76; height: 76
+            width: 56; height: 56
             color: "black"
             border.color: Theme.primary_dark
             border.width: 1
@@ -31,11 +33,24 @@ Card {
                 smooth: true
                 mipmap: true
             }
+            Repeater {
+                model: 4
+                Rectangle {
+                    required property int index
+                    width: 7; height: 7
+                    rotation: 45
+                    x: (index % 2 ? parent.width : 0) - width / 2
+                    y: (index > 1 ? parent.height : 0) - height / 2
+                    color: Theme.primary_hi
+                    border.color: Theme.primary_dark
+                    border.width: 1
+                }
+            }
         }
 
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 7
+            spacing: 3
             Repeater {
                 model: [["󰣇", card.os], ["", card.wm], ["󰔟", card.uptime]]
                 Row {
@@ -46,13 +61,13 @@ Card {
                         text: modelData[0]
                         color: Theme.primary
                         font.family: Theme.mono
-                        font.pixelSize: 15
+                        font.pixelSize: 13
                     }
                     Text {
                         text: modelData[1]
                         color: Theme.fg
                         font.family: Theme.mono
-                        font.pixelSize: 14
+                        font.pixelSize: 12
                     }
                 }
             }
