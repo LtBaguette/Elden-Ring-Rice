@@ -132,6 +132,7 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   style.css maps each to `~/.local/share/elden-rice/flask/flask-N.png`. Those images are
   generated (untracked) by `scripts/make-flask-icons.py ~/.local/share/elden-rice/flask-source.png
   ~/.local/share/elden-rice/flask`.
+- Waybar's PATH lacks `~/.local/bin`: call our scripts by full path (`~/.local/bin/elden-...`).
 - Reload: `pkill -SIGUSR2 waybar` (style.css also auto-reloads on save). `elden-theme`
   sends SIGUSR2 so the bar picks up the new palette.
 

@@ -70,7 +70,7 @@
         "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
         "tooltip-format-disconnected": "Offline",
-        "on-click": "elden-wifi"   // themed nmtui (Wi-Fi picker), see bin/.local/bin/elden-wifi
+        "on-click": "~/.local/bin/elden-wifi"   // themed nmtui (Wi-Fi picker); full path: waybar lacks ~/.local/bin
     },
 
     "bluetooth": {
