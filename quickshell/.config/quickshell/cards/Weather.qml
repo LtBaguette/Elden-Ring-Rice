@@ -1,4 +1,5 @@
-// Weather — from wttr.in (JSON), refreshed every 30 minutes.
+// Weather — from wttr.in (JSON), refreshed every 30 minutes; after a failed fetch (e.g. at login,
+// before Wi-Fi is up) it retries every minute until one works.
 // Location: wttr.in guesses it from your internet connection (a VPN can fool it).
 import QtQuick
 import Quickshell.Io
@@ -13,6 +14,7 @@ Card {
     property string place: ""
     property int code: 0
     property bool night: false
+    property bool ok: false        // last fetch worked -> slow refresh; failed -> retry soon
 
     // wttr.in weather codes -> Nerd Font weather icons
     function icon(c, isNight) {
@@ -61,7 +63,7 @@ Card {
 
     Process {
         id: fetch
-        command: ["curl", "-s", "--max-time", "10", "https://wttr.in/?format=j1"]
+        command: ["curl", "-sf", "--max-time", "10", "https://wttr.in/?format=j1"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
@@ -73,14 +75,17 @@ Card {
                     card.place = j.nearest_area[0].areaName[0].value;
                     const h = new Date().getHours();
                     card.night = h < 6 || h >= 20;
+                    card.ok = true;
                 } catch (e) {
-                    card.desc = "Weather unavailable";
+                    card.ok = false;
+                    // keep the last good reading if there is one; only say so if there never was
+                    if (card.temp === "–") card.desc = "Weather unavailable";
                 }
             }
         }
     }
     Timer {
-        interval: 30 * 60 * 1000
+        interval: card.ok ? 30 * 60 * 1000 : 60 * 1000
         running: true
         repeat: true
         triggeredOnStart: true
