@@ -70,7 +70,7 @@
         "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
         "tooltip-format-disconnected": "Offline",
-        "on-click": "kitty -e nmtui"   // text UI to pick a Wi-Fi network
+        "on-click": "elden-wifi"   // themed nmtui (Wi-Fi picker), see bin/.local/bin/elden-wifi
     },
 
     "bluetooth": {

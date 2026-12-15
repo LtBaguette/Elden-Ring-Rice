@@ -45,6 +45,7 @@ waypaper/.config/waypaper/       ->  ~/.config/waypaper/
 theme/.config/elden-theme/       ->  ~/.config/elden-theme/        (colour themes)
 fonts/.local/share/fonts/cinzel  ->  ~/.local/share/fonts/cinzel   (Cinzel, OFL)
 bin/.local/bin/elden-theme       ->  ~/.local/bin/elden-theme      (theme switcher)
+bin/.local/bin/elden-wifi        ->  ~/.local/bin/elden-wifi       (themed nmtui, waybar network click)
 waybar/.config/waybar/           ->  ~/.config/waybar/             (bar: config.jsonc + style.css)
 cursors/.local/share/icons/Elden-Ring -> ~/.local/share/icons/Elden-Ring (cursor theme)
 quickshell/.config/quickshell/   ->  ~/.config/quickshell/          (panel + notifications)
@@ -142,6 +143,12 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   faint `primary` glow, unfocused windows 70% opaque, gaps 6 / {12,20,20,20} (20 = waybar side margins), blur 6x2 + noise.
 - `elden-theme` runs `hyprctl reload` (safe: autostart is inside `hl.on("hyprland.start")`).
 - Lua gotcha: `gaps_out` takes a number or `{ top=, right=, bottom=, left= }`, not a string.
+
+## Wi-Fi picker (elden-wifi)
+- Waybar network click runs `elden-wifi`: nmtui in kitty (class `elden-wifi`, title "Sites of Grace"),
+  floated/centred 760x480 by the `float-elden-wifi` window rule; a second click focuses it.
+- Colours = `NEWT_COLORS` with ANSI names (brown = gold, `default` = kitty's see-through bg), so it
+  follows the theme via kitty like fastfetch; no per-theme file. Undo: on-click back to `kitty -e nmtui`.
 
 ## Rofi (launcher, SUPER+R; power menu from the rune)
 - rofi 2.x, native Wayland. `config.rasi` (behaviour) -> `elden.rasi` (look, bottom-centre,

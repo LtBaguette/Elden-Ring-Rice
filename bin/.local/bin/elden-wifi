@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# elden-wifi — the network picker (nmtui) in Elden Ring colours, in its own floating window.
+#
+# nmtui draws with the "newt" library, which takes its colours from NEWT_COLORS:
+#   element=foreground,background
+# The colour names are the 16 terminal (ANSI) colours, and kitty maps those to the
+# active Elden theme (current/kitty-colors.conf), so this follows Golden / Scarlet Rot
+# without a per-theme file:  brown = color3 = gold, yellow = color11 = bright gold,
+# black = color0 = surface, gray = color8, white = fg, lightgray = fg_dim,
+# default = kitty's own see-through background (Hyprland blurs it).
+# Window size/position: the "float-elden-wifi" rule in hyprland.lua (matches the class).
+# Used by: the waybar network icon. Extra arguments go to nmtui (e.g. "elden-wifi connect").
+
+# Already open? Focus it instead of opening a second one.
+if hyprctl clients -j | grep -q '"class": "elden-wifi"'; then
+    exec hyprctl dispatch 'hl.dsp.focus({ window = "class:^elden-wifi$" })' >/dev/null
+fi
+
+export NEWT_COLORS='
+root=yellow,default
+roottext=yellow,default
+shadow=default,default
+window=white,black
+border=brown,black
+title=yellow,black
+label=white,black
+textbox=white,black
+acttextbox=black,brown
+button=lightgray,black
+actbutton=black,brown
+compactbutton=lightgray,black
+checkbox=white,black
+actcheckbox=black,brown
+entry=yellow,gray
+disentry=gray,black
+listbox=white,black
+actlistbox=white,black
+sellistbox=yellow,black
+actsellistbox=black,brown
+helpline=black,brown
+emptyscale=,gray
+fullscale=,brown
+'
+
+exec kitty --class elden-wifi --title "Sites of Grace" -e nmtui "$@"

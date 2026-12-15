@@ -387,6 +387,17 @@ hl.layer_rule({
     ignore_alpha = 0.5,  -- don't blur the see-through cut corners
 })
 
+-- The themed Wi-Fi picker (elden-wifi = nmtui in kitty, class "elden-wifi"):
+-- a centred floating window instead of a tile.
+hl.window_rule({
+    name   = "float-elden-wifi",
+    match  = { class = "^elden-wifi$" },
+
+    float  = true,
+    size   = "760 480",
+    center = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
