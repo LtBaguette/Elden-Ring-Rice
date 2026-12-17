@@ -200,8 +200,8 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   **count as failed logins**: 3 within 15 min = pam_faillock locks the account for 10 min, so
   even the right password is refused. Avoid repeated previews; reset with
   `sudo faillock --user ltbaguette --reset` (from a TTY: Ctrl+Alt+F3). grim can't capture the lock screen.
-- Idle = `hypr/.config/hypr/hypridle.conf`: 4 min `qs ipc call youdied die` (on resume `revive`),
-  5 min `loginctl lock-session` (-> elden-lock), 10 min screen off, lock before sleep.
+- Idle = `hypr/.config/hypr/hypridle.conf`: 29 min `qs ipc call youdied die` (on resume `revive`),
+  30 min `loginctl lock-session` (-> elden-lock), 35 min screen off, lock before sleep.
   Screen on/off in Lua Hyprland: `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`.
 - "YOU DIED" = `quickshell/YouDied.qml`, overlay layer, namespace `elden-youdied`; picture is the
   user's screenshot `~/.local/share/elden-rice/you-died.png` (untracked, like the rune).
