@@ -27,7 +27,7 @@ Running programs reload instantly.
 | Terminal | kitty + fastfetch + bash | rune logo, Elden Ring key names, gold prompt `◆ folder ›` |
 | Apps | GTK 3/4, Qt (qt6ct), KDE | recoloured from the palette, sharp corners, Papirus-Dark with yellow folders |
 | Cursor | own `Elden-Ring` theme | umber and parchment, built from an SVG sprite sheet |
-| Wallpaper | awww + waypaper | picker on middle-click of the rune |
+| Wallpaper | awww + Quickshell | `Super + W` or middle-click the rune: card picker; the new wallpaper's character is drawn in |
 
 ## Layout
 
@@ -37,7 +37,7 @@ top-level folder mirrors your home folder, and `stow <folder>` links its files i
 ```
 hypr/       ~/.config/hypr          Hyprland (hyprland.lua), hyprlock, hypridle
 waybar/     ~/.config/waybar        the bar
-quickshell/ ~/.config/quickshell    panel, notifications, YOU DIED
+quickshell/ ~/.config/quickshell    panel, notifications, YOU DIED, wallpaper picker + transitions
 rofi/       ~/.config/rofi          launcher + power menu
 kitty/      ~/.config/kitty         terminal
 fastfetch/  ~/.config/fastfetch     system info
@@ -65,7 +65,7 @@ theme. Switching themes just moves that link and reloads everything.
    ```sh
    sudo pacman -S hyprland waybar rofi kitty fastfetch hyprlock hypridle stow \
        grim slurp wl-clipboard brightnessctl playerctl ttf-jetbrains-mono-nerd \
-       adw-gtk-theme papirus-icon-theme qt6ct python-pillow librsvg sddm \
+       adw-gtk-theme papirus-icon-theme qt6ct python-pillow python-numpy uv librsvg sddm \
        quickshell awww
    yay -S waypaper papirus-folders
    ```
@@ -82,6 +82,13 @@ theme. Switching themes just moves that link and reloads everything.
 
    If stow says a file already exists, move your old config out of the way first.
    Stow never overwrites files.
+
+   For the wallpaper transition that draws the character (~1 GB: an AI cut-out model that
+   runs locally; without it wallpapers spread in as patches instead):
+
+   ```sh
+   elden-wallfx install && elden-wallfx warm
+   ```
 
 3. Optional extras (need sudo):
 
@@ -105,6 +112,7 @@ theme. Switching themes just moves that link and reloads everything.
 | `Super + R` | app launcher (rofi) |
 | `Super + E` | file manager (Dolphin) |
 | `Super + D` | Quickshell panel |
+| `Super + W` | wallpaper picker (arrows/scroll, Enter) |
 | `Super + C` | close window |
 | `Super + V` / `F` | float / fullscreen |
 | `Super + 1…0` | workspace I…X (`+ Shift` moves the window) |
@@ -116,9 +124,13 @@ theme. Switching themes just moves that link and reloads everything.
 ## Credits
 
 - [Cinzel](https://github.com/NDISCOVER/Cinzel) by Natanael Gama, SIL Open Font License.
+- Wallpaper transitions and picker adapted from
+  [pocket-dots](https://github.com/diegoMalagrida/pocket-dots) by Diego Malagrida, GPL-3.0.
 - Elden Ring © FromSoftware / Bandai Namco. This is a fan project; no game assets are
   included in the repo.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE), except these files, which are adapted from pocket-dots and stay
+under [GPL-3.0](LICENSES/GPL-3.0.txt): `WallpaperFx.qml`, `WallpaperPicker.qml` and
+`shaders/wallfx.frag` (+ `.qsb`) in `quickshell/.config/quickshell/`, and `bin/.local/bin/elden-wallfx`.

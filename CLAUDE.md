@@ -24,9 +24,11 @@ See `PLAN.md` for the phase list and progress. Work on **one phase per session**
 - Installed: waybar, quickshell, awww (wallpaper daemon; replaced hyprpaper), waypaper (wallpaper picker GUI, awww backend), yay (AUR helper), hyprlock, hypridle, kitty, wofi, rofi, grim/slurp, stow.
   dunst is installed but **masked** (`systemctl --user mask dunst`) because Quickshell is the
   notification daemon; undo with `systemctl --user unmask dunst`.
-- Wallpaper: `awww-daemon` + `waypaper --restore` autostart in `hyprland.lua`. waypaper
+- Wallpaper: `awww-daemon` + `elden-wallpaper --restore` autostart in `hyprland.lua` (see "Wallpaper
+  picker + transitions"). waypaper is only a second picker now; it
   rewrites `waypaper/.config/waypaper/config.ini` (all keys, comments stripped) whenever it
-  saves, so keep explanations here, not in that file. Key settings: `backend = awww`,
+  saves, so keep explanations here, not in that file. Key settings: `backend = none` +
+  `post_command = ~/.local/bin/elden-wallpaper $wallpaper` (`backend` is also in state.ini, which wins),
   `folder = ~/Pictures/Wallpapers/Elden Ring`, `subfolders = True`, `use_xdg_state = True`
   (the chosen wallpaper lives in `~/.local/state/waypaper/state.ini`, untracked; it stores
   absolute paths, so update it if the folder is ever renamed).
@@ -121,7 +123,7 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   bluetooth/battery/clock (volume + brightness live in the panel). Autostarted from `hyprland.lua`.
 - Logo = Malenia's Great Rune image at `~/.local/share/elden-rice/malenia-rune.png`
   Rune clicks (`custom/rune`): left = power menu (`scripts/power-menu.sh`, rofi
-  `power.rasi`), right = `elden-theme next` (Golden <-> Scarlet Rot), middle = waypaper.
+  `power.rasi`), right = `elden-theme next` (Golden <-> Scarlet Rot), middle = wallpaper picker.
   No tooltip (user doesn't want one).
   (game art: kept **outside the repo**, untracked; drawn via `#custom-rune` background-image).
 - Rune arc = `~/.local/share/elden-rice/rune-arc.png` (+ `rune-arc-hover.png`, brighter), cut
@@ -188,6 +190,21 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   been lost when files were written).
 - Weather from wttr.in (location by IP), status picture `~/.local/share/elden-rice/avatar.png`,
   battery uses the flask images, brightness via brightnessctl (`intel_backlight`).
+
+## Wallpaper picker + transitions
+- Adapted from pocket-dots (GPL-3.0; keep the credit headers and `LICENSES/GPL-3.0.txt`).
+- Always change the wallpaper with `elden-wallpaper IMAGE`: saves the path in
+  `~/.local/state/elden-rice/wallpaper`, asks `elden-wallfx pick` for the effect, then
+  `qs ipc call wallfx play ...`; plain awww fade if anything is missing. awww stays the real wallpaper
+  (lock/login screens read `awww query`).
+- `WallpaperFx.qml` (namespace `elden-wallfx`, Bottom layer) + `shaders/wallfx.frag`: `outline` (character
+  drawn first) or `spread` (patches). Tuning: `msOutline`, `msSpread`, `lineW`, `glow`. Smoothness:
+  `qs ipc call wallfx stats`. After editing the shader run qsb (command in its header) and restart qs.
+- `elden-wallfx`: maps in `~/.cache/elden-rice/wallfx`, model + venv (1 GB) in `~/.local/share/elden-wallfx`.
+  ~11 s of CPU per new wallpaper, once (`warm` runs when the picker opens). File names listed in
+  `~/.config/elden-wallfx/no-outline` always get `spread`.
+- `WallpaperPicker.qml` (SUPER+W, `qs ipc call wallpaper toggle`, namespace `elden-wallpaper`): slanted
+  cards from `~/.cache/elden-rice/wallpaper-thumbs` (`elden-wallfx thumbs`); top level of the folder only.
 
 ## Lock + idle (phase 5)
 - Lock screen = hyprlock, idea "Great Rune": `hypr/.config/hypr/hyprlock.conf` (hyprlock still
