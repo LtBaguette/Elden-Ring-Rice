@@ -8,10 +8,8 @@ import qs
 Card {
     id: card
     title: "SKIES"
-    lore: place
     property string temp: "–"
     property string desc: "Loading…"
-    property string place: ""
     property int code: 0
     property bool night: false
     property bool ok: false        // last fetch worked -> slow refresh; failed -> retry soon
@@ -72,7 +70,6 @@ Card {
                     card.temp = cur.temp_C;
                     card.desc = cur.weatherDesc[0].value;
                     card.code = parseInt(cur.weatherCode);
-                    card.place = j.nearest_area[0].areaName[0].value;
                     const h = new Date().getHours();
                     card.night = h < 6 || h >= 20;
                     card.ok = true;

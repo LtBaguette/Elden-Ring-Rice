@@ -167,7 +167,6 @@ Item {
                 Heading {
                     width: parent.width
                     text: page.player ? page.player.identity.toUpperCase() : ""
-                    lore: page.player && page.player.isPlaying ? "Now playing" : "Paused"
                 }
                 Text {
                     width: parent.width

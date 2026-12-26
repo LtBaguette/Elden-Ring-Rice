@@ -103,7 +103,6 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "PROCESSOR"
-            lore: "Strength"
             big: Math.round(page.cpu * 100) + "%"
             detail: "\u{f0ee0} " + page.threads + " threads"
             value: page.cpu
@@ -112,7 +111,6 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "MEMORY"
-            lore: "Mind"
             big: Math.round(page.memUsed / page.memTotal * 100) + "%"
             detail: page.gib(page.memUsed) + " / " + page.gib(page.memTotal) + " GiB"
             value: page.memUsed / page.memTotal
@@ -121,7 +119,6 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "HEAT"
-            lore: "Fire"
             big: page.tempPath === "" ? "–" : Math.round(page.temp) + "°C"
             detail: "CPU package"
             value: Math.min(1, page.temp / 100)
@@ -131,7 +128,6 @@ Item {
         StatCard {
             width: row1.cardW; height: row1.height
             title: "STORAGE"
-            lore: "Endurance"
             big: Math.round(page.diskUsed / page.diskSize * 100) + "%"
             detail: (page.diskUsed / 1e9).toFixed(0) + " / " + (page.diskSize / 1e9).toFixed(0) + " GB  ·  /"
             value: page.diskUsed / page.diskSize
@@ -146,7 +142,6 @@ Item {
         anchors.bottom: parent.bottom
         width: (parent.width - page.gap) / 2
         title: "SACRED FLASK"
-        lore: "Vigour"
 
         readonly property var dev: UPower.displayDevice
         readonly property real pct: dev && dev.ready ? dev.percentage : 0
@@ -231,7 +226,6 @@ Item {
         anchors.right: parent.right
         width: (parent.width - page.gap) / 2
         title: "POWER PROFILE"
-        lore: "Stance"
 
         // power-profiles-daemon must be running (systemctl status power-profiles-daemon)
         Row {

@@ -1,4 +1,4 @@
-// StatCard — one Performance reading: heading (+ lore name), big number with a divider
+// StatCard — one Performance reading: heading, big number with a divider
 // knot under it, a detail line, a history graph (last ~2 minutes, gold line over a faint
 // grid) and a Gauge. Turns red above `warnAt`.
 import QtQuick

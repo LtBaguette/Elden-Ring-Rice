@@ -8,7 +8,6 @@ import qs
 Card {
     id: card
     title: "TARNISHED"
-    lore: "Status"
     property string os: "Linux"
     property string wm: "Hyprland"
     property string uptime: ""

@@ -177,8 +177,8 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
 - `Theme.qml` singleton parses `current/palette.css` (no extra palette file). `Frame.qml` =
   claw frame from `current/frame/card.png` (9-slice, drawn at 2x).
 - Ornaments (user wants lots of Elden Ring-style detail; keep sharp, small ornaments):
-  `Card.qml` = `plate.png` 9-slice frame + top sheen + `Heading` (`title`, `lore` = small italic
-  Elden Ring name on the right, e.g. Strength/Mind/Fire/Endurance; hides itself when too narrow).
+  `Card.qml` = `plate.png` 9-slice frame + top sheen + `Heading` (`title` only: the user
+  had the small grey names on the right, e.g. Strength/Mind, removed; don't add them back).
   `Heading.qml` (fleuron + title + fading line), `Divider.qml` (fading lines + `knot.png`),
   `Sigil.qml` (faint slowly turning rune circle), `Gauge.qml` (HP-bar style: diamond caps,
   notches, bright edge, optional diamond thumb); `VBar.qml` matches it vertically.
