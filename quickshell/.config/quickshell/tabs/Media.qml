@@ -1,6 +1,6 @@
 // Media tab — whatever is playing (Spotify, Firefox, mpv...): any player that supports
 // MPRIS, the standard Linux "media player remote control" interface.
-// Shows the cover, title/artist/album, a progress bar (click to jump) and controls.
+// Shows the cover, title/artist/album, a live wave of the sound, a progress bar (click to jump) and controls.
 // With several players open, buttons at the top-right switch between them.
 import QtQuick
 import Quickshell
@@ -162,7 +162,19 @@ Item {
                 }
             }
 
+            // The sound itself, rising out of the progress bar (stops when the panel closes)
+            Wave {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: titles.bottom
+                anchors.topMargin: 6
+                anchors.bottom: controls.top
+                active: page.visible && QsWindow.window !== null && QsWindow.window.visible
+                        && page.player !== null && page.player.isPlaying
+            }
+
             Column {
+                id: titles
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: parent.top
@@ -209,6 +221,7 @@ Item {
 
             // Progress bar + times, then the controls
             Column {
+                id: controls
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom

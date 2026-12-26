@@ -183,6 +183,9 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   `Sigil.qml` (faint slowly turning rune circle), `Gauge.qml` (HP-bar style: diamond caps,
   notches, bright edge, optional diamond thumb); `VBar.qml` matches it vertically.
   Flavour text (item-description style, italic Cinzel) on the flask/power/empty states.
+- `Wave.qml` (Media tab) = live wave of the sound: `scripts/spectrum.py` (pw-record on the output's
+  monitor + numpy FFT, needs `python-numpy`) prints 40 bands at 50 fps, QML draws 3 layers. Runs only
+  while the tab is visible and the player is playing. Tuning: `drift`, `layers` (QML), `CURVE`, `TILT` (script).
 - `Notifs.qml` singleton = NotificationServer; toasts (`Toasts.qml`, namespace `elden-toast`)
   top-right, hidden while the panel is open; every toast hides after 15 s (still listed in the
   panel until dismissed); DND toggle on the Dashboard card.
