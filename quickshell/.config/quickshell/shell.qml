@@ -7,6 +7,8 @@
 // Notifications:              qs ipc call notifs clear | dnd
 // After a theme switch:       qs ipc call theme reload      (elden-theme does this)
 // Idle screen (hypridle):      qs ipc call youdied die | revive
+// Wallpaper transition:       qs ipc call wallfx play ...   (~/.local/bin/elden-wallpaper does this)
+// Wallpaper picker:           qs ipc call wallpaper toggle
 // Debug: run `qs` in a terminal to see errors; it reloads by itself when a file is saved.
 import QtQuick
 import Quickshell
@@ -44,6 +46,12 @@ ShellRoot {
         function clear(): void { Notifs.clearAll(); }
         function dnd(): void { Notifs.dnd = !Notifs.dnd; }
     }
+
+    // Wallpaper transitions (has its own IpcHandler, "wallfx")
+    WallpaperFx {}
+
+    // Wallpaper picker, SUPER+W (IpcHandler "wallpaper")
+    WallpaperPicker {}
 
     // "YOU DIED" idle screen, driven by hypridle (see hypr/hypridle.conf)
     YouDied { id: youDied }

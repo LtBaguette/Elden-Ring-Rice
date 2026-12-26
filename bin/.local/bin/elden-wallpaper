@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# elden-wallpaper IMAGE       change the wallpaper with the drawn transition
+# elden-wallpaper --restore   show the last chosen one again, no effect (run at login)
+#
+# Used by the picker (SUPER+W, WallpaperPicker.qml). waypaper also runs this as its post_command (its own backend is "none", so it doesn't
+# change the picture itself). Steps: ask elden-wallfx which effect this picture gets,
+# then let Quickshell (WallpaperFx.qml) play it and switch awww underneath.
+# If any part is missing, awww changes the wallpaper with a plain fade.
+
+state="$HOME/.local/state/elden-rice/wallpaper"    # path of the chosen wallpaper
+restore=
+if [[ "$1" == "--restore" ]]; then
+    restore=1
+    set -- "$(cat "$state" 2>/dev/null)"
+fi
+[[ -n "$1" ]] || { echo "usage: elden-wallpaper IMAGE | --restore" >&2; exit 1; }
+img=$(realpath -- "$1") || exit 1
+[[ -f "$img" ]] || { echo "No such file: $img" >&2; exit 1; }
+
+# One change at a time: quick clicks in waypaper wait for each other
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/elden-wallpaper.lock" && flock 9
+
+# At login awww-daemon may still be starting: wait up to 5 s for it
+for _ in {1..50}; do awww query >/dev/null 2>&1 && break; sleep 0.1; done
+old=$(awww query 2>/dev/null | sed -n 's/.*currently displaying: image: //p' | head -n1)
+mkdir -p "$(dirname "$state")" && printf '%s\n' "$img" > "$state"
+[[ "$old" == "$img" ]] && exit 0
+[[ -n "$restore" ]] && exec awww img "$img" --transition-type none
+
+# Full path: waypaper is started by waybar, whose PATH lacks ~/.local/bin.
+# "9>&-" = don't pass the lock on to background jobs.
+if [[ -f "$old" ]] && qs ipc call wallfx state >/dev/null 2>&1; then
+    read -r kind map line < <("$HOME/.local/bin/elden-wallfx" pick "$img" 2>/dev/null 9>&-)
+    if [[ -n "$line" && "$(qs ipc call wallfx play "$old" "$img" "$kind" "$map" "$line" 2>/dev/null)" == ok ]]; then
+        sleep 2.5   # let it finish before the next change may start
+        exit 0
+    fi
+fi
+awww img "$img" --transition-type fade --transition-duration 0.5
