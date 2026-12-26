@@ -6,6 +6,7 @@
 //
 //   qs ipc call wallpaper toggle     open / close
 //   arrows or scroll = browse, Enter or click the big card = use it, Esc or click outside = close
+//   double-tap left / right = jump to the first / last wallpaper
 //
 // The cards show small copies (~/.cache/elden-rice/wallpaper-thumbs, made by
 // `elden-wallfx thumbs` each time this opens), because decoding 8K pictures is slow.
@@ -118,8 +119,28 @@ PanelWindow {
         }
 
         Keys.onEscapePressed: win.open = false
-        Keys.onLeftPressed: strip.decrementCurrentIndex()
-        Keys.onRightPressed: strip.incrementCurrentIndex()
+        // One tap moves one card; a second tap of the same arrow within doubleTapMs jumps to
+        // that end. Holding the key (auto-repeat) only browses.
+        readonly property int doubleTapMs: 250
+        property int lastArrow: 0
+        property real lastArrowTime: 0
+        function arrow(e) {
+            const left = e.key === Qt.Key_Left;
+            if (!e.isAutoRepeat) {
+                const now = Date.now();
+                const doubled = e.key === lastArrow && now - lastArrowTime < doubleTapMs;
+                lastArrow = e.key;
+                lastArrowTime = now;
+                if (doubled) {
+                    strip.currentIndex = left ? 0 : walls.count - 1;
+                    return;
+                }
+            }
+            if (left) strip.decrementCurrentIndex();
+            else strip.incrementCurrentIndex();
+        }
+        Keys.onLeftPressed: e => arrow(e)
+        Keys.onRightPressed: e => arrow(e)
         Keys.onReturnPressed: win.apply(strip.currentIndex)
         Keys.onEnterPressed: win.apply(strip.currentIndex)
 
