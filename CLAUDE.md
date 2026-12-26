@@ -170,8 +170,9 @@ grub/                            ->  NOT stowed: boot menu theme, installed by g
   waybar's height starts as an invisible frame the arc's size (`pillW`) that fades in while it
   extends sideways into the tab bar (no black box over the arc), then drops down (OutBack thud); closing reverses it.
   Hyprland's layer animation is off for it (`no-anim-elden-panel` in `animations.lua`). Tabs Dashboard, Media, Performance (`tabs/`, cards in `cards/`).
-  Closes on Esc / click outside.
-- IPC: `qs ipc call panel toggle|open|close`, `qs ipc call panel tab media`,
+  Closes on SUPER+D / rune arc / Esc (when focused), **not** on click outside (user's choice).
+  SUPER+Tab = next tab (`panel next`, no-op while closed).
+- IPC: `qs ipc call panel toggle|open|close|next`, `qs ipc call panel tab media`,
   `qs ipc call notifs clear|dnd`, `qs ipc call theme reload` (called by `elden-theme`).
   Don't name IPC functions `show`/`list`/`call` (clash with `qs ipc` sub-commands).
 - `Theme.qml` singleton parses `current/palette.css` (no extra palette file). `Frame.qml` =

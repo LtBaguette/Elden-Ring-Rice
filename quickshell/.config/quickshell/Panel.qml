@@ -8,7 +8,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Hyprland
 import qs
 import qs.tabs
 
@@ -49,12 +48,8 @@ PanelWindow {
     // Only the drawn frame takes clicks; the see-through rest of the window lets them through
     mask: Region { item: frame }
 
-    // Clicking anywhere outside the panel closes it
-    HyprlandFocusGrab {
-        windows: [panel]
-        active: panel.open && panel.shown
-        onCleared: panel.closeRequested()
-    }
+    // Stays open when you click elsewhere. Closes with SUPER+D, the rune arc, or Esc (while
+    // the panel has the keyboard: just opened, or the mouse is over it).
 
     property int tab: 0    // 0 Dashboard, 1 Media, 2 Performance
 

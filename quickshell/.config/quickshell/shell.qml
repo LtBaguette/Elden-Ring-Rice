@@ -4,6 +4,7 @@
 //
 // Open/close from anywhere:   qs ipc call panel toggle      (waybar pill, SUPER+D)
 // Open on a tab:              qs ipc call panel tab media   (dashboard|media|performance)
+// Next tab (if it's open):    qs ipc call panel next        (SUPER+Tab)
 // Notifications:              qs ipc call notifs clear | dnd
 // After a theme switch:       qs ipc call theme reload      (elden-theme does this)
 // Idle screen (hypridle):      qs ipc call youdied die | revive
@@ -37,6 +38,10 @@ ShellRoot {
             const i = ["dashboard", "media", "performance"].indexOf(name);
             if (i >= 0) panel.tab = i;
             root.panelOpen = true;
+        }
+        // next tab, back to the first after the last; does nothing while the panel is closed
+        function next(): void {
+            if (root.panelOpen) panel.tab = (panel.tab + 1) % 3;
         }
     }
 
