@@ -57,7 +57,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("nm-applet --indicator")
   hl.exec_cmd("blueman-applet")
   hl.exec_cmd("awww-daemon")  -- wallpaper daemon (replaces hyprpaper; set wallpapers with awww/waypaper)
-  hl.exec_cmd("sleep 1 && waypaper --restore")  -- re-apply the last wallpaper picked in waypaper
+  hl.exec_cmd("~/.local/bin/elden-wallpaper --restore")  -- show the last chosen wallpaper again
   hl.exec_cmd("hypridle")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   -- GTK apps take the cursor from this setting instead of XCURSOR_THEME
@@ -285,6 +285,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call panel toggle"))  -- Quickshell panel
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))  -- wallpaper picker
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))

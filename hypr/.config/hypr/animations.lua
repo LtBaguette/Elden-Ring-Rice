@@ -61,3 +61,16 @@ hl.layer_rule({
     match   = { namespace = "^elden-panel$" },
     no_anim = true,
 })
+
+-- The wallpaper transition (WallpaperFx.qml) fades itself in and out over awww
+hl.layer_rule({
+    name    = "no-anim-elden-wallfx",
+    match   = { namespace = "^elden-wallfx$" },
+    no_anim = true,
+})
+-- ...and so does the wallpaper picker (WallpaperPicker.qml)
+hl.layer_rule({
+    name    = "no-anim-elden-wallpaper",
+    match   = { namespace = "^elden-wallpaper$" },
+    no_anim = true,
+})
