@@ -30,16 +30,21 @@ Item {
         onTriggered: page.player.positionChanged()
     }
 
+    // ---- Rune circle ----------------------------------------------------------------
+    // Large and slowly turning, always there: in the middle of the tab when nothing is
+    // playing, behind the track info (right of the cover) when something is
+    Sigil {
+        anchors.verticalCenter: parent.verticalCenter
+        x: (page.player ? info.x + info.width / 2 : page.width / 2) - width / 2
+        width: page.height * 1.05; height: width
+        strength: 0.13
+    }
+
     // ---- Nothing playing ----------------------------------------------------------
-    // A large rune circle turning slowly behind a silent note and a line of flavour text
+    // A silent note and a line of flavour text
     Item {
         anchors.fill: parent
         visible: page.player === null
-        Sigil {
-            anchors.centerIn: parent
-            width: parent.height * 1.05; height: width
-            strength: 0.13
-        }
         Column {
             anchors.centerIn: parent
             spacing: 10
