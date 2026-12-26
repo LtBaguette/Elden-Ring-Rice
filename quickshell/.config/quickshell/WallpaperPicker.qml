@@ -152,6 +152,7 @@ PanelWindow {
             highlightMoveDuration: 420
             snapMode: ListView.SnapToItem
             boundsBehavior: Flickable.StopAtBounds
+            keyNavigationWraps: true      // right on the last card goes to the first, and back
 
             delegate: Item {
                 id: slot
