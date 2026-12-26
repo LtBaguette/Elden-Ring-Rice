@@ -27,10 +27,10 @@ PanelWindow {
     readonly property string thumbsDir: home + "/.cache/elden-rice/wallpaper-thumbs"
 
     // ---- Sizes (logical pixels) ----
-    readonly property real cardW: 520
-    readonly property real cardH: 325
+    readonly property real cardW: 360
+    readonly property real cardH: 225
     readonly property real skew: -0.35       // slant of the cards
-    readonly property real step: 260         // distance between cards
+    readonly property real step: 180         // distance between cards
     readonly property real sideScale: 0.56   // size of the neighbours
 
     visible: open || stage.opacity > 0       // stay until the fade-out ends
